@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>IDverde Horsens - Overblik</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="IDverde">
+  <link rel="apple-touch-icon" href="https://ibb.co">
+  <link rel="icon" href="https://ibb.co">
+
+  <script>
+    // === AUTOMATISK BRO TIL GOOGLE SHEETS ===
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbx-pRObIx3C6s9Un5Feg3pYERjElXHccuSwR2MnIeK8B2PTU8WX7ekKtAOrK8a3o7uv1Q/exec";
+
+    window.google = {
+      script: {
+        run: new Proxy({}, {
+          get: function(_, prop) {
+            if (prop === 'withSuccessHandler') {
+              return function(cb) {
+                return new Proxy({}, {
+                  get: function(__, fnName) {
+                    return function() {
+                      var args = Array.prototype.slice.call(arguments);
+                      fetch(GAS_URL, {
+                        method: 'POST',
+                        body: JSON.stringify({ action: fnName, args: args })
+                      })
+                      .then(function(r) { return r.json(); })
+                      .then(function(data) { if (cb) cb(data); })
+                      .catch(function(err) { console.error('Fejl ved kald til Google Sheets:', err); });
+                    };
+                  }
+                });
+              };
+            }
+            return function() {
+              var args = Array.prototype.slice.call(arguments);
+              fetch(GAS_URL, {
+                method: 'POST',
+                body: JSON.stringify({ action: prop, args: args })
+              }).catch(function(err) { console.error('Fejl:', err); });
+            };
+          }
+        })
+      }
+    };
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</head>
+<body>
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="https://unpkg.com" />
+  <script src="https://unpkg.com"></script>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="IDverde Horsens">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1e293b">
+    <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e293b'/%3E%3Cpath d='M22 34 C44 16, 76 18, 86 38 C68 32, 44 32, 28 44 Z' fill='%2336a882'/%3E%3Cpath d='M84 44 C72 64, 40 68, 20 52 C38 56, 62 54, 78 42 Z' fill='%23a4c639'/%3E%3Ctext x='50' y='84' font-family='sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'%3EHORSENS%3C/text%3E%3C/svg%3E">
+  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231e293b'/%3E%3Cpath d='M22 34 C44 16, 76 18, 86 38 C68 32, 44 32, 28 44 Z' fill='%2336a882'/%3E%3Cpath d='M84 44 C72 64, 40 68, 20 52 C38 56, 62 54, 78 42 Z' fill='%23a4c639'/%3E%3Ctext x='50' y='84' font-family='sans-serif' font-size='18' font-weight='bold' fill='white' text-anchor='middle'%3EHORSENS%3C/text%3E%3C/svg%3E">
+  <script>
+    (function() {
+      var img = new Image();
+      img.onload = function() {
+        var c = document.createElement('canvas');
+        c.width = 192; c.height = 192;
+        c.getContext('2d').drawImage(img, 0, 0, 192, 192);
+        var png = c.toDataURL('image/png');
+        document.getElementById('dynamicFavicon').href = png;
+        document.getElementById('dynamicFavicon').type = 'image/png';
+        document.getElementById('dynamicAppleIcon').href = png;
+      };
+      img.src = document.getElementById('dynamicFavicon').href;
+    })();
+  </script>
+
+  <style>
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    *, *::before, *::after { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html, body { margin: 0 !important; padding: 0 0 60px 0 !important; width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; background: #f1f5f9; color: #1e293b; }
+    .header { background: #1e293b; color: white; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.15); width: 100%; }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo-box { background: white; padding: 4px 8px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .title { font-size: 16px; font-weight: 700; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .settings-trigger { background: transparent; border: none; color: #64748b; font-size: 20px; padding: 4px 5px; cursor: pointer; opacity: 0.45; transition: opacity 0.2s; }
+    .settings-trigger:hover, .settings-trigger.active { opacity: 1; color: #ffffff; }
+    .settings-panel { background: #ffffff; border: 1px solid #cbd5e1; margin: 12px 12px 0 12px; padding: 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); display: none; }
+    .settings-panel.open { display: block; }
+    .settings-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .settings-row:last-child { margin-bottom: 0; }
+    .settings-days-input { width: 70px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; font-weight: 600; text-align: center; }
+    .due-badge { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 99px; margin-left: 6px; white-space: nowrap; }
+    .due-badge.urgent { background: #fee2e2; color: #b91c1c; border-color: #ef4444; }
+    .cal-trigger { background: transparent; border: none; color: #ffffff; font-size: 19px; padding: 4px 5px; cursor: pointer; position: relative; }
+    .cal-badge-dot { position: absolute; top: 2px; right: 2px; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: none; }
+    .cal-modal { background: #ffffff; border: 1px solid #cbd5e1; margin: 12px 12px 0 12px; padding: 14px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); display: none; }
+    .cal-modal.open { display: block; }
+    .cal-day-box { border-left: 3px solid #cbd5e1; padding: 6px 10px; margin-bottom: 10px; background: #f8fafc; border-radius: 0 8px 8px 0; }
+    .cal-day-box.today { border-left-color: #16a34a; background: #f0fdf4; }
+    .cal-day-box.overdue { border-left-color: #ef4444; background: #fef2f2; }
+    .cal-day-title { font-weight: 700; font-size: 13px; color: #0f172a; margin-bottom: 4px; }
+    .cal-item { font-size: 13px; padding: 5px 8px; background: white; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 4px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .turnus-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; font-size: 11px; font-weight: 600; padding: 3px 7px; border-radius: 6px; cursor: pointer; margin-left: auto; }
+    .turnus-btn.has-plan { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .turnus-box { background: #f0fdf4; border: 1px solid #bbf7d0; padding: 8px; border-radius: 8px; margin-top: 6px; margin-bottom: 8px; font-size: 12px; }
+    .team-tabs { display: flex; background: #e2e8f0; padding: 4px; margin: 10px; border-radius: 10px; gap: 4px; }
+    .team-btn { flex: 1; min-width: 0; padding: 9px 4px; font-size: 12px; font-weight: 700; color: #334155; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1px solid #cbd5e1; border-bottom: 4px solid #94a3b8; border-radius: 10px; cursor: pointer; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 3px 5px rgba(0,0,0,0.12); transition: all 0.1s ease; }
+    .team-btn:active { transform: translateY(2px); border-bottom-width: 2px; box-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .team-btn.active { background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); color: #ffffff; border-color: #15803d; border-bottom: 4px solid #14532d; box-shadow: 0 3px 6px rgba(22,163,74,0.35); }
+    .search-box { padding: 0 12px 12px 12px; }
+    .search-input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid #cbd5e1; font-size: 16px; outline: none; }
+    .card { background: white; margin: 0 12px 14px 12px; border-radius: 14px; padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; }
+    .addr-name { font-size: 17px; font-weight: 700; color: #0f172a; }
+    .edit-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #334155; padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .task-row { margin-bottom: 12px; background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .task-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .task-label-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+    .task-label { font-weight: 600; font-size: 15px; text-transform: capitalize; }
+    .task-count { font-size: 13px; color: #475569; font-weight: 600; white-space: nowrap; }
+    .reg-btn-wrap { position: relative; width: 100%; height: 42px; border-radius: 10px; background: #1e293b; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.12); user-select: none; }
+    .reg-btn-wrap:active { transform: scale(0.98); }
+    .reg-btn-fill { position: absolute; top: 0; left: 0; bottom: 0; transition: width 0.35s ease, background-color 0.35s ease; z-index: 1; }
+    .reg-btn-text { position: relative; z-index: 2; color: #ffffff; font-weight: 700; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,0.65); pointer-events: none; padding: 0 10px; text-align: center; }
+    .reg-btn { width: 100%; padding: 10px; border: none; border-radius: 8px; background: #0f172a; color: white; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .reg-btn:active { transform: scale(0.98); }
+    .actions-row { display: flex; gap: 8px; margin-top: 8px; }
+    .undo-btn { flex: 1; padding: 9px; border-radius: 8px; border: 1px solid #fca5a5; background: #fef2f2; color: #b91c1c; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .hist-toggle { flex: 2; padding: 9px; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff; color: #334155; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .history-box { margin-top: 10px; padding: 10px; background: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0; font-size: 13px; }
+    .hist-group { margin-bottom: 8px; }
+    .hist-group-title { font-weight: 700; text-transform: capitalize; color: #0f172a; margin-bottom: 3px; }
+    .hist-date { color: #475569; padding-left: 8px; line-height: 1.5; }
+    .edit-panel { background: #fffbeb; border: 1px solid #fde68a; padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+    .edit-grid { display: grid; grid-template-columns: 1fr 80px; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .edit-input { padding: 6px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; width: 100%; text-align: center; }
+    .save-edit-btn { width: 100%; padding: 9px; background: #16a34a; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .footer { text-align: center; font-size: 12px; color: #64748b; padding: 24px 10px; font-weight: 600; }
+    .loader { text-align: center; padding: 40px 20px; color: #64748b; font-weight: 600; }
+  </style>
+</head>
+<body>
+    <div id="deviceLockScreen" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#1e293b; z-index:9999; flex-direction:column; align-items:center; justify-content:center; padding:24px; color:white; text-align:center;">
+    <div style="background:white; padding:10px 18px; border-radius:12px; margin-bottom:20px;">
+      <strong style="color:#1e293b; font-size:20px;">idverde Horsens</strong>
+    </div>
+         <h2 style="margin:0 0 8px 0; font-size:20px;">Aktiver din enhed</h2>
+    <p style="margin:0 0 14px 0; font-size:14px; color:#cbd5e1; max-width:290px;">Indtast dit mobilnummer og din personlige engangskode.<br><span style="color:#94a3b8; font-size:13px;">Har du ikke fået en kode endnu? Kontakt John (Admin) for at få den tilsendt.</span></p>
+    <a href="sms:27754558?body=Hej%20John%2C%20kan%20jeg%20f%C3%A5%20en%20engangskode%20til%20IDverde%20Horsens-appen%3F" style="display:inline-block; margin-bottom:18px; padding:7px 14px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); color:#e2e8f0; text-decoration:none; border-radius:8px; font-size:13px; font-weight:600;">💬 Anmod om kode på SMS</a>
+
+
+    
+    <input type="tel" id="actPhoneInput" placeholder="Dit mobilnummer..." style="width:230px; padding:14px; font-size:18px; font-weight:600; text-align:center; border-radius:10px; border:none; margin-bottom:10px;">
+    <input type="tel" id="actPinInput" maxlength="6" placeholder="Engangskode (6 cifre)" style="width:230px; padding:14px; font-size:18px; font-weight:700; text-align:center; border-radius:10px; border:none; margin-bottom:14px; letter-spacing:3px;">
+    
+    <button type="button" id="actSubmitBtn" onclick="submitDeviceActivation()" style="width:230px; padding:14px; background:#22c55e; color:white; border:none; border-radius:10px; font-weight:700; font-size:16px; cursor:pointer; box-shadow:0 4px 10px rgba(34,197,94,0.3);">Aktiver app</button>
+    <div id="actErrorMsg" style="color:#f87171; font-size:14px; font-weight:600; margin-top:12px; min-height:20px; max-width:290px;"></div>
+  </div>
+
+  <div class="header">
+    <div class="header-left">
+      <a href="https://idverde.dk" target="_blank" rel="noopener noreferrer" class="logo-box" style="text-decoration: none; cursor: pointer; display: flex; align-items: center;">
+        <svg height="26" viewBox="0 0 185 52" xmlns="http://w3.org">
+          <path d="M120 12 C138 2, 168 4, 180 18 C164 14, 140 14, 125 22 Z" fill="#36a882"/>
+          <path d="M178 22 C168 38, 138 42, 118 30 C134 32, 158 30, 172 20 Z" fill="#a4c639"/>
+          <text x="4" y="42" font-family="Georgia, 'Times New Roman', serif" font-size="33" font-weight="bold" fill="#231f20" letter-spacing="-0.5">idverde</text>
+        </svg>
+      </a>
+      <h1 class="title">Horsens</h1>
+    </div>
+         <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <button class="cal-trigger" id="phoneBtn" onclick="togglePhonePanel()" title="Telefonliste Horsens">📞</button>
+      <button class="settings-trigger" id="settingsBtn" onclick="toggleSettingsPanel()" title="Indstillinger">⚙</button>
+      <button class="cal-trigger" id="adminBtn" onclick="toggleAdminPanel()" title="Admin-panel" style="display:none; background:#fef3c7; border-color:#f59e0b;">🔑</button>
+    </div>
+  </div>
+
+
+
+  </div>
+<div id="kittBar" style="background:#090d16; padding:3px 12px; display:flex; gap:4px; border-bottom:1px solid #1e293b;">
+    <div class="kitt-seg" id="ks0"></div>
+    <div class="kitt-seg" id="ks1"></div>
+    <div class="kitt-seg" id="ks2"></div>
+    <div class="kitt-seg" id="ks3"></div>
+    <div class="kitt-seg" id="ks4"></div>
+    <div class="kitt-seg" id="ks5"></div>
+    <div class="kitt-seg" id="ks6"></div>
+    <div class="kitt-seg" id="ks7"></div>
+        <div id="mapOverviewPanel" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; width:100vw; height:100vh; background:#ffffff; z-index:9000; flex-direction:column; padding:12px; box-sizing:border-box;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:6px; flex-wrap:wrap; flex-shrink:0;">
+      <strong style="font-size:16px; color:#0f172a;">🗺️ Områdekort (<span id="mapPinCount">0</span> pladser)</strong>
+      <div style="display:flex; gap:6px;">
+        <button type="button" id="mapFavToggleBtn" onclick="toggleMapOnlyFavs()" style="padding:7px 10px; border-radius:8px; border:1px solid #cbd5e1; background:#f8fafc; font-size:12px; font-weight:700; color:#334155; cursor:pointer;">☆ Favoritter</button>
+        <button type="button" onclick="locateUserOnMap()" style="padding:7px 10px; border-radius:8px; border:1px solid #93c5fd; background:#eff6ff; font-size:12px; font-weight:700; color:#1d4ed8; cursor:pointer;">🔵 Mig</button>
+        <button type="button" onclick="toggleMapPanel()" style="padding:7px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#ef4444; font-size:12px; font-weight:700; color:#ffffff; cursor:pointer;">✕ Luk</button>
+      </div>
+    </div>
+    <div id="mapStatusText" style="font-size:12px; color:#64748b; margin-bottom:6px; flex-shrink:0;"></div>
+    <div id="leafletMapBox" style="width:100%; flex:1; border-radius:10px; border:1px solid #cbd5e1; z-index:1;"></div>
+  </div>
+
+
+  </div>
+  <style>
+    .kitt-seg { flex:1; height:4px; border-radius:2px; background:#2a0808; transition: background 0.18s ease, box-shadow 0.18s ease; }
+    .kitt-seg.on { background:#ff1e1e; box-shadow: 0 0 8px #ff1e1e, 0 0 14px #dc2626; transition: none; }
+    .kitt-seg.trail { background:#991b1b; box-shadow: 0 0 4px #991b1b; }
+  </style>
+
+   <div class="cal-modal" id="calPanel" style="position:fixed; top:60px; left:10px; right:10px; width:auto; max-width:520px; margin:0 auto; max-height:80vh; overflow-y:auto; z-index:9500; box-sizing:border-box; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+      <span id="calHeaderTitle" style="font-weight:700; font-size:15px;">📅 Planlægning (2 uger)</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button onclick="toggleWeekEventForm()" style="background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; cursor:pointer;">+ Uge-Planlægning</button>
+        <button onclick="toggleCalendarPanel()" style="background:none; border:none; font-size:16px; cursor:pointer; color:#64748b;">✕</button>
+      </div>
+    </div>
+    <div style="display:flex; gap:4px; background:#f1f5f9; padding:3px; border-radius:8px; margin-bottom:10px;">
+      <button id="calRange_7" onclick="setCalRange(7)" style="flex:1; padding:6px; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">1 uge</button>
+      <button id="calRange_14" onclick="setCalRange(14)" style="flex:1; padding:6px; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">2 uger</button>
+      <button id="calRange_30" onclick="setCalRange(30)" style="flex:1; padding:6px; border:none; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;">1 måned</button>
+    </div>
+    <div id="weekEventForm" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;">
+      <div style="font-weight:700; font-size:13px; margin-bottom:6px;">Ny fast uge-Planlægning (Aftale / tilsyn):</div>
+      <input type="text" id="weTitle" placeholder="Adresse / opgave (f.eks. Nørregade 12)" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-size:16px; margin-bottom:6px;">
+      <div style="display:flex; gap:6px; margin-bottom:6px;">
+        <select id="weDay" style="flex:1; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-size:16px;">
+          <option value="1">Mandag</option>
+          <option value="2">Tirsdag</option>
+          <option value="3" selected>Onsdag</option>
+          <option value="4">Torsdag</option>
+          <option value="5">Fredag</option>
+        </select>
+        <input type="text" id="weTime" placeholder="Kl. (valgfri)" style="width:95px; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-size:16px;">
+      </div>
+            <input type="text" id="weWeeks" placeholder="Ugenumre (f.eks. 15, 18, 22-26)" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:6px; font-size:16px; margin-bottom:8px;">
+            <div style="display:flex; gap:8px;">
+        <button type="button" id="weSavePrivBtn" onclick="addWeekEvent(false)" style="flex:1; padding:10px 8px; background:#2563eb; color:white; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">🔒 Gem kun til mig</button>
+        <button type="button" id="weSaveSharedBtn" onclick="addWeekEvent(true)" style="flex:1; padding:10px 8px; background:#16a34a; color:white; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">👥 Gem til alle</button>
+      </div>
+
+
+      <div id="weSavedList" style="margin-top:8px;"></div>
+    </div>
+    <div id="calList" style="max-height:380px; overflow-y:auto;"></div>
+  </div>
+     <div class="cal-modal" id="statsPanel" style="position:fixed; top:60px; left:10px; right:10px; width:auto; max-width:520px; margin:0 auto; max-height:80vh; overflow-y:auto; z-index:9500; box-sizing:border-box; box-shadow:0 10px 25px rgba(0,0,0,0.2); padding-top:0;">
+    <div style="position:sticky; top:0; background:#ffffff; z-index:10; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding:12px 0 8px 0;">
+      <span style="font-weight:700; font-size:15px;">📊 Sæson-status</span>
+      <button onclick="toggleStatsPanel()" style="background:#f1f5f9; border:none; border-radius:8px; padding:4px 10px; font-size:16px; font-weight:700; cursor:pointer; color:#334155;">✕</button>
+    </div>
+    <div id="statsContent"></div>
+  </div>
+
+  </div>
+  <div class="cal-modal" id="phonePanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+      <span style="font-weight:700; font-size:15px;">📞 Telefonliste - Horsens</span>
+      <button onclick="togglePhonePanel()" style="background:none; border:none; font-size:16px; cursor:pointer; color:#64748b;">✕</button>
+    </div>
+    <input type="text" id="phoneSearch" oninput="renderPhoneList()" placeholder="Søg på navn, rolle eller nummer..." style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; margin-bottom:10px; outline:none;">
+    <div id="phoneListContent" style="max-height:380px; overflow-y:auto;"></div>
+  </div>
+
+  <div class="settings-panel" id="settingsPanel">
+    <div class="settings-row">
+      <label for="chkReminders" style="font-weight: 700; font-size: 14px; cursor: pointer;">Vis opgave-p&aring;mindelser (kun p&aring; denne enhed)</label>
+      <input type="checkbox" id="chkReminders" style="width: 20px; height: 20px; cursor: pointer;" onchange="saveReminderSettings()">
+    </div>
+
+    <div class="settings-row" id="daysSettingRow">
+      <label for="inpReminderDays" style="font-size: 14px; color: #475569;">Advar n&aring;r det er mere end antal dage siden:</label>
+      <div style="display: flex; align-items: center; gap: 6px;">
+        <input type="number" id="inpReminderDays" class="settings-days-input" min="1" max="365" value="14" oninput="saveReminderSettings()">
+        <span style="font-size: 13px; color: #64748b; font-weight: 600;">dage</span>
+      </div>
+    </div>
+
+    <div style="display: block; width: 100%; border-top: 1px solid #e2e8f0; margin-top: 12px; padding-top: 12px;">
+      <button type="button" onclick="toggleUserGuide()" style="width: 100%; padding: 10px 12px; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; color: #1e293b; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;">
+        <span>📖 Brugervejledning (S&aring;dan virker appen)</span>
+        <span id="guideArrow">▼</span>
+      </button>
+      
+      <div id="userGuideBox" style="display: none; margin-top: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 13px; line-height: 1.5; color: #334155;">
+        <p style="margin-top: 0;"><strong>1. Gem p&aring; hjemmesk&aelig;rm 📱</strong><br>
+        &bull; <em>iPhone (Safari):</em> Tryk p&aring; Del-ikonet &rarr; <strong>F&oslash;j til hjemmesk&aelig;rm</strong>.<br>
+        &bull; <em>Android (Chrome):</em> Tryk p&aring; de 3 prikker &rarr; <strong>F&oslash;j til startsk&aelig;rm</strong>.</p>
+
+        <p><strong>2. Dine egne pladser (Favoritter ☆)</strong><br>
+        Tryk p&aring; <strong>stjernen (☆)</strong> ved dine faste adresser, s&aring; den lyser gul (<strong>★</strong>). Tryk derefter p&aring; <strong>"☆ Vis kun favoritter"</strong> under s&oslash;gefeltet for kun at se dine egne pladser.</p>
+
+        <p><strong>3. Sortering &amp; K&oslash;r-knap 🚗</strong><br>
+        Filtrer p&aring; team &oslash;verst, sorter efter <strong>A &rarr; &Aring;</strong> eller <strong>Mest bagud</strong>, eller tryk p&aring; <strong>K&oslash;r</strong> for at &aring;bne GPS direkte til adressen.</p>
+
+        <p><strong>4. Registrer bes&oslash;g ✅</strong><br>
+        Tryk p&aring; opgavebj&aelig;lken, n&aring;r opgaven er l&oslash;st. Tryk <strong>Fortryd</strong>, hvis du ramte forkert. Appen stopper automatisk dobbeltklik samme dag.</p>
+
+        <p><strong>5. Turnus &amp; Kalender (📅)</strong><br>
+        S&aelig;t din egen turnus p&aring; opgaverne, og brug kalender-ikonet &oslash;verst til at se dine kommende opgaver. P&aring;mindelser herunder gemmes kun p&aring; din egen mobil.</p>
+
+        <p style="margin-bottom: 0;"><strong>6. Telefonliste (📞) &amp; Beskeder (📢)</strong><br>
+        Tryk p&aring; telefonr&oslash;ret &oslash;verst for at ringe eller sende SMS til kolleger i Horsens. Eventuelle vigtige beskeder fra Admin vises automatisk i en gul boks &oslash;verst.</p>
+      </div>
+    </div>
+            </div>
+
+  <div id="adminPanel" style="display:none; background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin:10px 12px; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #e2e8f0; padding-bottom:8px;">
+      <strong style="font-size:15px; color:#0f172a;">🔑 Admin-værktøjer</strong>
+      <button type="button" onclick="toggleAdminPanel()" style="background:none; border:none; font-size:16px; font-weight:700; color:#64748b; cursor:pointer;">✕</button>
+    </div>
+    <div id="adminPinSection" style="display: none;">
+      <div id="adminPinList"></div>
+    </div>
+  </div>
+
+  <div id="trMessageBox" style="display:none;"></div>
+
+  <div class="team-tabs">
+    <button class="team-btn" id="btn_grass" onclick="setTeam('grass')">Gr&aelig;steam</button>
+    <button class="team-btn" id="btn_maint" onclick="setTeam('maint')">Grønt team</button>
+    <button class="team-btn active" id="btn_all" onclick="setTeam('all')">Alle</button>
+  </div>
+  <div class="search-box" style="display:flex; gap:8px; align-items:center;">
+  <input type="text" id="searchInput" class="search-input" style="flex:1; margin:0;" placeholder="S&oslash;g adresse..." oninput="render()">
+  <button type="button" id="mapOverviewBtn" onclick="toggleMapPanel()" style="padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,0.05);">🗺️ Kort</button>
+</div>
+
+  <div id="appContent"><div class="loader">Henter adresser fra Google Sheets...</div></div>
+  <div class="footer">Udviklet af John Horsens 2026 &bull; Henter dato...</div>
+<script>
+  (function() {
+    var c = document.createElement('canvas');
+    c.width = 192; c.height = 192;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#15803d';
+    ctx.beginPath();
+    ctx.roundRect(0, 0, 192, 192, 42);
+    ctx.fill();
+    ctx.font = '115px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('🌿', 96, 104);
+    var pngUrl = c.toDataURL('image/png');
+    ['icon', 'shortcut icon', 'apple-touch-icon'].forEach(function(rel) {
+      var link = document.createElement('link');
+      link.rel = rel;
+      link.href = pngUrl;
+      document.head.appendChild(link);
+    });
+  })();
+</script>
+
+</body>
+</html>
+<script>
+
+  var appState = { tasks: [], addresses: [] };
+  var currentTeam = localStorage.getItem('selectedTeamV9') || 'all';
+  var openCard = {}, openHist = {}, openEdit = {};
+
+var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
+  var reminderDays = parseInt(localStorage.getItem('idv_rem_days'), 10) || 14;
+
+  function initSettingsUI() {
+    var chk = document.getElementById('chkReminders');
+    var inp = document.getElementById('inpReminderDays');
+    var btn = document.getElementById('settingsBtn');
+    if (chk) chk.checked = reminderEnabled;
+    if (inp) inp.value = reminderDays;
+    if (btn) btn.classList.toggle('active', reminderEnabled);
+  }
+  initSettingsUI();
+
+  function toggleSettingsPanel() {
+    var panel = document.getElementById('settingsPanel');
+    if (panel) panel.classList.toggle('open');
+  }
+
+  function saveReminderSettings() {
+    var chk = document.getElementById('chkReminders');
+    var inp = document.getElementById('inpReminderDays');
+    reminderEnabled = chk ? chk.checked : false;
+    reminderDays = inp ? (parseInt(inp.value, 10) || 14) : 14;
+    localStorage.setItem('idv_rem_enabled', reminderEnabled ? 'true' : 'false');
+    localStorage.setItem('idv_rem_days', reminderDays);
+    initSettingsUI();
+    render();
+  }
+
+  var myTurnus = JSON.parse(localStorage.getItem('idv_my_turnus') || '{}');
+  var myWeekEvents = JSON.parse(localStorage.getItem('idv_week_events') || '[]');
+      function syncWeekEventsFromServer() {
+    var serverList = (appState && appState.weekEvents) ? appState.weekEvents : [];
+    if (appState && appState.isAdmin) {
+      var localPriv = JSON.parse(localStorage.getItem('idv_week_events') || '[]').filter(function(ev) { return !ev.shared; });
+      var seen = {};
+      serverList.forEach(function(ev) { seen[ev.id] = true; });
+      var extraLocal = localPriv.filter(function(ev) { return !seen[ev.id]; });
+      myWeekEvents = serverList.concat(extraLocal);
+      localStorage.setItem('idv_week_events', JSON.stringify(myWeekEvents.filter(function(ev) { return !ev.shared; })));
+    } else {
+      var privList = JSON.parse(localStorage.getItem('idv_week_events') || '[]').filter(function(ev) { return !ev.shared; });
+      myWeekEvents = privList.concat(serverList);
+    }
+  }
+
+
+  var calRangeDays = parseInt(localStorage.getItem('idv_cal_range'), 10) || 14;
+  var openTurnusEdit = {};
+
+    function setCalRange(days) {
+    calRangeDays = days;
+    calSelectedIso = null;
+    localStorage.setItem('idv_cal_range', days);
+    renderCalendar();
+  }
+
+
+  function updateCalRangeUI() {
+    [7, 14, 30].forEach(function(d) {
+      var btn = document.getElementById('calRange_' + d);
+      if (!btn) return;
+      if (d === calRangeDays) {
+        btn.style.background = '#1e293b';
+        btn.style.color = '#ffffff';
+      } else {
+        btn.style.background = 'transparent';
+        btn.style.color = '#475569';
+      }
+    });
+    var titleEl = document.getElementById('calHeaderTitle');
+    if (titleEl) {
+      var label = calRangeDays === 7 ? '1 uge' : (calRangeDays === 30 ? '1 måned' : '2 uger');
+      titleEl.textContent = '📅 Overblik (' + label + ')';
+    }
+  }
+
+  function saveTurnusData() {
+    localStorage.setItem('idv_my_turnus', JSON.stringify(myTurnus));
+    renderCalendar();
+    render();
+  }
+
+    function toggleCalendarPanel() {
+    var p = document.getElementById('calPanel');
+    if (p) {
+      var st = document.getElementById('statsPanel');
+      if (st) st.classList.remove('open');
+      p.classList.toggle('open');
+      if (p.classList.contains('open')) renderCalendar();
+    }
+  }
+
+  function toggleWeekEventForm() {
+    var f = document.getElementById('weekEventForm');
+    if (!f) return;
+    f.style.display = f.style.display === 'none' ? 'block' : 'none';
+    if (f.style.display === 'block') renderSavedWeekEvents();
+  }
+
+  function parseWeekNumbers(str) {
+    var result = [];
+    if (!str) return result;
+    str.split(',').forEach(function(part) {
+      var p = part.trim();
+      if (p.indexOf('-') !== -1) {
+        var bounds = p.split('-');
+        var a = parseInt(bounds[0], 10);
+        var b = parseInt(bounds[1], 10);
+        if (!isNaN(a) && !isNaN(b) && a <= b) {
+          for (var w = a; w <= b; w++) {
+            if (result.indexOf(w) === -1) result.push(w);
+          }
+        }
+      } else {
+        var num = parseInt(p, 10);
+        if (!isNaN(num) && result.indexOf(num) === -1) result.push(num);
+      }
+    });
+    return result.sort(function(x, y) { return x - y; });
+  }
+
+  var editingWeekEventId = null;
+
+    function persistAllWeekEvents() {
+    var privList = myWeekEvents.filter(function(ev) { return !ev.shared; });
+    var sharedList = myWeekEvents.filter(function(ev) { return !!ev.shared; });
+    localStorage.setItem('idv_week_events', JSON.stringify(privList));
+    if (appState && appState.isAdmin) {
+      appState.weekEvents = sharedList.concat(privList);
+      google.script.run.saveSharedWeekEvents(sharedList, privList);
+    } else {
+      if (appState) appState.weekEvents = sharedList;
+      google.script.run.saveSharedWeekEvents(sharedList, null);
+    }
+  }
+
+
+  function addWeekEvent(isShared) {
+    var titleEl = document.getElementById('weTitle');
+    var dayEl = document.getElementById('weDay');
+    var timeEl = document.getElementById('weTime');
+    var weeksEl = document.getElementById('weWeeks');
+
+    var title = titleEl ? titleEl.value.trim() : '';
+    var day = dayEl ? parseInt(dayEl.value, 10) : 3;
+    var time = timeEl ? timeEl.value.trim() : '';
+    var weeks = parseWeekNumbers(weeksEl ? weeksEl.value : '');
+
+    if (!title || weeks.length === 0) {
+      alert('Skriv både en adresse/opgave og mindst ét ugenummer (f.eks. 15, 18, 22).');
+      return;
+    }
+
+    if (editingWeekEventId) {
+      for (var i = 0; i < myWeekEvents.length; i++) {
+        if (myWeekEvents[i].id === editingWeekEventId) {
+          myWeekEvents[i].title = title;
+          myWeekEvents[i].weekday = day;
+          myWeekEvents[i].time = time;
+          myWeekEvents[i].weeks = weeks;
+          myWeekEvents[i].shared = !!isShared;
+          break;
+        }
+      }
+      editingWeekEventId = null;
+    } else {
+      myWeekEvents.push({
+        id: 'WE_' + new Date().getTime(),
+        title: title,
+        weekday: day,
+        time: time,
+        weeks: weeks,
+        shared: !!isShared
+      });
+    }
+
+    persistAllWeekEvents();
+
+    if (titleEl) titleEl.value = '';
+    if (timeEl) timeEl.value = '';
+    if (weeksEl) weeksEl.value = '';
+
+    var privBtn = document.getElementById('weSavePrivBtn');
+    var sharBtn = document.getElementById('weSaveSharedBtn');
+    if (privBtn) privBtn.textContent = '🔒 Gem kun til mig';
+    if (sharBtn) sharBtn.textContent = '👥 Gem til alle';
+
+    renderSavedWeekEvents();
+    renderCalendar();
+  }
+
+  function editWeekEvent(id) {
+    var ev = null;
+    for (var i = 0; i < myWeekEvents.length; i++) {
+      if (myWeekEvents[i].id === id) { ev = myWeekEvents[i]; break; }
+    }
+    if (!ev) return;
+
+    editingWeekEventId = id;
+    var titleEl = document.getElementById('weTitle');
+    var dayEl = document.getElementById('weDay');
+    var timeEl = document.getElementById('weTime');
+    var weeksEl = document.getElementById('weWeeks');
+
+    if (titleEl) titleEl.value = ev.title;
+    if (dayEl) dayEl.value = ev.weekday;
+    if (timeEl) timeEl.value = ev.time || '';
+    if (weeksEl) weeksEl.value = ev.weeks.join(', ');
+
+    var privBtn = document.getElementById('weSavePrivBtn');
+    var sharBtn = document.getElementById('weSaveSharedBtn');
+    if (privBtn) privBtn.textContent = '🔒 Opdater som privat';
+    if (sharBtn) sharBtn.textContent = '👥 Opdater til alle';
+    if (titleEl) titleEl.focus();
+  }
+
+  function deleteWeekEvent(id) {
+    if (editingWeekEventId === id) editingWeekEventId = null;
+    myWeekEvents = myWeekEvents.filter(function(ev) { return ev.id !== id; });
+    persistAllWeekEvents();
+    renderSavedWeekEvents();
+    renderCalendar();
+  }
+
+  function removeSingleWeekFromEvent(id, weekNum) {
+    for (var i = 0; i < myWeekEvents.length; i++) {
+      if (myWeekEvents[i].id === id) {
+        myWeekEvents[i].weeks = myWeekEvents[i].weeks.filter(function(w) { return w !== weekNum; });
+        if (myWeekEvents[i].weeks.length === 0) {
+          myWeekEvents.splice(i, 1);
+        }
+        break;
+      }
+    }
+    persistAllWeekEvents();
+    renderSavedWeekEvents();
+    renderCalendar();
+  }
+
+      function renderSavedWeekEvents() {
+    var el = document.getElementById('weSavedList');
+    if (el) el.innerHTML = '';
+  }
+
+  function getNextDueDate(addr, taskName) {
+
+    var key = addr.name + '||' + taskName;
+    var plan = myTurnus[key];
+    if (!plan || !plan.weeks) return null;
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    var lastLogDate = null;
+    if (addr.logs && addr.logs.length > 0) {
+      addr.logs.forEach(function(l) {
+        if (l.task && l.task.toLowerCase() === taskName.toLowerCase() && l.dateLabel) {
+          var m = l.dateLabel.match(/(\d{1,2})-(\d{1,2})-(\d{4})/);
+          if (m) {
+            var d = new Date(parseInt(m[3], 10), parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+            d.setHours(0, 0, 0, 0);
+            if (!isNaN(d.getTime()) && (!lastLogDate || d > lastLogDate)) lastLogDate = d;
+          }
+        }
+      });
+    }
+
+    var startRef = new Date(today.getTime());
+    if (lastLogDate) {
+      var daysSinceLog = Math.floor((today.getTime() - lastLogDate.getTime()) / 86400000);
+      if (daysSinceLog < plan.weeks * 7) {
+        startRef = new Date(lastLogDate.getTime());
+        startRef.setDate(startRef.getDate() + (plan.weeks * 7));
+      }
+    }
+    if (plan.weekday !== '' && plan.weekday !== null && plan.weekday !== undefined) {
+      var targetDay = parseInt(plan.weekday, 10);
+      var diff = targetDay - startRef.getDay();
+      if (diff < 0) diff += 7;
+      startRef.setDate(startRef.getDate() + diff);
+    }
+    return startRef;
+  }
+
+  function checkEventReminderPill() {
+    var old = document.getElementById('eventReminderPill');
+    if (old) old.remove();
+
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    var tomorrow = new Date(today.getTime());
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
+    var dismissKey = today.toISOString().split('T')[0];
+    if (sessionStorage.getItem('idv_pill_dismissed') === dismissKey) return;
+
+    var wToday = getISOWeek(today);
+    var dToday = today.getDay();
+    var countToday = myWeekEvents.filter(function(ev) {
+      return ev.weekday === dToday && ev.weeks.indexOf(wToday) !== -1;
+    }).length;
+
+    var wTom = getISOWeek(tomorrow);
+    var dTom = tomorrow.getDay();
+    var countTom = myWeekEvents.filter(function(ev) {
+      return ev.weekday === dTom && ev.weeks.indexOf(wTom) !== -1;
+    }).length;
+
+    if (countToday === 0 && countTom === 0) return;
+
+    var header = document.querySelector('.header');
+    if (!header) return;
+
+    var parts = [];
+    if (countToday > 0) parts.push(countToday + (countToday === 1 ? ' aftale i dag' : ' aftaler i dag'));
+    if (countTom > 0) parts.push(countTom + (countTom === 1 ? ' aftale i morgen' : ' aftaler i morgen'));
+
+    var isToday = countToday > 0;
+    var pill = document.createElement('div');
+    pill.id = 'eventReminderPill';
+    pill.style.cssText = 'margin:10px 12px 0 12px; padding:9px 12px; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer;' +
+      (isToday ? 'background:#dbeafe; border:1px solid #93c5fd; color:#1e40af;' : 'background:#fef3c7; border:1px solid #fcd34d; color:#92400e;');
+
+    var textSpan = document.createElement('span');
+    textSpan.textContent = '📌 ' + parts.join(' & ') + ' – tryk for at se';
+    textSpan.onclick = function() {
+      var cal = document.getElementById('calPanel');
+      if (cal && !cal.classList.contains('open')) toggleCalendarPanel();
+    };
+
+    var closeBtn = document.createElement('button');
+    closeBtn.textContent = '✕';
+    closeBtn.style.cssText = 'background:none; border:none; font-size:15px; font-weight:700; cursor:pointer; padding:0 4px; color:inherit;';
+    closeBtn.onclick = function(e) {
+      e.stopPropagation();
+      sessionStorage.setItem('idv_pill_dismissed', dismissKey);
+      pill.remove(); 
+    };
+
+    pill.appendChild(textSpan);
+    pill.appendChild(closeBtn);
+    header.insertAdjacentElement('afterend', pill);
+  }
+
+    var calViewYear = new Date().getFullYear();
+  var calViewMonth = new Date().getMonth();
+  var calSelectedIso = null;
+
+  function renderCalendar() {
+    checkEventReminderPill();
+    updateCalRangeUI();
+    var listEl = document.getElementById('calList');
+    var dotEl = document.getElementById('calDot');
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    function toIsoKey(dt) {
+      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    }
+    var todayIso = toIsoKey(today);
+
+    var overdueItems = [];
+    var dueByDate = {};
+
+    appState.addresses.forEach(function(addr) {
+      appState.tasks.forEach(function(t) {
+        var key = addr.name + '||' + t;
+        if (!myTurnus[key]) return;
+        var due = getNextDueDate(addr, t);
+        if (!due) return;
+
+        var diffDays = Math.round((due.getTime() - today.getTime()) / 86400000);
+        if (diffDays < 0) {
+          overdueItems.push({ addr: addr, task: t, daysLate: Math.abs(diffDays) });
+        }
+        var k = toIsoKey(due);
+        if (!dueByDate[k]) dueByDate[k] = [];
+        dueByDate[k].push({ addr: addr, task: t, isOverdue: diffDays < 0 });
+      });
+    });
+
+    var todayFixed = [];
+    var todayWNum = getISOWeek(today);
+    var todayWDay = today.getDay();
+    myWeekEvents.forEach(function(ev) {
+      if (ev.weekday === todayWDay && ev.weeks.indexOf(todayWNum) !== -1) todayFixed.push(ev);
+    });
+    var todayTurnus = dueByDate[todayIso] || [];
+    if (dotEl) dotEl.style.display = (overdueItems.length > 0 || todayTurnus.length > 0 || todayFixed.length > 0) ? 'block' : 'none';
+
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    var monthNames = ['Januar', 'Februar', 'Marts', 'April', 'Maj', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'December'];
+    var dayNames = ['Søndag', 'Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag'];
+
+    var header = document.createElement('div');
+    header.style.cssText = 'display:flex; align-items:center; justify-content:space-between; padding:4px 2px 10px 2px;';
+
+    var titleWrap = document.createElement('div');
+    titleWrap.style.cssText = 'display:flex; align-items:baseline; gap:6px;';
+    titleWrap.innerHTML = '<span style="font-size:20px; font-weight:800; color:#0f172a; letter-spacing:-0.3px;">' + monthNames[calViewMonth] + '</span>' +
+      '<span style="font-size:15px; font-weight:600; color:#64748b;">' + calViewYear + '</span>';
+
+    var navWrap = document.createElement('div');
+    navWrap.style.cssText = 'display:flex; align-items:center; gap:6px;';
+
+    var todayBtn = document.createElement('button');
+    todayBtn.type = 'button';
+    todayBtn.textContent = 'I dag';
+    todayBtn.style.cssText = 'padding:5px 11px; border-radius:999px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-size:12px; font-weight:700; cursor:pointer;';
+    todayBtn.onclick = function() {
+      var now = new Date();
+      calViewYear = now.getFullYear();
+      calViewMonth = now.getMonth();
+      calSelectedIso = toIsoKey(now);
+      renderCalendar();
+    };
+
+    var prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.innerHTML = '&#8249;';
+    prevBtn.style.cssText = 'width:32px; height:32px; border-radius:50%; border:none; background:#f1f5f9; color:#0f172a; font-size:20px; font-weight:700; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;';
+    prevBtn.onclick = function() {
+      calViewMonth--;
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+      renderCalendar();
+    };
+
+    var nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.innerHTML = '&#8250;';
+    nextBtn.style.cssText = 'width:32px; height:32px; border-radius:50%; border:none; background:#f1f5f9; color:#0f172a; font-size:20px; font-weight:700; line-height:1; cursor:pointer; display:flex; align-items:center; justify-content:center;';
+    nextBtn.onclick = function() {
+      calViewMonth++;
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+      renderCalendar();
+    };
+
+    navWrap.appendChild(todayBtn);
+    navWrap.appendChild(prevBtn);
+    navWrap.appendChild(nextBtn);
+    header.appendChild(titleWrap);
+    header.appendChild(navWrap);
+    listEl.appendChild(header);
+
+    var gridCard = document.createElement('div');
+    gridCard.style.cssText = 'background:#ffffff; border-radius:18px; padding:10px 6px; box-shadow:0 2px 10px rgba(15,23,42,0.06); border:1px solid #e2e8f0; margin-bottom:12px;';
+
+    var hdrRow = document.createElement('div');
+    hdrRow.style.cssText = 'display:grid; grid-template-columns:24px repeat(7, 1fr); text-align:center; padding-bottom:6px; border-bottom:1px solid #f1f5f9; margin-bottom:4px;';
+    ['Uge', 'Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør', 'Søn'].forEach(function(lbl, idx) {
+      var cell = document.createElement('div');
+      var col = idx === 0 ? '#94a3b8' : (idx === 7 ? '#ef4444' : (idx === 6 ? '#3b82f6' : '#64748b'));
+      cell.style.cssText = 'font-size:' + (idx === 0 ? '10px' : '11px') + '; font-weight:700; color:' + col + ';';
+      cell.textContent = lbl;
+      hdrRow.appendChild(cell);
+    });
+    gridCard.appendChild(hdrRow);
+    var firstOfMonth = new Date(calViewYear, calViewMonth, 1);
+    var startOffset = (firstOfMonth.getDay() + 6) % 7;
+    var cursor = new Date(calViewYear, calViewMonth, 1 - startOffset);
+
+    for (var row = 0; row < 6; row++) {
+      if (row === 5 && cursor.getMonth() !== calViewMonth) break;
+      var weekRow = document.createElement('div');
+      weekRow.style.cssText = 'display:grid; grid-template-columns:24px repeat(7, 1fr); align-items:center; margin-bottom:2px;';
+
+      var thursday = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() + 3);
+      var wkCell = document.createElement('div');
+      wkCell.style.cssText = 'font-size:10px; font-weight:700; color:#94a3b8; text-align:center;';
+      wkCell.textContent = getISOWeek(thursday);
+      weekRow.appendChild(wkCell);
+
+      for (var colIdx = 0; colIdx < 7; colIdx++) {
+        (function(cellDate) {
+          var iso = toIsoKey(cellDate);
+          var inMonth = cellDate.getMonth() === calViewMonth;
+          var isToday = iso === todayIso;
+          var isSel = iso === calSelectedIso;
+          var wNum = getISOWeek(cellDate);
+          var wDay = cellDate.getDay();
+
+          var evs = myWeekEvents.filter(function(ev) {
+            return ev.weekday === wDay && ev.weeks.indexOf(wNum) !== -1;
+          });
+          var tItems = dueByDate[iso] || [];
+
+          var dayBtn = document.createElement('button');
+          dayBtn.type = 'button';
+          dayBtn.style.cssText = 'border:none; background:' + (isSel && !isToday ? '#eff6ff' : 'transparent') + '; border-radius:12px; padding:4px 1px 5px 1px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:42px; position:relative; outline:' + (isSel && !isToday ? '1.5px solid #3b82f6' : 'none') + ';';
+
+          var numCol = !inMonth ? '#cbd5e1' : (isToday ? '#ffffff' : (wDay === 0 ? '#ef4444' : (wDay === 6 ? '#2563eb' : '#1e293b')));
+          var numCircleStyle = isToday
+            ? 'width:26px; height:26px; border-radius:50%; background:#15803d; color:#ffffff; font-weight:800; font-size:13px; display:flex; align-items:center; justify-content:center;'
+            : 'width:26px; height:26px; border-radius:50%; color:' + numCol + '; font-weight:' + (isSel ? '800' : '600') + '; font-size:13px; display:flex; align-items:center; justify-content:center;';
+
+          var dotsHtml = '<div style="display:flex; gap:2px; height:5px; margin-top:2px; align-items:center;">';
+          var dotColors = [];
+          evs.forEach(function(e) { dotColors.push(e.shared ? '#16a34a' : '#2563eb'); });
+          tItems.forEach(function(t) { dotColors.push(t.isOverdue ? '#ef4444' : '#f59e0b'); });
+          dotColors.slice(0, 4).forEach(function(c) {
+            dotsHtml += '<span style="width:5px; height:5px; border-radius:50%; background:' + c + ';"></span>';
+          });
+          dotsHtml += '</div>';
+
+          dayBtn.innerHTML = '<div style="' + numCircleStyle + '">' + cellDate.getDate() + '</div>' + dotsHtml;
+          dayBtn.onclick = function() {
+  calSelectedIso = (calSelectedIso === iso) ? null : iso;
+
+         if (!inMonth) {
+           calViewYear = cellDate.getFullYear();
+           calViewMonth = cellDate.getMonth();
+         }
+         renderCalendar();
+       };
+
+          weekRow.appendChild(dayBtn);
+        })(new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate()));
+        cursor.setDate(cursor.getDate() + 1);
+      }
+      gridCard.appendChild(weekRow);
+    }
+    listEl.appendChild(gridCard);
+    if (overdueItems.length > 0) {
+      var ovBox = document.createElement('div');
+      ovBox.style.cssText = 'background:#fef2f2; border:1px solid #fecaca; border-radius:14px; padding:10px 12px; margin-bottom:10px;';
+      ovBox.innerHTML = '<div style="font-size:12px; font-weight:800; color:#b91c1c; margin-bottom:6px;">⚠️ Overskredne opgaver (' + overdueItems.length + ')</div>';
+      overdueItems.forEach(function(it) {
+        var row = document.createElement('div');
+        row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:6px 8px; background:#ffffff; border-radius:8px; margin-bottom:4px; font-size:13px; cursor:pointer; border-left:3px solid #ef4444;';
+        row.innerHTML = '<span><b>' + it.addr.name.split(',')[0] + '</b> – ' + it.task + '</span><span style="color:#b91c1c; font-size:11px; font-weight:700;">' + it.daysLate + 'd siden</span>';
+        row.onclick = function() { openCard[it.addr.row] = true; toggleCalendarPanel(); render(); };
+        ovBox.appendChild(row);
+      });
+      listEl.appendChild(ovBox);
+    }
+
+        function appendEventRow(container, ev, weekNumForDelete) {
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex; align-items:center; justify-content:space-between; gap:6px; padding:8px 10px; background:#f8fafc; border-radius:10px; margin-bottom:6px; border-left:4px solid ' + (ev.shared ? '#16a34a' : '#2563eb') + '; font-size:13px;';
+      var timeBadge = ev.time ? '<div style="font-size:11px; color:#64748b; margin-top:2px;">⏰ Kl. ' + ev.time + '</div>' : '';
+      var visTag = ev.shared
+        ? '<span style="color:#15803d; background:#dcfce7; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:700; white-space:nowrap;">👥 Alle</span>'
+        : '<span style="color:#1d4ed8; background:#eff6ff; padding:2px 6px; border-radius:4px; font-size:11px; font-weight:700; white-space:nowrap;">🔒 Privat</span>';
+
+      var titleSpan = document.createElement('div');
+      titleSpan.style.cssText = 'flex:1; min-width:0;';
+      titleSpan.innerHTML = '<b>' + ev.title + '</b>' + timeBadge;
+
+      var btnBox = document.createElement('div');
+      btnBox.style.cssText = 'display:flex; align-items:center; gap:4px; flex-shrink:0;';
+      btnBox.innerHTML = visTag;
+
+      var editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.textContent = '✏️';
+      editBtn.title = 'Ret aftale';
+      editBtn.style.cssText = 'background:#eff6ff; border:1px solid #bfdbfe; color:#1d4ed8; border-radius:6px; padding:3px 7px; font-size:11px; font-weight:700; cursor:pointer;';
+      editBtn.onclick = function() {
+        var f = document.getElementById('weekEventForm');
+        if (f) f.style.display = 'block';
+        editWeekEvent(ev.id);
+      };
+
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.textContent = '🗑️';
+      delBtn.title = 'Slet aftale';
+      delBtn.style.cssText = 'background:#fee2e2; border:1px solid #fca5a5; color:#b91c1c; border-radius:6px; padding:3px 7px; font-size:11px; font-weight:700; cursor:pointer;';
+      delBtn.onclick = function() {
+        if (ev.weeks.length > 1) {
+          if (confirm('Tryk OK for kun at fjerne uge ' + weekNumForDelete + ' (eller Annuller for at slette hele aftalen)')) {
+            removeSingleWeekFromEvent(ev.id, weekNumForDelete);
+          } else if (confirm('Slet hele aftalen for alle uger?')) {
+            deleteWeekEvent(ev.id);
+          }
+        } else {
+          if (confirm('Slet denne aftale?')) deleteWeekEvent(ev.id);
+        }
+      };
+
+      btnBox.appendChild(editBtn);
+      btnBox.appendChild(delBtn);
+      row.appendChild(titleSpan);
+      row.appendChild(btnBox);
+      container.appendChild(row);
+    }
+
+    function appendTurnusRow(container, it) {
+      var row = document.createElement('div');
+      row.style.cssText = 'display:flex; align-items:center; justify-content:space-between; padding:8px 10px; background:#fffbeb; border-radius:10px; margin-bottom:6px; border-left:4px solid #f59e0b; font-size:13px; cursor:pointer;';
+      row.innerHTML = '<span><b>' + it.addr.name.split(',')[0] + '</b> – ' + it.task + '</span><span style="font-size:11px; font-weight:700; color:#b45309;">🔄 Turnus</span>';
+      row.onclick = function() { openCard[it.addr.row] = true; toggleCalendarPanel(); render(); };
+      container.appendChild(row);
+    }
+    var agendaCard = document.createElement('div');
+    agendaCard.style.cssText = 'background:#ffffff; border-radius:16px; padding:12px; border:1px solid #e2e8f0; box-shadow:0 2px 8px rgba(15,23,42,0.05);';
+
+    if (calSelectedIso) {
+      var selParts = calSelectedIso.split('-');
+      var selDate = new Date(parseInt(selParts[0], 10), parseInt(selParts[1], 10) - 1, parseInt(selParts[2], 10));
+      var selWNum = getISOWeek(selDate);
+      var selWDay = selDate.getDay();
+      var selFixed = myWeekEvents.filter(function(ev) { return ev.weekday === selWDay && ev.weeks.indexOf(selWNum) !== -1; });
+      var selTurnus = dueByDate[calSelectedIso] || [];
+
+      var topBar = document.createElement('div');
+      topBar.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;';
+      var agendaTitle = (calSelectedIso === todayIso ? 'I dag • ' : '') + dayNames[selWDay] + ' d. ' + selDate.getDate() + '. ' + monthNames[selDate.getMonth()].toLowerCase() + ' (Uge ' + selWNum + ')';
+      topBar.innerHTML = '<span style="font-size:13px; font-weight:800; color:#0f172a;">' + agendaTitle + '</span>';
+
+      var showAllBtn = document.createElement('button');
+      showAllBtn.type = 'button';
+      showAllBtn.textContent = 'Vis alle (' + calRangeDays + ' dage)';
+      showAllBtn.style.cssText = 'padding:3px 8px; border-radius:999px; border:1px solid #cbd5e1; background:#f8fafc; color:#475569; font-size:11px; font-weight:700; cursor:pointer;';
+      showAllBtn.onclick = function() { calSelectedIso = null; renderCalendar(); };
+      topBar.appendChild(showAllBtn);
+      agendaCard.appendChild(topBar);
+
+      if (selFixed.length === 0 && selTurnus.length === 0) {
+        agendaCard.innerHTML += '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:8px 0;">Ingen aftaler eller opgaver denne dag</div>';
+      } else {
+        selFixed.forEach(function(ev) { appendEventRow(agendaCard, ev, selWNum); });
+        selTurnus.forEach(function(it) { appendTurnusRow(agendaCard, it); });
+      }
+    } else {
+      var rangeLabel = calRangeDays === 7 ? 'Kommende 7 dage' : (calRangeDays === 14 ? 'Kommende 2 uger' : 'Kommende 30 dage');
+      agendaCard.innerHTML = '<div style="font-size:13px; font-weight:800; color:#0f172a; margin-bottom:8px;">📋 ' + rangeLabel + ' <span style="font-weight:500; color:#64748b; font-size:11px;">(tryk på en dato for kun at se den dag)</span></div>';
+      var anyFound = false;
+
+      for (var dIdx = 0; dIdx < calRangeDays; dIdx++) {
+        var curD = new Date(today.getTime());
+        curD.setDate(curD.getDate() + dIdx);
+        var curIso = toIsoKey(curD);
+        var curWNum = getISOWeek(curD);
+        var curWDay = curD.getDay();
+        var dayFixed = myWeekEvents.filter(function(ev) { return ev.weekday === curWDay && ev.weeks.indexOf(curWNum) !== -1; });
+        var dayTurnus = dueByDate[curIso] || [];
+
+        if (dayFixed.length === 0 && dayTurnus.length === 0) continue;
+        anyFound = true;
+
+        var dayHeader = document.createElement('div');
+        dayHeader.style.cssText = 'font-size:12px; font-weight:800; color:' + (dIdx === 0 ? '#15803d' : '#334155') + '; margin:8px 0 4px 0;';
+        dayHeader.textContent = (dIdx === 0 ? 'I dag • ' : '') + dayNames[curWDay] + ' d. ' + curD.getDate() + '/' + (curD.getMonth() + 1) + ' (Uge ' + curWNum + ')';
+        agendaCard.appendChild(dayHeader);
+
+        dayFixed.forEach(function(ev) { appendEventRow(agendaCard, ev, curWNum); });
+        dayTurnus.forEach(function(it) { appendTurnusRow(agendaCard, it); });
+      }
+
+      if (!anyFound) {
+        agendaCard.innerHTML += '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:10px 0;">Ingen planlagte aftaler eller opgaver i de næste ' + calRangeDays + ' dage</div>';
+      }
+    }
+
+    listEl.appendChild(agendaCard);
+  }
+
+
+
+  function getDaysSinceLastTaskVisit(addr, taskName) {
+    if (!addr.logs || addr.logs.length === 0) return null;
+
+    var latestTime = null;
+    addr.logs.forEach(function(l) {
+      if (!l.task || l.task.toLowerCase() !== taskName.toLowerCase() || !l.dateLabel) return;
+      var match = l.dateLabel.match(/(\d{1,2})-(\d{1,2})-(\d{4})/);
+      if (match) {
+        var d = new Date(parseInt(match[3], 10), parseInt(match[2], 10) - 1, parseInt(match[1], 10));
+        d.setHours(0, 0, 0, 0);
+        if (!isNaN(d.getTime()) && (latestTime === null || d.getTime() > latestTime)) {
+          latestTime = d.getTime();
+        }
+      }
+    });
+    if (latestTime === null) return null;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return Math.floor((today.getTime() - latestTime) / 86400000);
+  }
+  function updateTabButtons() {
+    var btns = document.querySelectorAll('.team-btn');
+    for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+    var activeBtn = document.getElementById('btn_' + currentTeam);
+    if (activeBtn) activeBtn.classList.add('active');
+  }
+  updateTabButtons();
+
+    function loadData() {
+    var savedKey = localStorage.getItem('idv_device_key') || '';
+    google.script.run.withSuccessHandler(function(data) {
+      appState = data || { tasks: [], addresses: [] };
+      var footerEl = document.querySelector('.footer');
+      if (footerEl && appState.version) {
+        footerEl.textContent = 'Udviklet af John Horsens 2026 • ' + appState.version;
+      }
+      render();
+      renderCalendar();
+    }).getAppData(savedKey);
+  }
+
+
+  function setTeam(team) {
+    currentTeam = team;
+    localStorage.setItem('selectedTeamV9', team);
+    updateTabButtons();
+    render();
+  }
+
+  function isGrassTask(name) {
+    var n = name.toLowerCase();
+    return n.indexOf('plæne') !== -1 || n.indexOf('græs') !== -1 || n.indexOf('plaene') !== -1 || n.indexOf('graes') !== -1;
+  }
+
+  function getBarColor(done, total) {
+    if (total <= 0) return 'hsl(0, 80%, 50%)';
+    var pct = Math.min(1, Math.max(0, done / total));
+    return 'hsl(' + Math.round(pct * 120) + ', 80%, 45%)';
+  }
+
+    function render() {
+    updateTrMessageBox();
+    checkDeviceAccess();
+    renderAdminPins();
+    syncWeekEventsFromServer();
+
+
+    var query = document.getElementById('searchInput').value.toLowerCase().trim();
+    var container = document.getElementById('appContent');
+    container.innerHTML = '';
+
+    var countShown = 0;
+    getSortedAddresses(appState.addresses).forEach(function(addr) {
+      if (onlyFavs && !favs[addr.name]) return;
+      var projStr = addr.projectNo ? addr.projectNo.toString().toLowerCase() : '';
+      if (query !== '' && addr.name.toLowerCase().indexOf(query) === -1 && projStr.indexOf(query) === -1) return;
+
+      var visibleTasks = appState.tasks.filter(function(t) {
+        var hasQuota = addr.quotas[t] && addr.quotas[t] > 0;
+        var hasLogs = addr.logs.some(function(l) { return l.task.toLowerCase() === t.toLowerCase(); });
+        if (!hasQuota && !hasLogs && !openEdit[addr.row]) return false;
+        if (currentTeam === 'grass') return isGrassTask(t);
+        if (currentTeam === 'maint') return !isGrassTask(t);
+        return true;
+      });
+
+      if (visibleTasks.length === 0 && !openEdit[addr.row]) return;
+      countShown++;
+
+      var isExpanded = !!openCard[addr.row];
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.style.padding = isExpanded ? '14px' : '12px 14px';
+      card.style.marginBottom = '8px';
+
+      var header = document.createElement('div');
+      header.className = 'card-header';
+      header.style.cssText = 'cursor:pointer; margin-bottom:' + (isExpanded ? '10px' : '0') + '; border-bottom:' + (isExpanded ? '1px solid #f1f5f9' : 'none') + '; padding-bottom:' + (isExpanded ? '8px' : '0') + ';';
+
+      var starBtn = document.createElement('span');
+      var isFav = !!favs[addr.name];
+      starBtn.textContent = isFav ? '★' : '☆';
+      starBtn.style.cssText = 'font-size:22px; line-height:1; margin-right:8px; color:' + (isFav ? '#eab308' : '#94a3b8') + '; cursor:pointer;';
+      starBtn.onclick = function(e) { e.stopPropagation(); toggleFav(addr.name); };
+      header.appendChild(starBtn);
+
+      var leftWrap = document.createElement('div');
+      leftWrap.style.cssText = 'display:flex; align-items:center; gap:8px; flex:1; min-width:0;';
+      var arrow = document.createElement('span');
+      arrow.style.cssText = 'font-size:12px; color:#64748b; width:14px; flex-shrink:0;';
+      arrow.textContent = isExpanded ? '▼' : '▶';
+      var titleSpan = document.createElement('span');
+      var titleSpan = document.createElement('span');
+      titleSpan.className = 'addr-name';
+         var addrParts = addr.name.split(',');
+   var streetPart = addrParts[0].trim();
+   var cityPart = addrParts.slice(1).join(',').trim();
+   var projHtml = addr.projectNo ? '<div style="font-size:11px; font-weight:700; color:#64748b; line-height:1.2; margin-bottom:2px;">Projektnr: ' + addr.projectNo + '</div>' : '';
+   var cityHtml = cityPart ? '<div style="font-size:12px; font-weight:500; color:#475569; line-height:1.2; margin-top:2px;">' + cityPart + '</div>' : '';
+   titleSpan.innerHTML = projHtml + '<div>' + streetPart + '</div>' + cityHtml;
+
+      leftWrap.appendChild(arrow);
+      leftWrap.appendChild(titleSpan);
+      leftWrap.onclick = function() { openCard[addr.row] = !openCard[addr.row]; render(); };
+      header.appendChild(leftWrap);
+
+       if (isExpanded) {
+        var btnWrap = document.createElement('div');
+        btnWrap.style.cssText = 'display:flex; gap:6px;';
+        var mapBtn = document.createElement('a');
+        mapBtn.className = 'edit-btn';
+        mapBtn.style.cssText = 'text-decoration:none; background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8;';
+        mapBtn.textContent = '📍 Kør';
+        mapBtn.target = '_blank';
+       var fullAddr = /\b\d{4}\b/.test(addr.name) ? addr.name : addr.name + ', 8700 Horsens';
+        mapBtn.href = 'https://google.com/maps/search/?api=1&query=' + encodeURIComponent(fullAddr);
+        mapBtn.onclick = function(e) { e.stopPropagation(); };
+        var editBtn = document.createElement('button');
+        editBtn.className = 'edit-btn';
+        editBtn.textContent = 'Ret Antal Besøg (Sæson)';
+        editBtn.onclick = function(e) { e.stopPropagation(); openEdit[addr.row] = !openEdit[addr.row]; render(); };
+        btnWrap.appendChild(mapBtn);
+        btnWrap.appendChild(editBtn);
+        header.appendChild(btnWrap);
+       } else {
+        var overdueCount = 0;
+        if (reminderEnabled) {
+          visibleTasks.forEach(function(t) {
+            var tot = addr.quotas[t] || 0;
+            var dn = addr.logs.filter(function(l) { return l.task.toLowerCase() === t.toLowerCase(); }).length;
+            if (tot === 0 || dn < tot) {
+              var dAgo = getDaysSinceLastTaskVisit(addr, t);
+              if (dAgo !== null && dAgo >= reminderDays) overdueCount++;
+            }
+          });
+        }
+
+        var badgeWrap = document.createElement('div');
+        badgeWrap.style.cssText = 'display:flex; align-items:center; gap:4px;';
+        badgeWrap.onclick = function() { openCard[addr.row] = true; render(); };
+
+        var badge = document.createElement('span');
+        badge.style.cssText = 'font-size:12px; color:#64748b; background:#f1f5f9; padding:3px 8px; border-radius:99px; font-weight:600;';
+        badge.textContent = visibleTasks.length + (visibleTasks.length === 1 ? ' opgave' : ' opgaver');
+        badgeWrap.appendChild(badge);
+
+        if (overdueCount > 0) {
+          var warnPill = document.createElement('span');
+          warnPill.className = 'due-badge';
+          warnPill.textContent = '⚠️ ' + overdueCount;
+          badgeWrap.appendChild(warnPill);
+        }
+
+        header.appendChild(badgeWrap);
+      }
+      card.appendChild(header);
+
+      if (!isExpanded) { container.appendChild(card); return; }
+
+      if (openEdit[addr.row]) {
+        var editPanel = document.createElement('div');
+        editPanel.className = 'edit-panel';
+        editPanel.innerHTML = '<div style="font-weight:700; margin-bottom:8px; font-size:13px;">Indtast planlagte besøg pr. sæson:</div>';
+                visibleTasks.forEach(function(t) {
+          var grid = document.createElement('div');
+          grid.className = 'edit-grid';
+          grid.innerHTML = '<label style="text-transform:capitalize; font-size:14px;">' + t + '</label><input type="number" min="0" class="edit-input" id="edit_' + addr.row + '_' + t + '" value="' + (addr.quotas[t] || 0) + '">';
+          editPanel.appendChild(grid);
+        });
+        var saveBtn = document.createElement('button');
+        saveBtn.className = 'save-edit-btn'; saveBtn.textContent = 'Gem antal besøg';
+        saveBtn.onclick = function() { saveEdits(addr.row); };
+        editPanel.appendChild(saveBtn); card.appendChild(editPanel);
+      }
+
+       visibleTasks.forEach(function(t) {
+        var total = addr.quotas[t] || 0;
+        var done = addr.logs.filter(function(l) { return l.task.toLowerCase() === t.toLowerCase(); }).length;
+        var pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : (done > 0 ? 100 : 0);
+
+        var tRow = document.createElement('div');
+        tRow.className = 'task-row';
+
+        var topDiv = document.createElement('div');
+        topDiv.className = 'task-top';
+
+        var labelWrap = document.createElement('div');
+        labelWrap.className = 'task-label-wrap';
+
+        var labelSpan = document.createElement('span');
+        labelSpan.className = 'task-label';
+        labelSpan.textContent = t;
+        labelWrap.appendChild(labelSpan);
+
+        if (reminderEnabled && (total === 0 || done < total)) {
+          var daysAgo = getDaysSinceLastTaskVisit(addr, t);
+          if (daysAgo !== null && daysAgo >= reminderDays) {
+            var dueSpan = document.createElement('span');
+            dueSpan.className = 'due-badge' + (daysAgo >= reminderDays * 1.5 ? ' urgent' : '');
+            dueSpan.textContent = '⚠️ ' + daysAgo + ' dage siden';
+            labelWrap.appendChild(dueSpan);
+          }
+        }
+
+        var countSpan = document.createElement('span');
+        countSpan.className = 'task-count';
+        countSpan.textContent = done + ' af ' + total + ' besøg';
+
+        topDiv.appendChild(labelWrap);
+        topDiv.appendChild(countSpan);
+        tRow.appendChild(topDiv);
+        var tKey = addr.name + '||' + t;
+        var hasPlan = !!myTurnus[tKey];
+        var turnusBtn = document.createElement('button');
+        turnusBtn.className = 'turnus-btn' + (hasPlan ? ' has-plan' : '');
+        turnusBtn.textContent = hasPlan ? '📅 Hver ' + myTurnus[tKey].weeks + '. uge' : '📅 Kalender';
+        turnusBtn.onclick = function() { openTurnusEdit[tKey] = !openTurnusEdit[tKey]; render(); };
+        topDiv.appendChild(turnusBtn);
+
+        tRow.appendChild(topDiv);
+
+        if (openTurnusEdit[tKey]) {
+          var tBox = document.createElement('div');
+          tBox.className = 'turnus-box';
+          var curW = hasPlan ? myTurnus[tKey].weeks : 1;
+          var curD = hasPlan ? myTurnus[tKey].weekday : '';
+          tBox.innerHTML = '<div style="font-weight:700; margin-bottom:6px;">Min personlige Kalender for ' + t + ':</div>' +
+            '<div style="display:flex; gap:6px; margin-bottom:6px;">' +
+            '<select id="tw_' + addr.row + '_' + t + '" style="flex:1; padding:5px; border-radius:6px; border:1px solid #cbd5e1;">' +
+            '<option value="1"' + (curW == 1 ? ' selected' : '') + '>Hver uge</option>' +
+            '<option value="2"' + (curW == 2 ? ' selected' : '') + '>Hver 2. uge</option>' +
+            '<option value="3"' + (curW == 3 ? ' selected' : '') + '>Hver 3. uge</option>' +
+            '<option value="4"' + (curW == 4 ? ' selected' : '') + '>Hver 4. uge</option>' +
+            '<option value="6"' + (curW == 6 ? ' selected' : '') + '>Hver 6. uge</option>' +
+            '<option value="8"' + (curW == 8 ? ' selected' : '') + '>Hver 8. uge</option>' +
+            '</select>' +
+            '<select id="td_' + addr.row + '_' + t + '" style="flex:1; padding:5px; border-radius:6px; border:1px solid #cbd5e1;">' +
+            '<option value=""' + (curD === '' ? ' selected' : '') + '>Valgfri ugedag</option>' +
+            '<option value="1"' + (curD == '1' ? ' selected' : '') + '>Mandag</option>' +
+            '<option value="2"' + (curD == '2' ? ' selected' : '') + '>Tirsdag</option>' +
+            '<option value="3"' + (curD == '3' ? ' selected' : '') + '>Onsdag</option>' +
+            '<option value="4"' + (curD == '4' ? ' selected' : '') + '>Torsdag</option>' +
+            '<option value="5"' + (curD == '5' ? ' selected' : '') + '>Fredag</option>' +
+            '</select></div>';
+
+          var btnRow = document.createElement('div');
+          btnRow.style.cssText = 'display:flex; gap:6px;';
+          var sBtn = document.createElement('button');
+          sBtn.textContent = 'Gem Kalender';
+          sBtn.style.cssText = 'flex:2; background:#16a34a; color:white; border:none; padding:6px; border-radius:6px; font-weight:600; cursor:pointer;';
+          sBtn.onclick = function() {
+            var wVal = parseInt(document.getElementById('tw_' + addr.row + '_' + t).value, 10);
+            var dVal = document.getElementById('td_' + addr.row + '_' + t).value;
+            var todayStr = new Date().toISOString().split('T')[0];
+            myTurnus[tKey] = { weeks: wVal, weekday: dVal, startDate: todayStr };
+            openTurnusEdit[tKey] = false;
+            saveTurnusData();
+          };
+          btnRow.appendChild(sBtn);
+
+          if (hasPlan) {
+            var delBtn = document.createElement('button');
+            delBtn.textContent = 'Slet';
+            delBtn.style.cssText = 'flex:1; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; padding:6px; border-radius:6px; font-weight:600; cursor:pointer;';
+            delBtn.onclick = function() {
+              delete myTurnus[tKey];
+              openTurnusEdit[tKey] = false;
+              saveTurnusData();
+            };
+            btnRow.appendChild(delBtn);
+          }
+          tBox.appendChild(btnRow);
+          tRow.appendChild(tBox);
+        }
+
+       var btnLine = document.createElement('div');
+        btnLine.style.cssText = 'display:flex; gap:6px; align-items:stretch;';
+
+        var regWrap = document.createElement('div');
+        regWrap.className = 'reg-btn-wrap';
+        regWrap.style.flex = '1';
+        regWrap.onclick = function() { handleLog(addr.name, t); };
+
+        var regFill = document.createElement('div');
+        regFill.className = 'reg-btn-fill';
+        regFill.style.width = pct + '%';
+        regFill.style.backgroundColor = getBarColor(done, total);
+
+        var regText = document.createElement('span');
+        regText.className = 'reg-btn-text';
+        regText.textContent = '+ Registrer ' + t + ' (' + pct + '% færdig)';
+
+        regWrap.appendChild(regFill);
+        regWrap.appendChild(regText);
+        btnLine.appendChild(regWrap);
+
+        if (done > 0) {
+          var taskUndoBtn = document.createElement('button');
+          taskUndoBtn.className = 'undo-btn';
+          taskUndoBtn.style.cssText = 'flex:0 0 auto; padding:0 12px; border-radius:10px; font-size:13px;';
+          taskUndoBtn.textContent = '↶ Fortryd';
+          taskUndoBtn.onclick = function() { handleUndo(addr.name, t); };
+          btnLine.appendChild(taskUndoBtn);
+        }
+
+        tRow.appendChild(btnLine);
+        card.appendChild(tRow);
+      
+      });
+      var actRow = document.createElement('div'); actRow.className = 'actions-row';
+      var histBtn = document.createElement('button'); histBtn.className = 'hist-toggle';
+      histBtn.textContent = 'Historik (' + addr.logs.length + ' besøg)';
+      histBtn.onclick = function() { openHist[addr.row] = !openHist[addr.row]; render(); };
+      actRow.appendChild(histBtn);
+      card.appendChild(actRow);
+
+      if (openHist[addr.row]) {
+        var hBox = document.createElement('div'); hBox.className = 'history-box';
+        if (addr.logs.length === 0) { hBox.textContent = 'Ingen besøg registreret endnu.'; }
+        else {
+          var grouped = {};
+          addr.logs.forEach(function(l) {
+            if (!grouped[l.task]) grouped[l.task] = [];
+            grouped[l.task].push(l.dateLabel);
+          });
+          for (var gTask in grouped) {
+            var gDiv = document.createElement('div'); gDiv.className = 'hist-group';
+            gDiv.innerHTML = '<div class="hist-group-title">' + gTask + ':</div>';
+            grouped[gTask].forEach(function(dStr) {
+              var dDiv = document.createElement('div'); dDiv.className = 'hist-date'; dDiv.textContent = '• ' + dStr;
+              gDiv.appendChild(dDiv);
+            });
+            hBox.appendChild(gDiv);
+          }
+        }
+        card.appendChild(hBox);
+      }
+      container.appendChild(card);
+    });
+
+    if (countShown === 0) {
+      var msg = onlyFavs ? 'Du har ikke valgt nogen favoritter endnu. Tryk på stjernen ud for dine adresser!' : 'Ingen opgaver fundet under dette hold.';
+      var emptyDiv = document.createElement('div'); emptyDiv.className = 'loader'; emptyDiv.textContent = msg;
+      container.appendChild(emptyDiv);
+    }
+  }
+
+  function showToast(msg) {
+    var old = document.getElementById('toastBox');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'toastBox';
+    box.style.cssText = 'position:fixed; top:70px; left:12px; right:12px; background:#fef3c7; border:2px solid #f59e0b; color:#92400e; padding:14px 16px; border-radius:12px; font-weight:700; font-size:14px; z-index:9999; box-shadow:0 6px 16px rgba(0,0,0,0.18); text-align:center; cursor:pointer;';
+    box.textContent = '⚠️ ' + msg;
+    box.onclick = function() { box.remove(); };
+    document.body.appendChild(box);
+    setTimeout(function() { if (box.parentNode) box.remove(); }, 4500);
+  }
+
+  function handleLog(addrName, taskName) {
+    document.getElementById('appContent').style.opacity = '0.5';
+    google.script.run.withSuccessHandler(function(data) {
+      appState = data;
+      document.getElementById('appContent').style.opacity = '1';
+      if (data && data.warning) showToast(data.warning);
+      render();
+    }).logVisit(addrName, taskName);
+  }
+
+  function handleUndo(addrName, taskName) {
+    document.getElementById('appContent').style.opacity = '0.5';
+    google.script.run.withSuccessHandler(function(data) {
+      appState = data;
+      document.getElementById('appContent').style.opacity = '1';
+      render();
+      renderCalendar();
+    }).undoLastVisit(addrName, taskName);
+  }
+
+  function saveEdits(row) {
+    var newQuotas = {};
+    appState.tasks.forEach(function(t) {
+      var el = document.getElementById('edit_' + row + '_' + t);
+      if (el) newQuotas[t] = parseInt(el.value, 10) || 0;
+    });
+    openEdit[row] = false;
+    document.getElementById('appContent').style.opacity = '0.5';
+    google.script.run.withSuccessHandler(function(data) { appState = data; document.getElementById('appContent').style.opacity = '1'; render(); }).updateQuotas(row, newQuotas);
+  }
+
+  loadData();
+  function toggleStatsPanel() {
+    var p = document.getElementById('statsPanel');
+    if (!p) return;
+    var cal = document.getElementById('calPanel');
+    if (cal) cal.classList.remove('open');
+    p.classList.toggle('open');
+    if (p.classList.contains('open')) renderStats();
+  }
+
+  function getISOWeek(d) {
+    var date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dayNum = date.getUTCDay() || 7;
+    date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+    var yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+    return Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+  }
+
+  function renderStats() {
+    var box = document.getElementById('statsContent');
+    if (!box) return;
+
+    var baseTeam = currentTeam === 'grass' ? 'Græsteam' : (currentTeam === 'maint' ? 'Grønt team' : 'Alle hold');
+    var teamLabel = baseTeam + (onlyFavs ? ' – Mine favoritter' : '');
+    var curWeek = getISOWeek(new Date());
+    var curYear = new Date().getFullYear();
+
+    var totalPlanned = 0;
+    var totalDone = 0;
+    var weekDone = 0;
+    var activeTasks = [];
+
+    appState.tasks.forEach(function(t) {
+      if (currentTeam === 'grass' && !isGrassTask(t)) return;
+      if (currentTeam === 'maint' && isGrassTask(t)) return;
+      activeTasks.push(t);
+    });
+
+    var filteredAddresses = getSortedAddresses(appState.addresses).filter(function(addr) {
+      if (onlyFavs && !favs[addr.name]) return false;
+      return activeTasks.some(function(t) {
+        var hasQ = addr.quotas[t] && addr.quotas[t] > 0;
+        var hasL = addr.logs.some(function(l) { return l.task && l.task.toLowerCase() === t.toLowerCase(); });
+        return hasQ || hasL;
+      });
+    });
+
+    function getStatusIcon(done, planned) {
+      if (planned <= 0) return done > 0 ? '✅' : '⚪';
+      var p = (done / planned) * 100;
+      if (p >= 100) return '✅';
+      if (p >= 70) return '🟢';
+      if (p >= 30) return '🟡';
+      return '🔴';
+    }
+
+    var addrBlocks = [];
+    var allSmsLines = [];
+    var allMailLines = [];
+    filteredAddresses.forEach(function(addr) {
+      var shortName = (addr.projectNo ? 'Projektnr: ' + addr.projectNo + ' – ' : '') + addr.name.split(',')[0];
+      var taskItems = [];
+      var singleSmsLines = [
+        '📍 ' + shortName,
+        '━━━━━━━━━━━━━━'
+      ];
+
+      activeTasks.forEach(function(t) {
+        var q = addr.quotas[t] || 0;
+        var logsForTask = addr.logs.filter(function(l) {
+          return l.task && l.task.toLowerCase() === t.toLowerCase();
+        });
+        var d = logsForTask.length;
+        if (q === 0 && d === 0) return;
+
+        totalPlanned += q;
+        totalDone += d;
+
+        logsForTask.forEach(function(l) {
+          if (l.dateLabel && l.dateLabel.indexOf('Uge ' + curWeek + ' ') === 0 && l.dateLabel.indexOf('-' + curYear) !== -1) {
+            weekDone++;
+          }
+        });
+
+            var lastVisitText = 'Ikke besøgt endnu';
+     var allDatesText = 'Ikke besøgt endnu';
+     if (logsForTask.length > 0 && logsForTask[0].dateLabel) {
+       lastVisitText = 'Sidst: ' + logsForTask[0].dateLabel;
+       var dateList = [];
+       for (var li = logsForTask.length - 1; li >= 0; li--) {
+         if (logsForTask[li].dateLabel) dateList.push(logsForTask[li].dateLabel);
+       }
+       allDatesText = 'Udført: ' + dateList.join(', ');
+     }
+
+
+        var niceTask = t.charAt(0).toUpperCase() + t.slice(1);
+        var pctTask = q > 0 ? Math.round((d / q) * 100) : (d > 0 ? 100 : 0);
+        var icon = getStatusIcon(d, q);
+
+             taskItems.push({
+       name: niceTask,
+       done: d,
+       planned: q,
+       pct: pctTask,
+       icon: icon,
+       lastText: lastVisitText,
+       allDatesText: allDatesText
+     });
+        singleSmsLines.push(icon + ' ' + niceTask + ': ' + d + '/' + q + ' (' + pctTask + '%)');
+        singleSmsLines.push('    └ ' + lastVisitText);
+      });
+
+      if (taskItems.length > 0) {
+        addrBlocks.push({
+          shortName: shortName,
+          fullName: addr.name,
+          tasks: taskItems,
+          smsText: singleSmsLines.join('\n')
+        });
+
+             var blockLines = ['📍 ' + shortName];
+     var mailBlockLines = ['📍 ' + shortName];
+     taskItems.forEach(function(x) {
+       blockLines.push(x.icon + ' ' + x.name + ': ' + x.done + '/' + x.planned + ' (' + x.pct + '%)');
+       blockLines.push('    └ ' + x.lastText);
+       mailBlockLines.push(x.icon + ' ' + x.name + ': ' + x.done + '/' + x.planned + ' (' + x.pct + '%)');
+       mailBlockLines.push('    └ ' + x.allDatesText);
+     });
+     allSmsLines.push(blockLines.join('\n'));
+     allMailLines.push(mailBlockLines.join('\n'));
+      }
+    });
+
+    var totalPct = totalPlanned > 0 ? Math.round((totalDone / totalPlanned) * 100) : 0;
+    var barCol = getBarColor(totalDone, totalPlanned);
+
+    var headerSmsLines = [
+      '📊 STATUS – IDverde Horsens (' + teamLabel + ')',
+      '🎯 Samlet: ' + totalDone + ' af ' + totalPlanned + ' besøg (' + totalPct + '%)',
+      '✅ Udført i uge ' + curWeek + ': ' + weekDone + ' besøg',
+      '━━━━━━━━━━━━━━',
+      ''
+    ].concat(allSmsLines.join('\n\n'));
+
+    var fullSmsText = headerSmsLines.join('\n');
+        var smsBodyText = fullSmsText;
+   if (encodeURIComponent(smsBodyText).length > 1800) {
+      smsBodyText = '📊 Sæson-status (' + teamLabel + ')\n' +
+        'Uge ' + curWeek + ' • Samlet: ' + totalDone + ' / ' + totalPlanned + ' (' + totalPct + '%)\n' +
+        '✅ Udført i denne uge: ' + weekDone + ' besøg\n\n' +
+        'ℹ️ Fuldt overblik over alle ' + filteredAddresses.length + ' adresser er for langt til SMS – brug "✉️ Send Mail" i appen (eller vælg "☆ Favoritter" før SMS) for detaljeret liste.';
+    }
+    var fullSmsHref = 'sms:?&body=' + encodeURIComponent(smsBodyText);
+     var fullMailText = headerSmsLines.slice(0, 5).concat(allMailLines.join('\n\n')).join('\n');
+ var fullMailHref = 'mailto:?subject=' + encodeURIComponent('Status IDverde Horsens (' + teamLabel + ')') + '&body=' + encodeURIComponent(fullMailText);
+
+    var fullMailHref = 'mailto:?subject=' + encodeURIComponent('Status IDverde Horsens (' + teamLabel + ')') + '&body=' + encodeURIComponent(fullSmsText);
+
+
+        var html = '' +
+      '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;">' +
+        '<div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700; margin-bottom:4px;">' +
+          '<span>Samlet (' + teamLabel + ')</span>' +
+          '<span>' + totalDone + ' / ' + totalPlanned + ' (' + totalPct + '%)</span>' +
+        '</div>' +
+        '<div style="width:100%; height:14px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-bottom:8px;">' +
+          '<div style="width:' + Math.min(100, totalPct) + '%; height:100%; background:' + barCol + ';"></div>' +
+        '</div>' +
+        '<div style="font-size:13px; color:#334155; margin-bottom:10px;">✅ Udført i denne uge (uge ' + curWeek + '): <b>' + weekDone + ' besøg</b></div>' +
+        '<div style="display:flex; gap:8px;">' +
+          '<a href="' + fullSmsHref + '" style="flex:1; text-decoration:none; text-align:center; background:#16a34a; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">💬 Send SMS</a>' +
+          '<a href="' + fullMailHref + '" style="flex:1; text-decoration:none; text-align:center; background:#2563eb; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">✉️ Send Mail</a>' +
+        '</div>' +
+      '</div>' +
+      '<input type="text" id="statsAddrSearch" placeholder="🔍 Slå adresse op (f.eks. Vestergade)..." style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; margin-bottom:10px; box-sizing:border-box;">' +
+      '<div id="statsAddrList"></div>';
+
+
+
+    box.innerHTML = html;
+
+    function drawAddrList(filterText) {
+      var listEl = document.getElementById('statsAddrList');
+      if (!listEl) return;
+      var q = (filterText || '').toLowerCase().trim();
+      listEl.innerHTML = '';
+
+      var matches = addrBlocks.filter(function(b) {
+        return q === '' || b.fullName.toLowerCase().indexOf(q) !== -1;
+      });
+
+      if (matches.length === 0) {
+        listEl.innerHTML = '<div style="font-size:13px; color:#64748b; text-align:center; padding:12px;">Ingen adresser matcher søgningen.</div>';
+        return;
+      }
+
+      matches.forEach(function(b) {
+        var card = document.createElement('div');
+        card.style.cssText = 'background:#ffffff; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:8px;';
+
+        var top = document.createElement('div');
+        top.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; border-bottom:1px solid #f1f5f9; padding-bottom:6px;';
+
+        var title = document.createElement('div');
+        title.style.cssText = 'font-weight:700; font-size:14px; color:#0f172a;';
+        title.textContent = b.shortName;
+
+        var smsLink = document.createElement('a');
+        smsLink.href = 'sms:?&body=' + encodeURIComponent(b.smsText);
+        smsLink.textContent = '💬 SMS';
+        smsLink.style.cssText = 'text-decoration:none; background:#dcfce7; border:1px solid #86efac; color:#166534; font-size:12px; font-weight:700; padding:4px 9px; border-radius:6px; white-space:nowrap;';
+
+        top.appendChild(title);
+        top.appendChild(smsLink);
+        card.appendChild(top);
+
+                b.tasks.forEach(function(tk) {
+          var row = document.createElement('div');
+          row.style.cssText = 'font-size:12px; margin-bottom:6px; padding-bottom:4px; border-bottom:1px dashed #f1f5f9;';
+          row.innerHTML =
+            '<div style="color:#1e293b; font-weight:600;">' + tk.icon + ' ' + tk.name + ': <b>' + tk.done + '/' + tk.planned + ' (' + tk.pct + '%)</b></div>' +
+            '<div style="color:#475569; font-size:11px; margin-top:2px;">📅 ' + (tk.allDatesText || tk.lastText) + '</div>';
+                    card.appendChild(row);
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+
+    drawAddrList('');
+
+    var searchEl = document.getElementById('statsAddrSearch');
+    if (searchEl) {
+      searchEl.oninput = function() {
+        drawAddrList(searchEl.value);
+      };
+    }
+
+    var copyBtn = document.getElementById('copyStatsBtn');
+    if (copyBtn) {
+      copyBtn.onclick = function() {
+        navigator.clipboard.writeText(fullSmsText).then(function() {
+          copyBtn.textContent = 'Kopieret ✓';
+          setTimeout(function() { copyBtn.textContent = '📋 Kopiér'; }, 2000);
+        });
+      };
+    }
+  }
+   (function initKittScanner() {
+    var segs = [];
+    for (var i = 0; i < 8; i++) {
+      var el = document.getElementById('ks' + i);
+      if (el) segs.push(el);
+    }
+    if (segs.length < 8) return;
+
+    var mode = 'slow';
+    var step = 0;
+    var dir = 1;
+    var lastTick = 0;
+    var modeTimer = 0;
+    var modes = ['slow', 'patrol', 'center', 'slow', 'patrol'];
+    var modeIdx = 0;
+
+    function light(indices) {
+      for (var i = 0; i < 8; i++) {
+        if (indices.indexOf(i) !== -1) {
+          segs[i].className = 'kitt-seg on';
+        } else if (segs[i].classList.contains('on')) {
+          segs[i].className = 'kitt-seg trail';
+        } else {
+          segs[i].className = 'kitt-seg';
+        }
+      }
+    }
+
+    function loop(ts) {
+      if (!lastTick) lastTick = ts;
+      if (!modeTimer) modeTimer = ts;
+
+      if (ts - modeTimer > 7000) {
+        modeIdx = (modeIdx + 1) % modes.length;
+        mode = modes[modeIdx];
+        step = 0;
+        dir = 1;
+        modeTimer = ts;
+      }
+
+      var delay = mode === 'slow' ? 230 : (mode === 'center' ? 140 : 105);
+      if (ts - lastTick >= delay) {
+        lastTick = ts;
+        if (mode === 'center') {
+          var pairs = [[3, 4], [2, 5], [1, 6], [0, 7], [1, 6], [2, 5]];
+          light(pairs[step % pairs.length]);
+          step++;
+        } else {
+          light([step]);
+          step += dir;
+          if (step >= 7) { step = 7; dir = -1; }
+          if (step <= 0) { step = 0; dir = 1; }
+        }
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+   // === TELEFONLISTE HORSENS ===
+  function togglePhonePanel() {
+    var p = document.getElementById('phonePanel');
+    if (!p) return;
+    
+    // Luk kalender og statistik, hvis de er åbne, så det ikke roder på skærmen
+    var cal = document.getElementById('calPanel');
+    if (cal) cal.classList.remove('open');
+    var st = document.getElementById('statsPanel');
+    if (st) st.classList.remove('open');
+    
+    p.classList.toggle('open');
+    if (p.classList.contains('open')) {
+      renderPhoneList();
+    }
+  }
+
+  function renderPhoneList() {
+    var container = document.getElementById('phoneListContent');
+    if (!container) return;
+
+    var contacts = (typeof appState !== 'undefined' && appState.contacts) ? appState.contacts : [];
+    var searchInput = document.getElementById('phoneSearch');
+    var query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    var filtered = contacts.filter(function(c) {
+      return c.name.toLowerCase().indexOf(query) !== -1 ||
+             c.phone.toLowerCase().indexOf(query) !== -1 ||
+             (c.role && c.role.toLowerCase().indexOf(query) !== -1);
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<div style="text-align:center; color:#64748b; padding:20px; font-size:14px;">Ingen kontakter fundet.<br><span style="font-size:12px;">Tjek fanen "Telefonliste" i dit Google Sheet.</span></div>';
+      return;
+    }
+
+    var html = '';
+    // --- NYT: Knap til Fælles-SMS kun til folk i marken ---
+    var fieldNumbers = [];
+    for (var f = 0; f < contacts.length; f++) {
+      var roleLower = (contacts[f].role || '').toLowerCase();
+      // Udelukker ledere, chefer og kontorfolk
+      var isOfficeOrBoss = roleLower.indexOf('leder') !== -1 ||
+                           roleLower.indexOf('chef') !== -1 ||
+                           roleLower.indexOf('kontor') !== -1 ||
+                           roleLower.indexOf('driftschef') !== -1;
+      if (!isOfficeOrBoss) {
+        var num = contacts[f].phone.replace(/\s+/g, '');
+        if (num && fieldNumbers.indexOf(num) === -1) {
+          fieldNumbers.push(num);
+        }
+      }
+    }
+
+    if (fieldNumbers.length > 0 && query === '') {
+      // Samler numrene med komma (virker på både iPhone og Android)
+      var smsLink = 'sms:' + fieldNumbers.join(',');
+      html += '<a href="' + smsLink + '" style="display:block; text-align:center; background:#eff6ff; border:1px solid #93c5fd; color:#1d4ed8; text-decoration:none; padding:10px; border-radius:10px; font-weight:700; font-size:14px; margin-bottom:10px;">💬 Fælles-SMS til marken (' + fieldNumbers.length + ' pers.)</a>';
+    }
+    // -------------------------------------------------------
+    for (var i = 0; i < filtered.length; i++) {
+      var c = filtered[i];
+      // Renser nummeret for mellemrum, så mobilen altid kan ringe/sende SMS
+      var cleanPhone = c.phone.replace(/\s+/g, '');
+
+      html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:8px; gap:8px;">';
+      
+      // Venstre side: Navn, evt. rolle og telefonnummer
+      html += '  <div style="min-width:0; flex:1;">';
+      html += '    <div style="font-weight:700; font-size:15px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + c.name + '</div>';
+         
+
+      if (c.role) {
+        html += '    <div style="font-size:12px; color:#475569; font-weight:600;">' + c.role + '</div>';
+      }
+      html += '    <div style="font-size:13px; color:#64748b; margin-top:2px;">' + c.phone + '</div>';
+      html += '  </div>';
+
+      // Højre side: SMS-knap og Ring op-knap
+      html += '  <div style="display:flex; gap:6px; flex-shrink:0;">';
+      html += '    <a href="sms:' + cleanPhone + '" style="background:#3b82f6; color:white; text-decoration:none; padding:9px 12px; border-radius:8px; font-weight:700; font-size:13px; display:flex; align-items:center; gap:4px; box-shadow:0 2px 4px rgba(59,130,246,0.25);">💬 SMS</a>';
+      html += '    <a href="tel:' + cleanPhone + '" style="background:#16a34a; color:white; text-decoration:none; padding:9px 12px; border-radius:8px; font-weight:700; font-size:13px; display:flex; align-items:center; gap:4px; box-shadow:0 2px 4px rgba(22,163,74,0.25);">📞 Ring</a>';
+      html += '  </div>';
+
+      html += '</div>';
+    }
+
+    container.innerHTML = html;
+  }
+          function updateTrMessageBox() {
+    var box = document.getElementById('trMessageBox');
+    if (!box) return;
+
+    if (!document.getElementById('postItSwingStyle')) {
+      var stTag = document.createElement('style');
+      stTag.id = 'postItSwingStyle';
+      stTag.textContent =
+        '@keyframes postItSwingL { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(1.1deg); } }' +
+        '@keyframes postItSwingR { 0%, 100% { transform: rotate(2.2deg); } 50% { transform: rotate(-1.2deg); } }';
+      document.head.appendChild(stTag);
+    }
+
+    var msgs = (typeof appState !== 'undefined' && Array.isArray(appState.trMessages))
+      ? appState.trMessages
+      : [(typeof appState !== 'undefined' && appState.trMessage) ? appState.trMessage : '', '', ''];
+
+    var styles = [
+      { bg: 'linear-gradient(165deg, #fef08a 0%, #fde047 75%, #facc15 100%)', top: 'rgba(234,179,8,0.32)', textCol: '#422006', anim: 'postItSwingL 4.2s ease-in-out infinite' },
+      { bg: 'linear-gradient(165deg, #bbf7d0 0%, #86efac 75%, #4ade80 100%)', top: 'rgba(22,163,74,0.28)', textCol: '#052e16', anim: 'postItSwingR 4.8s ease-in-out infinite' },
+      { bg: 'linear-gradient(165deg, #fbcfe8 0%, #f9a8d4 75%, #f472b6 100%)', top: 'rgba(219,39,119,0.25)', textCol: '#500724', anim: 'postItSwingL 5.3s ease-in-out infinite' }
+    ];
+
+    var activeCount = 0;
+    for (var c = 0; c < 3; c++) {
+      if ((msgs[c] || '').trim() !== '') activeCount++;
+    }
+
+    var cardWidthStyle = (activeCount === 1)
+      ? 'flex:0 1 145px; max-width:145px; min-height:145px;'
+      : 'flex:1 1 30%; min-width:120px; max-width:135px; min-height:135px;';
+
+    var cardsHtml = '';
+    for (var i = 0; i < 3; i++) {
+      var txt = (msgs[i] || '').trim();
+      if (!txt) continue;
+      var st = styles[i];
+      var safeTxt = txt.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      cardsHtml += '<div style="position:relative; ' + cardWidthStyle + ' background:' + st.bg + '; color:' + st.textCol + '; padding:18px 11px 13px 11px; border-radius:2px 2px 18px 2px; border-top:12px solid ' + st.top + '; box-shadow:0 8px 14px -4px rgba(0,0,0,0.22), 2px 3px 5px rgba(0,0,0,0.12); transform-origin:50% 8px; animation:' + st.anim + '; font-size:13px; font-weight:600; line-height:1.38; white-space:pre-line; word-break:break-word; box-sizing:border-box;">' +
+        '<div style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); font-size:15px; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));">📌</div>' +
+        '<div>' + safeTxt + '</div>' +
+      '</div>';
+    }
+
+    if (cardsHtml !== '') {
+      box.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:14px 8px 8px 8px;';
+      box.innerHTML = cardsHtml;
+    } else {
+      box.style.display = 'none';
+      box.innerHTML = '';
+    }
+  }
+
+
+
+    // === FOLDE-UD BRUGERVEJLEDNING ===
+  function toggleUserGuide() {
+    var box = document.getElementById('userGuideBox');
+    var arrow = document.getElementById('guideArrow');
+    if (!box) return;
+    var isOpen = box.style.display === 'block';
+    box.style.display = isOpen ? 'none' : 'block';
+    if (arrow) arrow.textContent = isOpen ? '▼' : '▲';
+  }
+  // === ENHEDSPARRING & ADGANGSKONTROL ===
+  function checkDeviceAccess() {
+    var lockScreen = document.getElementById('deviceLockScreen');
+    if (!lockScreen) return;
+    if (appState && appState.hasAccess === false) {
+      lockScreen.style.display = 'flex';
+    } else {
+      lockScreen.style.display = 'none';
+    }
+  }
+
+  function submitDeviceActivation() {
+    var phoneEl = document.getElementById('actPhoneInput');
+    var pinEl = document.getElementById('actPinInput');
+    var errEl = document.getElementById('actErrorMsg');
+    var btnEl = document.getElementById('actSubmitBtn');
+
+    var phoneVal = phoneEl ? phoneEl.value.trim() : '';
+    var pinVal = pinEl ? pinEl.value.trim() : '';
+
+    if (!phoneVal || !pinVal) {
+      if (errEl) errEl.textContent = 'Udfyld både mobilnummer og engangskode.';
+      return;
+    }
+
+    if (btnEl) {
+      btnEl.disabled = true;
+      btnEl.textContent = 'Tjekker...';
+    }
+    if (errEl) errEl.textContent = '';
+
+    google.script.run.withSuccessHandler(function(res) {
+      if (btnEl) {
+        btnEl.disabled = false;
+        btnEl.textContent = 'Aktiver app';
+      }
+      if (res && res.success && res.deviceKey) {
+        localStorage.setItem('idv_device_key', res.deviceKey);
+        document.getElementById('deviceLockScreen').style.display = 'none';
+        loadData();
+      } else {
+        if (errEl) errEl.textContent = (res && res.message) ? res.message : 'Kunne ikke aktivere enheden.';
+      }
+    }).activateDevice(phoneVal, pinVal);
+  }
+  // === ADMIN KODE-OVERSIGT (KUN SYNLIG FOR ADMIN/TR) ===
+      function toggleAdminPanel() {
+    var panel = document.getElementById('adminPanel');
+    if (!panel) return;
+    ['settingsPanel', 'calPanel', 'statsPanel', 'phonePanel'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+    var isOpen = panel.style.display === 'block';
+    panel.style.display = isOpen ? 'none' : 'block';
+    if (!isOpen) renderAdminPins();
+  }
+
+
+      function renderAdminPins() {
+    var btn = document.getElementById('adminBtn');
+    var sec = document.getElementById('adminPinSection');
+    var listEl = document.getElementById('adminPinList');
+    if (!appState || !appState.isAdmin) {
+      if (btn) btn.style.display = 'none';
+      if (sec) sec.style.display = 'none';
+      return;
+    }
+
+    if (btn) btn.style.display = 'inline-flex';
+    if (!sec || !listEl) return;
+
+    sec.style.display = 'block';
+    var contacts = appState.contacts || [];
+    var taskInputsHtml = (appState.tasks || []).map(function(t) {
+      return '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+        '<label style="font-size:13px; color:#334155; text-transform:capitalize;">' + t + '</label>' +
+        '<input type="number" min="0" placeholder="0" class="new-addr-quota" data-task="' + t + '" style="width:70px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; text-align:center;">' +
+      '</div>';
+    }).join('');
+
+    var html = '<button type="button" onclick="stampVersionNow(this)" style="width:100%; padding:10px; margin-bottom:8px; background:#0f172a !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">🔄 Sæt opdateringstidspunkt til nu</button>' +
+      '<button type="button" onclick="toggleNewAddrBox()" style="width:100%; padding:10px; margin-bottom:8px; background:#16a34a !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">➕ Opret ny adresse i arket</button>' +
+      '<div id="newAddrAdminBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;">' +
+        '<div style="font-weight:700; font-size:13px; color:#0f172a; margin-bottom:8px;">Ny adresse til Google Sheets</div>' +
+        '<input type="text" id="newAddrProjInp" placeholder="Projektnummer (valgfrit)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; margin-bottom:6px; box-sizing:border-box;">' +
+        '<input type="text" id="newAddrNameInp" placeholder="Adresse (f.eks. Vestergade 12, 8700 Horsens)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; margin-bottom:8px; box-sizing:border-box;">' +
+        '<div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Planlagte besøg pr. sæson (valgfrit):</div>' +
+        taskInputsHtml +
+        '<button type="button" onclick="submitNewAddressAdmin(this)" style="width:100%; padding:10px; margin-top:6px; background:#2563eb !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">💾 Gem adresse</button>' +
+      '</div>' +
+            '<button type="button" onclick="togglePostItAdminBox()" style="width:100%; padding:10px; margin-bottom:10px; background:#eab308 !important; color:#422006 !important; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">📌 Post-it opslagstavle (op til 3 sedler)</button>' +
+      '<div id="postItAdminBox" style="display:none; background:#fefce8; border:1px solid #fde047; border-radius:10px; padding:10px; margin-bottom:12px;">' +
+        '<div style="font-weight:700; font-size:13px; color:#854d0e; margin-bottom:8px;">Administrer de 3 Post-it-sedler til holdet</div>' +
+             [0, 1, 2].map(function(idx) {
+       var labels = ['🟡 Post-it #1 (Gul)', '🟢 Post-it #2 (Grøn)', '🩷 Post-it #3 (Lyserød)'];
+       var curVal = (appState.trMessages && appState.trMessages[idx]) ? appState.trMessages[idx] : (idx === 0 && appState.trMessage ? appState.trMessage : '');
+       var curExp = (appState.trExpiries && appState.trExpiries[idx]) ? appState.trExpiries[idx] : '';
+       return '<div style="background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:8px; margin-bottom:8px;">' +
+         '<div style="font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">' + labels[idx] + '</div>' +
+         '<textarea id="postItAdminInput_' + idx + '" rows="2" placeholder="Skriv besked på seddel #' + (idx + 1) + '..." style="width:100%; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:13px; margin-bottom:6px; box-sizing:border-box; font-family:inherit;">' + curVal + '</textarea>' +
+                  '<div style="display:flex; align-items:center; gap:4px; margin-bottom:6px;">' +
+           '<span style="font-size:11px; font-weight:600; color:#64748b; white-space:nowrap;">⏳ Udløber:</span>' +
+           '<input type="datetime-local" id="postItAdminExp_' + idx + '" value="' + curExp + '" style="flex:1; min-width:0; padding:4px 6px; border:1px solid #cbd5e1; border-radius:6px; font-size:12px; color:#334155; box-sizing:border-box;">' +
+           '<button type="button" onclick="document.getElementById(\'postItAdminExp_' + idx + '\').blur()" title="Luk kalender" style="padding:4px 7px; background:#16a34a !important; color:#ffffff !important; border:none; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">✓ OK</button>' +
+           '<button type="button" onclick="document.getElementById(\'postItAdminExp_' + idx + '\').value=\'\'" title="Fjern udløbstid" style="padding:4px 7px; background:#e2e8f0 !important; color:#475569 !important; border:none; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer;">✕</button>' +
+         '</div>' +
+
+         '<div style="display:flex; gap:6px;">' +
+           '<button type="button" onclick="submitAdminPostIt(' + idx + ', false, this)" style="flex:2; padding:8px; background:#ca8a04 !important; color:#ffffff !important; border:none; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">📌 Sæt #' + (idx + 1) + ' op</button>' +
+           '<button type="button" onclick="submitAdminPostIt(' + idx + ', true, this)" style="flex:1; padding:8px; background:#ef4444 !important; color:#ffffff !important; border:none; border-radius:6px; font-weight:700; font-size:12px; cursor:pointer;">🗑️ Fjern</button>' +
+         '</div>' +
+       '</div>';
+     }).join('') +
+
+      '</div>' +
+
+      '<div style="font-weight:700; font-size:14px; color:#0f172a; margin:8px 0 6px 0; border-top:1px solid #e2e8f0; padding-top:10px;">🔑 Kollega-koder</div>';
+
+
+    for (var i = 0; i < contacts.length; i++) {
+      var c = contacts[i];
+      if (!c.access) continue;
+
+            var cleanPhone = c.phone.replace(/\s+/g, '');
+      html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px; gap:6px;">';
+      html += '  <div style="min-width:0; flex:1;">';
+      html += '    <div style="font-weight:700; font-size:13px; color:#0f172a;">' + c.name + '</div>';
+
+           var cnt = c.deviceCount || 0;
+
+      if (c.pin) {
+        var extraInfo = cnt > 0 ? ' <span style="color:#64748b; font-weight:400;">(' + cnt + ' enhed' + (cnt > 1 ? 'er' : '') + ')</span>' : '';
+        html += '    <div style="font-size:12px; color:#16a34a; font-weight:700;">Kode: <span style="font-size:14px; letter-spacing:1px;">' + c.pin + '</span>' + extraInfo + '</div>';
+      } else if (cnt > 1) {
+        html += '    <div style="font-size:12px; color:#d97706; font-weight:700;">⚠️ Aktiveret (' + cnt + ' enheder)</div>';
+      } else {
+        html += '    <div style="font-size:12px; color:#64748b;">✅ Aktiveret (' + cnt + ' enhed)</div>';
+      }
+
+      html += '  </div>';
+
+      html += '  <div style="display:flex; gap:4px; flex-shrink:0;">';
+      if (c.pin) {
+        var smsBody = encodeURIComponent('Hej ' + c.name.split(' ')[0] + ', din engangskode til IDverde Horsens-appen er: ' + c.pin);
+        html += '    <a href="sms:' + cleanPhone + '?body=' + smsBody + '" style="background:#3b82f6; color:white; text-decoration:none; padding:6px 8px; border-radius:6px; font-weight:700; font-size:11px;">💬 Send</a>';
+      }
+      html += '    <button type="button" onclick="createNewColleaguePin(' + c.row + ', this)" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#334155; padding:6px 8px; border-radius:6px; font-weight:700; font-size:11px; cursor:pointer;" title="Tilføj ekstra enhed">🔄 Ny kode</button>';
+      if (c.hasDevices) {
+        html += '    <button type="button" onclick="resetColleagueDevices(' + c.row + ', \'' + c.name.replace(/'/g, "\\'") + '\', this)" style="background:#fef2f2; border:1px solid #fca5a5; color:#b91c1c; padding:6px 8px; border-radius:6px; font-weight:700; font-size:11px; cursor:pointer;" title="Smid alle gamle enheder af">🗑️</button>';
+      }
+      html += '  </div>';
+      html += '</div>';
+    }
+
+    listEl.innerHTML = html || '<div style="font-size:12px; color:#64748b;">Ingen brugere med adgang fundet.</div>';
+  }
+
+    function createNewColleaguePin(rowNum, btn) {
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '...';
+    }
+    var savedKey = '';
+    try { savedKey = localStorage.getItem('idv_device_key') || ''; } catch (e) {}
+    google.script.run.withSuccessHandler(function(res) {
+      if (res && res.success) {
+        loadData();
+      } else if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🔄 Ny kode';
+      }
+    }).generateNewPinForRow(rowNum, savedKey, '');
+  }
+
+
+  function resetColleagueDevices(rowNum, name, btn) {
+    if (!confirm('Vil du nulstille alle tilknyttede enheder for ' + name + ' og lave en ny engangskode?')) return;
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '...';
+    }
+    var savedKey = localStorage.getItem('idv_device_key') || '';
+    google.script.run.withSuccessHandler(function(res) {
+      if (res && res.success) {
+        loadData();
+      } else if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🗑️';
+      }
+    }).resetDevicesForRow(rowNum, savedKey);
+  }
+  // === OMRÅDEKORT (LEAFLET + OPENSTREETMAP) ===
+  var mapInstance = null;
+  var mapPinsLayer = null;
+  var userLocationMarker = null;
+  var cachedCoords = null;
+  var mapOnlyFavs = false;
+  var leafletReady = false;
+
+   function loadLeafletLibrary(callback) {
+    if (window.L) {
+      leafletReady = true;
+      callback();
+      return;
+    }
+    var dot = String.fromCharCode(46);
+    var base = 'https://unpkg' + dot + 'com/leaflet@1' + dot + '9' + dot + '4/dist/';
+
+    var css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = base + 'leaflet' + dot + 'css';
+    document.head.appendChild(css);
+
+    var script = document.createElement('script');
+    script.src = base + 'leaflet' + dot + 'js';
+    script.onload = function() {
+      leafletReady = true;
+      callback();
+    };
+    document.head.appendChild(script);
+  }
+
+  function toggleMapPanel() {
+    var panel = document.getElementById('mapOverviewPanel');
+    if (!panel) return;
+    var isOpen = panel.style.display === 'flex';
+    if (isOpen) {
+      panel.style.display = 'none';
+      return;
+    }
+
+    panel.style.display = 'flex';
+    var statusEl = document.getElementById('mapStatusText');
+    if (statusEl) statusEl.textContent = 'Indlæser kort og adresser...';
+
+    loadLeafletLibrary(function() {
+      if (!mapInstance) {
+        mapInstance = L.map('leafletMapBox').setView([55.8607, 9.8503], 11);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap'
+        }).addTo(mapInstance);
+        mapPinsLayer = L.layerGroup().addTo(mapInstance);
+      }
+      setTimeout(function() { mapInstance.invalidateSize(); }, 100);
+
+      if (cachedCoords) {
+        drawAddressPinsOnMap(cachedCoords);
+      } else {
+        google.script.run.withSuccessHandler(function(coords) {
+          cachedCoords = coords || {};
+          drawAddressPinsOnMap(cachedCoords);
+        }).getAddressCoordinates();
+      }
+    });
+  }
+
+  function toggleMapOnlyFavs() {
+    mapOnlyFavs = !mapOnlyFavs;
+    var btn = document.getElementById('mapFavToggleBtn');
+    if (btn) {
+      btn.style.background = mapOnlyFavs ? '#fef08a' : '#f8fafc';
+      btn.style.borderColor = mapOnlyFavs ? '#eab308' : '#cbd5e1';
+      btn.textContent = mapOnlyFavs ? '★ Kun favoritter' : '☆ Kun favoritter';
+    }
+    if (cachedCoords) drawAddressPinsOnMap(cachedCoords);
+  }
+
+  function drawAddressPinsOnMap(coordsMap) {
+    if (!mapInstance || !mapPinsLayer) return;
+    mapPinsLayer.clearLayers();
+
+    var favs = {};
+    try {
+      favs = JSON.parse(localStorage.getItem('idv_favorites') || '{}');
+    } catch (e) {}
+
+    var addrs = (appState && appState.addresses) ? appState.addresses : [];
+    var bounds = [];
+    var count = 0;
+
+    for (var i = 0; i < addrs.length; i++) {
+      var a = addrs[i];
+      if (mapOnlyFavs && !favs[a.name]) continue;
+
+      var c = coordsMap[a.name];
+      if (!c || !c.lat || !c.lng) continue;
+
+      var fullAddr = /\b\d{4}\b/.test(a.name) ? a.name : a.name + ', 8700 Horsens';
+            var dot = String.fromCharCode(46);
+      var mapsUrl = 'https://www' + dot + 'google' + dot + 'com/maps/search/?api=1&query=' + encodeURIComponent(fullAddr);
+
+      var titleLine = a.projectNo ? ('<strong>' + a.projectNo + '</strong><br>') : '';
+
+      var popupHtml = '<div style="font-family:sans-serif; min-width:160px;">' +
+        titleLine +
+        '<span style="font-size:13px; color:#334155;">' + a.name + '</span><br>' +
+        '<a href="' + mapsUrl + '" target="_blank" style="display:inline-block; margin-top:8px; padding:6px 12px; background:#2563eb; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:700; font-size:12px;">📍 Kør hertil</a>' +
+      '</div>';
+
+      L.marker([c.lat, c.lng]).bindPopup(popupHtml).addTo(mapPinsLayer);
+      bounds.push([c.lat, c.lng]);
+      count++;
+    }
+
+    var countEl = document.getElementById('mapPinCount');
+    if (countEl) countEl.textContent = count;
+
+    var statusEl = document.getElementById('mapStatusText');
+    if (statusEl) {
+      statusEl.textContent = count > 0
+        ? 'Tryk på en nål for at se navn, adresse og Kør-knap.'
+        : 'Ingen adresser fundet til visning.';
+    }
+
+    if (bounds.length > 0) {
+      mapInstance.fitBounds(bounds, { padding: [30, 30] });
+    }
+  }
+
+  function locateUserOnMap() {
+    var statusEl = document.getElementById('mapStatusText');
+    if (!navigator.geolocation) {
+      if (statusEl) statusEl.textContent = 'Din enhed understøtter ikke GPS-placering.';
+      return;
+    }
+    if (statusEl) statusEl.textContent = 'Finder din GPS-placering...';
+
+    navigator.geolocation.getCurrentPosition(function(pos) {
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      if (!mapInstance) return;
+
+      if (userLocationMarker) {
+        mapInstance.removeLayer(userLocationMarker);
+      }
+      userLocationMarker = L.circleMarker([lat, lng], {
+        radius: 9,
+        fillColor: '#2563eb',
+        color: '#ffffff',
+        weight: 3,
+        opacity: 1,
+        fillOpacity: 0.9
+      }).bindPopup('<strong>🔵 Her er du nu</strong>').addTo(mapInstance);
+
+      mapInstance.setView([lat, lng], 13);
+      if (statusEl) statusEl.textContent = 'Viser din placering (blå prik).';
+    }, function() {
+      if (statusEl) statusEl.textContent = 'Kunne ikke hente placering – tjek at GPS er slået til.';
+    });
+  }
+  function stampVersionNow(btn) {
+    if (btn) btn.textContent = '⏳ Gemmer...';
+    google.script.run.withSuccessHandler(function(res) {
+      if (res && res.version) {
+        appState.version = res.version;
+        var footerEl = document.querySelector('.footer');
+        if (footerEl) footerEl.textContent = 'Udviklet af John Horsens 2026 • ' + res.version;
+        if (btn) {
+          btn.style.background = '#16a34a';
+          btn.textContent = '✅ Opdateret til nu!';
+          setTimeout(function() {
+            btn.style.background = '#0f172a';
+            btn.textContent = '🔄 Sæt opdateringstidspunkt til nu';
+          }, 2500);
+        }
+      }
+    }).stampAppUpdatedNow();
+  }
+
+  function toggleNewAddrBox() {
+    var box = document.getElementById('newAddrAdminBox');
+    if (!box) return;
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function submitNewAddressAdmin(btn) {
+    var projEl = document.getElementById('newAddrProjInp');
+    var nameEl = document.getElementById('newAddrNameInp');
+    var projNo = projEl ? projEl.value.trim() : '';
+    var addrName = nameEl ? nameEl.value.trim() : '';
+
+    if (!addrName) {
+      alert('Skriv venligst en adresse først.');
+      return;
+    }
+
+    var quotas = {};
+    var qInputs = document.querySelectorAll('.new-addr-quota');
+    for (var i = 0; i < qInputs.length; i++) {
+      var tName = qInputs[i].getAttribute('data-task');
+      var val = parseInt(qInputs[i].value, 10);
+      if (tName && !isNaN(val) && val > 0) {
+        quotas[tName] = val;
+      }
+    }
+
+    var devKey = localStorage.getItem('idv_device_key') || '';
+    if (!devKey && appState && appState.isAdmin) devKey = 'ADMIN_OK';
+    if (btn) btn.textContent = '⏳ Gemmer i Google Sheets...';
+
+    google.script.run.withSuccessHandler(function(res) {
+      if (btn) btn.textContent = '💾 Gem adresse';
+      if (res && res.success) {
+        if (projEl) projEl.value = '';
+        if (nameEl) nameEl.value = '';
+        for (var j = 0; j < qInputs.length; j++) qInputs[j].value = '';
+        toggleNewAddrBox();
+        loadData();
+      } else {
+        alert((res && res.error) ? res.error : 'Kunne ikke gemme adressen.');
+      }
+    }).addNewAddressAdmin(devKey, projNo, addrName, quotas);
+  }
+    if (!window._postItExpiryTimer) {
+    window._postItExpiryTimer = setInterval(updateTrMessageBox, 30000);
+  }
+
+           function togglePostItAdminBox() {
+    var box = document.getElementById('postItAdminBox');
+    if (!box) return;
+    var isOpening = box.style.display === 'none';
+    box.style.display = isOpening ? 'block' : 'none';
+    if (isOpening && appState) {
+      var msgs = Array.isArray(appState.trMessages) ? appState.trMessages : [appState.trMessage || '', '', ''];
+      var exps = Array.isArray(appState.trExpiries) ? appState.trExpiries : ['', '', ''];
+      for (var i = 0; i < 3; i++) {
+        var inp = document.getElementById('postItAdminInput_' + i);
+        if (inp) inp.value = msgs[i] || '';
+        var expInp = document.getElementById('postItAdminExp_' + i);
+        if (expInp) expInp.value = exps[i] || '';
+      }
+    }
+  }
+
+  function submitAdminPostIt(slotIdx, clearIt, btn) {
+    var inp = document.getElementById('postItAdminInput_' + slotIdx);
+    var expInp = document.getElementById('postItAdminExp_' + slotIdx);
+    var textToSave = clearIt ? '' : (inp ? inp.value.trim() : '');
+    var expToSave = clearIt ? '' : (expInp ? expInp.value.trim() : '');
+    if (clearIt) {
+      if (inp) inp.value = '';
+      if (expInp) expInp.value = '';
+    }
+    var origText = btn ? btn.textContent : '';
+    var origBg = btn ? btn.style.getPropertyValue('background') : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = clearIt ? 'Fjerner...' : 'Gemmer...';
+    }
+    var devKey = '';
+    try { devKey = localStorage.getItem('idv_device_key') || ''; } catch (e) {}
+
+    google.script.run.withSuccessHandler(function(res) {
+      if (res && res.success) {
+        if (appState) {
+          appState.trMessages = res.messages || ['', '', ''];
+          appState.trExpiries = res.expiries || ['', '', ''];
+          appState.trMessage = appState.trMessages[0] || appState.trMessages[1] || appState.trMessages[2] || '';
+        }
+        updateTrMessageBox();
+        if (btn) {
+          btn.style.setProperty('background', '#16a34a', 'important');
+          btn.textContent = clearIt ? '✅ Fjernet!' : '✅ Sat op!';
+        }
+        setTimeout(function() {
+          if (btn) {
+            btn.disabled = false;
+            if (origBg) btn.style.setProperty('background', origBg, 'important');
+            btn.textContent = origText;
+          }
+          var adminPanel = document.getElementById('adminPanel');
+          if (adminPanel) adminPanel.style.display = 'none';
+        }, 700);
+      } else {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+        alert((res && res.error) ? res.error : 'Kunne ikke opdatere beskeden.');
+      }
+    }).saveAdminPostIt(devKey, slotIdx, textToSave, expToSave);
+  }
+
+
+</script>
+<script>
+  var favs = JSON.parse(localStorage.getItem('favAddrsV1') || '{}');
+  var onlyFavs = localStorage.getItem('onlyFavsV1') === 'true';
+  var sortMode = localStorage.getItem('sortModeV1') || 'alpha';
+
+  var toolRow = document.createElement('div');
+  toolRow.style.cssText = 'display:flex; gap:8px; margin:0 12px 12px 12px;';
+
+  var favFilterBtn = document.createElement('button');
+  favFilterBtn.style.cssText = 'flex:2; padding:10px 8px; border-radius:10px; border:1px solid #cbd5e1; font-weight:700; font-size:13px; cursor:pointer; transition:0.2s;';
+
+  function updateFavBtnStyle() {
+    favFilterBtn.textContent = onlyFavs ? '★ Vis alle adresser' : '☆ Vis kun favoritter';
+    favFilterBtn.style.background = onlyFavs ? '#fef08a' : '#ffffff';
+    favFilterBtn.style.borderColor = onlyFavs ? '#eab308' : '#cbd5e1';
+    favFilterBtn.style.color = onlyFavs ? '#854d0e' : '#334155';
+  }
+  updateFavBtnStyle();
+
+  favFilterBtn.onclick = function() {
+    onlyFavs = !onlyFavs;
+    localStorage.setItem('onlyFavsV1', onlyFavs);
+    updateFavBtnStyle();
+    render();
+  };
+
+  var sortSelect = document.createElement('select');
+  sortSelect.style.cssText = 'flex:1; padding:10px 8px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:13px; outline:none;';
+  sortSelect.innerHTML = '<option value="alpha">A → Å</option><option value="project">Projektnr.</option><option value="urgent">Mest bagud</option>';
+  sortSelect.value = sortMode;
+  sortSelect.onchange = function() {
+    sortMode = sortSelect.value;
+    localStorage.setItem('sortModeV1', sortMode);
+    render();
+  };
+
+    favFilterBtn.style.flex = '0 0 auto';
+  favFilterBtn.style.whiteSpace = 'nowrap';
+  favFilterBtn.textContent = onlyFavs ? '★ Favoritter' : '☆ Favoritter';
+  var origFavClick = favFilterBtn.onclick;
+  favFilterBtn.onclick = function() {
+    if (origFavClick) origFavClick();
+    favFilterBtn.textContent = onlyFavs ? '★ Favoritter' : '☆ Favoritter';
+  };
+
+  var calMoveBtn = document.createElement('button');
+  calMoveBtn.type = 'button';
+  calMoveBtn.className = 'cal-trigger';
+  calMoveBtn.id = 'calBtn';
+  calMoveBtn.title = 'Planlægning';
+  calMoveBtn.style.cssText = 'padding:9px 11px; flex-shrink:0; position:relative;';
+  calMoveBtn.innerHTML = '📅<span class="cal-badge-dot" id="calDot"></span>';
+  calMoveBtn.onclick = function() { toggleCalendarPanel(); };
+
+  var statsMoveBtn = document.createElement('button');
+  statsMoveBtn.type = 'button';
+  statsMoveBtn.className = 'cal-trigger';
+  statsMoveBtn.id = 'statsBtn';
+  statsMoveBtn.title = 'Sæson-status til chef';
+  statsMoveBtn.style.cssText = 'padding:9px 11px; flex-shrink:0;';
+  statsMoveBtn.textContent = '📊';
+  statsMoveBtn.onclick = function() { toggleStatsPanel(); };
+
+  toolRow.appendChild(favFilterBtn);
+  toolRow.appendChild(sortSelect);
+  toolRow.appendChild(calMoveBtn);
+  toolRow.appendChild(statsMoveBtn);
+
+
+  var sBox = document.querySelector('.search-box');
+  sBox.parentNode.insertBefore(toolRow, sBox.nextSibling);
+
+  function toggleFav(name) {
+    if (favs[name]) delete favs[name];
+    else favs[name] = true;
+    localStorage.setItem('favAddrsV1', JSON.stringify(favs));
+    render();
+  }
+
+      function getSortedAddresses(list) {
+    var copy = list.slice();
+    if (sortMode === 'alpha') {
+      copy.sort(function(a, b) { return a.name.localeCompare(b.name, 'da'); });
+    } else if (sortMode === 'project') {
+      copy.sort(function(a, b) {
+        var pA = a.projectNo ? a.projectNo.toString().trim() : '';
+        var pB = b.projectNo ? b.projectNo.toString().trim() : '';
+        if (!pA && !pB) return a.name.localeCompare(b.name, 'da');
+        if (!pA) return 1;
+        if (!pB) return -1;
+        var cmp = pA.localeCompare(pB, 'da', { numeric: true });
+        return cmp !== 0 ? cmp : a.name.localeCompare(b.name, 'da');
+      });
+    } else if (sortMode === 'urgent') {
+
+      copy.sort(function(a, b) {
+        function getMinPct(addr) {
+          var minP = 1;
+          for (var t in addr.quotas) {
+            var q = addr.quotas[t];
+            if (q > 0) {
+              var d = addr.logs.filter(function(l) { return l.task.toLowerCase() === t.toLowerCase(); }).length;
+              var p = d / q;
+              if (p < minP) minP = p;
+            }
+          }
+          return minP;
+        }
+        return getMinPct(a) - getMinPct(b);
+      });
+    }
+    return copy;
+  }
+</script>
+</body>
+</html>
