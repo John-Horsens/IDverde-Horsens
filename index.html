@@ -2051,7 +2051,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
       html += '  <div style="display:flex; gap:4px; flex-shrink:0;">';
       if (c.pin) {
-        var smsBody = encodeURIComponent('Hej ' + c.name.split(' ')[0] + ',\nHer er vores nye IDverde Horsens-app til marken:\nhttps://github.io personlige engangskode er: ' + c.pin + '\n(Husk at trykke "Føj til hjemmeskærm / Installér app" i browseren)');
+        var smsBody = encodeURIComponent('Hej ' + c.name.split(' ')[0] + ',\nHer er vores nye IDverde Horsens-app til marken:\nhttps://affaldskalender.github.io/IDverde-Horsens/ personlige engangskode er: ' + c.pin + '\n(Husk at trykke "Føj til hjemmeskærm / Installér app" i browseren)');
         html += '    <a href="sms:' + cleanPhone + '?body=' + smsBody + '" style="background:#3b82f6; color:white; text-decoration:none; padding:6px 8px; border-radius:6px; font-weight:700; font-size:11px;">💬 Send</a>';
       }
       html += '    <button type="button" onclick="createNewColleaguePin(' + c.row + ', this)" style="background:#f1f5f9; border:1px solid #cbd5e1; color:#334155; padding:6px 8px; border-radius:6px; font-weight:700; font-size:11px; cursor:pointer;" title="Tilføj ekstra enhed">🔄 Ny kode</button>';
