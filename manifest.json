@@ -1,4 +1,4 @@
-{
+{{
   "name": "IDverde Horsens",
   "short_name": "IDverde",
   "start_url": ".",
@@ -7,9 +7,14 @@
   "theme_color": "#1e293b",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%231e293b'/%3E%3Cpath d='M42 65 C84 30, 146 34, 165 73 C130 61, 84 61, 54 84 Z' fill='%2336a882'/%3E%3Cpath d='M161 84 C138 123, 77 130, 38 100 C73 107, 119 104, 150 80 Z' fill='%23a4c639'/%3E%3Ctext x='96' y='161' font-family='sans-serif' font-size='34' font-weight='bold' fill='white' text-anchor='middle'%3EHORSENS%3C/text%3E%3C/svg%3E",
+      "src": "icon.png",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
     }
   ]
 }
