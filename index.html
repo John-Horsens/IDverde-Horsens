@@ -9,11 +9,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="IDverde">
-  <link rel="apple-touch-icon" href="https://ibb.co">
-  <link rel="icon" href="https://ibb.co">
 
   <script>
-    // === AUTOMATISK BRO TIL GOOGLE SHEETS ===
     var GAS_URL = "https://script.google.com/macros/s/AKfycbx-pRObIx3C6s9Un5Feg3pYERjElXHccuSwR2MnIeK8B2PTU8WX7ekKtAOrK8a3o7uv1Q/exec";
 
     window.google = {
@@ -44,17 +41,6 @@
               fetch(GAS_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: prop, args: args })
-              }).catch(function(err) { console.error('Fejl:', err); });
-            };
-          }
-        })
-      }
-    };
-            return function() {
-              var args = Array.prototype.slice.call(arguments);
-              fetch(GAS_URL, {
-                method: 'POST',
                 body: JSON.stringify({ action: prop, args: args })
               }).catch(function(err) { console.error('Fejl:', err); });
             };
