@@ -1,7 +1,8 @@
 {
   "name": "IDverde Horsens",
   "short_name": "IDverde",
-  "start_url": "./index.html",
+  "start_url": "/IDverde-Horsens/",
+  "scope": "/IDverde-Horsens/",
   "display": "standalone",
   "background_color": "#1e293b",
   "theme_color": "#1e293b",
@@ -9,12 +10,14 @@
     {
       "src": "https://ibb.co",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "https://ibb.co",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
