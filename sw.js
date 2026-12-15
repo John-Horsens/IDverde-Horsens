@@ -1,3 +1,4 @@
+// Version 2 - tving opdatering
 self.addEventListener('install', function(e) {
   self.skipWaiting();
 });
@@ -7,5 +8,5 @@ self.addEventListener('activate', function(e) {
 });
 
 self.addEventListener('fetch', function(e) {
-  e.respondWith(fetch(e.request));
+  e.respondWith(fetch(e.request, { cache: 'no-store' }));
 });
