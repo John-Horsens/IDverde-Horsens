@@ -2084,7 +2084,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       html += '    <div style="font-size:12px; color:#64748b; margin-top:1px;">' + c.phone + '</div>';
       html += '  </div>';
 
-      html += '  <div style="display:flex; gap:5px; flex-shrink:0;">';
+   html += '  <div style="display:flex; gap:5px; flex-shrink:0;">';
       html += '    <a href="tel:' + cleanPhone + '" title="Ring op" style="background:#16a34a; color:white; text-decoration:none; width:36px; height:36px; border-radius:8px; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center;">📞</a>';
       html += '    <a href="sms:' + cleanPhone + '" title="Send SMS" style="background:#3b82f6; color:white; text-decoration:none; width:36px; height:36px; border-radius:8px; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:center;">💬</a>';
       if (cleanEmail) {
@@ -2093,11 +2093,11 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
         html += '    <span style="width:36px; height:36px; display:inline-block;"></span>';
       }
       html += '  </div>';
+      html += '</div>';
     }
 
     container.innerHTML = html;
   }
-
     function updateTrMessageBox() {
     var box = document.getElementById('trMessageBox');
     if (!box) return;
