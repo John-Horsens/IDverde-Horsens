@@ -180,7 +180,7 @@
       <h1 class="title">Horsens</h1>
     </div>
          <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-      <button class="cal-trigger" id="phoneBtn" onclick="togglePhonePanel()" title="Telefonliste Horsens">📞</button>
+      <button class="cal-trigger" id="phoneBtn" onclick="togglePhonePanel()" title="Kontakter Horsens">👥</button>
       <button class="settings-trigger" id="settingsBtn" onclick="toggleSettingsPanel()" title="Indstillinger">⚙</button>
       <button class="cal-trigger" id="adminBtn" onclick="toggleAdminPanel()" title="Admin-panel" style="display:none; background:#fef3c7; border-color:#f59e0b;">🔑</button>
     </div>
@@ -2009,6 +2009,61 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       container.innerHTML = '<div style="text-align:center; color:#64748b; padding:20px; font-size:14px;">Ingen kontakter fundet.<br><span style="font-size:12px;">Tjek fanen "Telefonliste" i dit Google Sheet.</span></div>';
       return;
     }
+
+    var html = '';
+    var fieldNumbers = [];
+    var fieldEmails = [];
+    for (var f = 0; f < contacts.length; f++) {
+      var roleLower = (contacts[f].role || '').toLowerCase();
+      var isOfficeOrBoss = roleLower.indexOf('leder') !== -1 ||
+                           roleLower.indexOf('chef') !== -1 ||
+                           roleLower.indexOf('kontor') !== -1 ||
+                           roleLower.indexOf('driftschef') !== -1;
+      if (!isOfficeOrBoss) {
+        var num = contacts[f].phone.replace(/\s+/g, '');
+        if (num && fieldNumbers.indexOf(num) === -1) fieldNumbers.push(num);
+        var mail = (contacts[f].email || '').trim();
+        if (mail && fieldEmails.indexOf(mail) === -1) fieldEmails.push(mail);
+      }
+    }
+
+    if ((fieldNumbers.length > 0 || fieldEmails.length > 0) && query === '') {
+      html += '<div style="display:flex; gap:6px; margin-bottom:10px;">';
+      if (fieldNumbers.length > 0) {
+        html += '<a href="sms:' + fieldNumbers.join(',') + '" style="flex:1; text-align:center; background:#eff6ff; border:1px solid #93c5fd; color:#1d4ed8; text-decoration:none; padding:7px 6px; border-radius:8px; font-weight:700; font-size:12px; white-space:nowrap;">💬 Fælles-SMS (' + fieldNumbers.length + ')</a>';
+      }
+      if (fieldEmails.length > 0) {
+        html += '<a href="mailto:' + fieldEmails.join(',') + '" style="flex:1; text-align:center; background:#f8fafc; border:1px solid #cbd5e1; color:#334155; text-decoration:none; padding:7px 6px; border-radius:8px; font-weight:700; font-size:12px; white-space:nowrap;">✉️ Fælles-Mail (' + fieldEmails.length + ')</a>';
+      }
+      html += '</div>';
+    }
+
+    for (var i = 0; i < filtered.length; i++) {
+      var c = filtered[i];
+      var cleanPhone = c.phone.replace(/\s+/g, '');
+      var cleanEmail = (c.email || '').trim();
+
+      html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:9px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:7px; gap:8px;">';
+      html += '  <div style="min-width:0; flex:1;">';
+      html += '    <div style="font-weight:700; font-size:14px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + c.name + '</div>';
+      if (c.role) {
+        html += '    <div style="font-size:11px; color:#475569; font-weight:600;">' + c.role + '</div>';
+      }
+      html += '    <div style="font-size:12px; color:#64748b; margin-top:1px;">' + c.phone + '</div>';
+      html += '  </div>';
+
+      html += '  <div style="display:flex; gap:5px; flex-shrink:0;">';
+      if (cleanEmail) {
+        html += '    <a href="mailto:' + encodeURIComponent(cleanEmail) + '" title="Send mail til ' + c.name + '" style="background:#64748b; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">✉️</a>';
+      }
+      html += '    <a href="sms:' + cleanPhone + '" title="Send SMS" style="background:#3b82f6; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">💬</a>';
+      html += '    <a href="tel:' + cleanPhone + '" title="Ring op" style="background:#16a34a; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">📞</a>';
+      html += '  </div>';
+      html += '</div>';
+    }
+
+    container.innerHTML = html;
+  }
 
     var html = '';
     // --- NYT: Knap til Fælles-SMS kun til folk i marken ---
