@@ -2065,23 +2065,6 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     container.innerHTML = html;
   }
 
-    var html = '';
-    // --- NYT: Knap til Fælles-SMS kun til folk i marken ---
-    var fieldNumbers = [];
-    for (var f = 0; f < contacts.length; f++) {
-      var roleLower = (contacts[f].role || '').toLowerCase();
-      // Udelukker ledere, chefer og kontorfolk
-      var isOfficeOrBoss = roleLower.indexOf('leder') !== -1 ||
-                           roleLower.indexOf('chef') !== -1 ||
-                           roleLower.indexOf('kontor') !== -1 ||
-                           roleLower.indexOf('driftschef') !== -1;
-      
-
-      html += '</div>';
-    }
-
-    container.innerHTML = html;
-  }
     function updateTrMessageBox() {
     var box = document.getElementById('trMessageBox');
     if (!box) return;
