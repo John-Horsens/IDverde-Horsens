@@ -329,6 +329,38 @@
     </div>
     <div id="adminPinSection" style="display: none;">
       <div id="adminPinList"></div>
+
+      <div style="border-top:1px solid #e2e8f0; margin-top:12px; padding-top:12px;">
+        <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">👤 Opret ny medarbejder</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <input type="text" id="newColName" placeholder="Fulde navn..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+          <div style="display:flex; gap:6px;">
+            <input type="tel" id="newColPhone" placeholder="Mobilnr..." style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+            <input type="text" id="newColRole" placeholder="Rolle (f.eks. Græsteam)" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+          </div>
+          <input type="email" id="newColEmail" placeholder="Mailadresse (valgfri)..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
+            <label style="font-size:13px; font-weight:600; color:#334155; display:flex; align-items:center; gap:6px; cursor:pointer;">
+              <input type="checkbox" id="newColAccess" checked style="width:18px; height:18px;"> Giv app-adgang (laver kode)
+            </label>
+            <button type="button" onclick="adminCreateNewContact(this)" style="padding:9px 14px; background:#16a34a; color:#ffffff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;">+ Opret</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid #e2e8f0; margin-top:12px; padding-top:12px;">
+        <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">✉️ Tilføj / ret mailadresse</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <select id="adminEmailSelect" onclick="populateAdminEmailDropdown()" onchange="onSelectEmailEmployee()" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#ffffff;">
+            <option value="">Vælg medarbejder...</option>
+          </select>
+          <div style="display:flex; gap:6px;">
+            <input type="email" id="adminEmailInput" placeholder="Skriv e-mail (lad stå tom for at slette)" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+            <button type="button" onclick="adminSaveEmail(this)" style="padding:9px 14px; background:#2563eb; color:#ffffff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;">💾 Gem</button>
+          </div>
+        </div>
+      </div>
+
           <!-- Admin fødselsdagssektion -->
           <div class="admin-section" id="adminBirthdaySection" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
@@ -2863,6 +2895,93 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
   setInterval(injectBirthdaysIntoCalendar, 500);
   setTimeout(initBirthdays, 800);
+     setInterval(injectBirthdaysIntoCalendar, 500);
+  setTimeout(initBirthdays, 800);
+
+  function adminCreateNewContact(btn) {
+    var nameEl = document.getElementById('newColName');
+    var phoneEl = document.getElementById('newColPhone');
+    var roleEl = document.getElementById('newColRole');
+    var emailEl = document.getElementById('newColEmail');
+    var accEl = document.getElementById('newColAccess');
+
+    var name = nameEl ? nameEl.value.trim() : '';
+    var phone = phoneEl ? phoneEl.value.trim() : '';
+    var role = roleEl ? roleEl.value.trim() : '';
+    var email = emailEl ? emailEl.value.trim() : '';
+    var giveAcc = accEl ? accEl.checked : true;
+
+    if (!name || !phone) {
+      alert('Skriv både navn og mobilnummer på den nye medarbejder.');
+      return;
+    }
+
+    var origText = btn ? btn.textContent : '+ Opret';
+    if (btn) { btn.disabled = true; btn.textContent = 'Opretter...'; }
+    var devKey = localStorage.getItem('idv_device_key') || '';
+
+    google.script.run.withSuccessHandler(function(res) {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
+      if (res && res.success) {
+        if (nameEl) nameEl.value = '';
+        if (phoneEl) phoneEl.value = '';
+        if (roleEl) roleEl.value = '';
+        if (emailEl) emailEl.value = '';
+        loadData();
+      } else {
+        alert((res && res.error) ? res.error : 'Kunne ikke oprette medarbejderen.');
+      }
+    }).addNewContactAdmin(devKey, name, phone, role, email, giveAcc);
+  }
+
+  function populateAdminEmailDropdown() {
+    var sel = document.getElementById('adminEmailSelect');
+    if (!sel) return;
+    var contacts = (appState && appState.contacts) ? appState.contacts : [];
+    var cur = sel.value;
+    var html = '<option value="">Vælg medarbejder...</option>';
+    contacts.forEach(function(c) {
+      var tag = c.email ? ' (✉️ ' + c.email + ')' : '';
+      html += '<option value="' + c.row + '">' + c.name + tag + '</option>';
+    });
+    sel.innerHTML = html;
+    if (cur) sel.value = cur;
+  }
+
+  function onSelectEmailEmployee() {
+    var sel = document.getElementById('adminEmailSelect');
+    var inp = document.getElementById('adminEmailInput');
+    if (!sel || !inp) return;
+    var rowNum = parseInt(sel.value, 10);
+    var contacts = (appState && appState.contacts) ? appState.contacts : [];
+    var found = contacts.find(function(c) { return c.row === rowNum; });
+    inp.value = (found && found.email) ? found.email : '';
+  }
+
+  function adminSaveEmail(btn) {
+    var sel = document.getElementById('adminEmailSelect');
+    var inp = document.getElementById('adminEmailInput');
+    var rowNum = sel ? parseInt(sel.value, 10) : 0;
+    var emailVal = inp ? inp.value.trim() : '';
+    if (!rowNum) {
+      alert('Vælg først en medarbejder på listen.');
+      return;
+    }
+    var origText = btn ? btn.textContent : '💾 Gem';
+    if (btn) { btn.disabled = true; btn.textContent = '...'; }
+    var devKey = localStorage.getItem('idv_device_key') || '';
+
+    google.script.run.withSuccessHandler(function(res) {
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
+      if (res && res.success) {
+        if (sel) sel.value = '';
+        if (inp) inp.value = '';
+        loadData();
+      } else {
+        alert((res && res.error) ? res.error : 'Kunne ikke gemme e-mail.');
+      }
+    }).saveContactEmail(devKey, rowNum, emailVal);
+  }
 </script>
 </body>
 </html>
