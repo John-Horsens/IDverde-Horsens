@@ -287,6 +287,32 @@
         <input type="number" id="inpReminderDays" class="settings-days-input" min="1" max="365" value="14" oninput="saveReminderSettings()">
         <span style="font-size: 13px; color: #64748b; font-weight: 600;">dage</span>
       </div>
+          <!-- Fødselsdagsindstilling -->
+          <div class="setting-row" id="birthdaySettingRow" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <div style="font-weight:600;font-size:14px;">Fødselsdagshilsen</div>
+                <div style="font-size:12px;opacity:0.75;">Vis fødselsdagsønske ved login på selve dagen</div>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                <input type="checkbox" id="chkBirthdayGreeting" checked />
+                <span style="font-size:13px;">Aktiv</span>
+              </label>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+              <div>
+                <label for="inpMyBirthday" style="display:block;font-size:12px;opacity:0.8;margin-bottom:4px;">Din fødselsdag</label>
+                <input type="date" id="inpMyBirthday" style="width:100%;" />
+              </div>
+              <div>
+                <label for="inpBirthdayNote" style="display:block;font-size:12px;opacity:0.8;margin-bottom:4px;">Personlig note (valgfri)</label>
+                <input type="text" id="inpBirthdayNote" placeholder="F.eks. Tillykke med dagen!" style="width:100%;" />
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+              <button type="button" id="btnSaveMyBirthday">Gem fødselsdag</button>
+            </div>
+          </div>
     </div>
 
     <div style="display: block; width: 100%; border-top: 1px solid #e2e8f0; margin-top: 12px; padding-top: 12px;">
@@ -325,10 +351,33 @@
     </div>
     <div id="adminPinSection" style="display: none;">
       <div id="adminPinList"></div>
+          <!-- Admin fødselsdagssektion -->
+          <div class="admin-section" id="adminBirthdaySection" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <strong style="font-size:14px;">Bruger-fødselsdage (Admin)</strong>
+              <button type="button" id="btnTestBirthdayPopup">Test popup</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px;margin-bottom:8px;">
+              <input type="text" id="inpAdminBdayName" placeholder="Brugernavn" />
+              <input type="date" id="inpAdminBdayDate" />
+              <button type="button" id="btnAdminAddBday">Tilføj</button>
+            </div>
+            <div id="adminBirthdayList" style="display:flex;flex-direction:column;gap:6px;font-size:13px;"></div>
+          </div>
     </div>
   </div>
 
-  <div id="trMessageBox" style="display:none;"></div>
+  <!-- Fødselsdags-popup -->
+    <div id="birthdayPopupBox" class="popup-box" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;">
+      <div style="max-width:400px;width:100%;border-radius:16px;padding:22px;background:#1e293b;color:#f8fafc;border:1px solid rgba(255,255,255,0.14);text-align:center;">
+        <div style="font-size:36px;line-height:1;margin-bottom:10px;">🎂🎉</div>
+        <h3 id="birthdayPopupTitle" style="margin:0 0 6px;font-size:20px;font-weight:700;">Tillykke med fødselsdagen!</h3>
+        <p id="birthdayPopupText" style="margin:0 0 16px;font-size:14px;opacity:0.9;line-height:1.45;">Vi ønsker dig en helt fantastisk dag!</p>
+        <button type="button" id="btnCloseBirthdayPopup" style="padding:8px 18px;border-radius:10px;border:none;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer;">Tak!</button>
+      </div>
+    </div>
+
+    <div id="trMessageBox" style="display:none;"></div>
 
   <div class="team-tabs">
     <button class="team-btn" id="btn_grass" onclick="setTeam('grass')">Gr&aelig;steam</button>
@@ -365,6 +414,199 @@
   })();
 </script>
 
+
+<script id="birthdayFeatureScript">
+(function () {
+  var STORAGE_KEY = "app_birthdays_v1";
+  var SHOWN_KEY = "app_birthday_shown_date_v1";
+
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { enabled: true, myDate: "", note: "", users: [] };
+      var parsed = JSON.parse(raw);
+      return {
+        enabled: parsed.enabled !== false,
+        myDate: parsed.myDate || "",
+        note: parsed.note || "",
+        users: Array.isArray(parsed.users) ? parsed.users : []
+      };
+    } catch (e) {
+      return { enabled: true, myDate: "", note: "", users: [] };
+    }
+  }
+
+  function saveState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function todayMonthDay() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return m + "-" + day;
+  }
+
+  function todayFull() {
+    var d = new Date();
+    return d.getFullYear() + "-" + todayMonthDay();
+  }
+
+  function extractMonthDay(isoDate) {
+    if (!isoDate || isoDate.length < 10) return "";
+    return isoDate.slice(5, 10);
+  }
+
+  function showBirthdayPopup(name, customNote) {
+    var box = document.getElementById("birthdayPopupBox");
+    var title = document.getElementById("birthdayPopupTitle");
+    var text = document.getElementById("birthdayPopupText");
+    if (!box) return;
+    if (title) {
+      title.textContent = name
+        ? "Tillykke med fødselsdagen, " + name + "!"
+        : "Tillykke med fødselsdagen!";
+    }
+    if (text) {
+      text.textContent = customNote
+        ? customNote
+        : "Vi ønsker dig en rigtig dejlig og festlig fødselsdag!";
+    }
+    box.style.display = "flex";
+  }
+
+  function renderAdminList(state) {
+    var listEl = document.getElementById("adminBirthdayList");
+    if (!listEl) return;
+    listEl.innerHTML = "";
+    if (!state.users.length) {
+      var empty = document.createElement("div");
+      empty.style.opacity = "0.65";
+      empty.textContent = "Ingen bruger-fødselsdage tilføjet endnu.";
+      listEl.appendChild(empty);
+      return;
+    }
+    state.users.forEach(function (u, idx) {
+      var row = document.createElement("div");
+      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.05);";
+      var label = document.createElement("span");
+      label.textContent = u.name + " (" + u.date + ")";
+      var del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "Fjern";
+      del.addEventListener("click", function () {
+        var st = loadState();
+        st.users.splice(idx, 1);
+        saveState(st);
+        renderAdminList(st);
+      });
+      row.appendChild(label);
+      row.appendChild(del);
+      listEl.appendChild(row);
+    });
+  }
+
+  function initBirthdayFeature() {
+    var state = loadState();
+    var chk = document.getElementById("chkBirthdayGreeting");
+    var inpDate = document.getElementById("inpMyBirthday");
+    var inpNote = document.getElementById("inpBirthdayNote");
+    var btnSave = document.getElementById("btnSaveMyBirthday");
+    var btnClose = document.getElementById("btnCloseBirthdayPopup");
+    var btnTest = document.getElementById("btnTestBirthdayPopup");
+    var btnAdminAdd = document.getElementById("btnAdminAddBday");
+
+    if (chk) {
+      chk.checked = state.enabled;
+      chk.addEventListener("change", function () {
+        var st = loadState();
+        st.enabled = !!chk.checked;
+        saveState(st);
+      });
+    }
+    if (inpDate) inpDate.value = state.myDate;
+    if (inpNote) inpNote.value = state.note;
+
+    if (btnSave) {
+      btnSave.addEventListener("click", function () {
+        var st = loadState();
+        st.myDate = inpDate ? inpDate.value : "";
+        st.note = inpNote ? inpNote.value.trim() : "";
+        st.enabled = chk ? !!chk.checked : true;
+        saveState(st);
+        checkAndTriggerBirthday(true);
+      });
+    }
+
+    if (btnClose) {
+      btnClose.addEventListener("click", function () {
+        var box = document.getElementById("birthdayPopupBox");
+        if (box) box.style.display = "none";
+      });
+    }
+
+    if (btnTest) {
+      btnTest.addEventListener("click", function () {
+        var st = loadState();
+        showBirthdayPopup("Testbruger", st.note);
+      });
+    }
+
+    if (btnAdminAdd) {
+      btnAdminAdd.addEventListener("click", function () {
+        var nameEl = document.getElementById("inpAdminBdayName");
+        var dateEl = document.getElementById("inpAdminBdayDate");
+        var name = nameEl ? nameEl.value.trim() : "";
+        var date = dateEl ? dateEl.value : "";
+        if (!name || !date) return;
+        var st = loadState();
+        st.users.push({ name: name, date: date });
+        saveState(st);
+        if (nameEl) nameEl.value = "";
+        if (dateEl) dateEl.value = "";
+        renderAdminList(st);
+      });
+    }
+
+    renderAdminList(state);
+    checkAndTriggerBirthday(false);
+  }
+
+  function checkAndTriggerBirthday(force) {
+    var st = loadState();
+    if (!st.enabled) return;
+    var md = todayMonthDay();
+    var full = todayFull();
+    try {
+      if (!force && localStorage.getItem(SHOWN_KEY) === full) return;
+    } catch (e) {}
+
+    var matchedName = "";
+    if (extractMonthDay(st.myDate) === md) {
+      matchedName = "";
+    } else {
+      var found = st.users.find(function (u) {
+        return extractMonthDay(u.date) === md;
+      });
+      if (found) matchedName = found.name;
+      else return;
+    }
+
+    try {
+      localStorage.setItem(SHOWN_KEY, full);
+    } catch (e) {}
+    showBirthdayPopup(matchedName, st.note);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBirthdayFeature);
+  } else {
+    initBirthdayFeature();
+  }
+})();
+</script>
 </body>
 </html>
 <script>
