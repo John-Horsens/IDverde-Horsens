@@ -288,32 +288,9 @@
         <span style="font-size: 13px; color: #64748b; font-weight: 600;">dage</span>
       </div>
       </div>
-          <!-- Fødselsdagsindstilling -->
-          <div class="setting-row" id="birthdaySettingRow" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-              <div>
-                <div style="font-weight:600;font-size:14px;">Fødselsdagshilsen</div>
-                <div style="font-size:12px;opacity:0.75;">Vis fødselsdagsønske ved login på selve dagen</div>
-            </div>       
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="chkBirthdayGreeting" checked />
-                <span style="font-size:13px;">Aktiv</span>
-              </label>
-            </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-              <div>
-                <label for="inpMyBirthday" style="display:block;font-size:12px;opacity:0.8;margin-bottom:4px;">Din fødselsdag</label>
-                <input type="date" id="inpMyBirthday" style="width:100%;" />
-              </div>
-              <div>
-                <label for="inpBirthdayNote" style="display:block;font-size:12px;opacity:0.8;margin-bottom:4px;">Personlig note (valgfri)</label>
-                <input type="text" id="inpBirthdayNote" placeholder="F.eks. Tillykke med dagen!" style="width:100%;" />
-              </div>
-            </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-              <button type="button" id="btnSaveMyBirthday">Gem fødselsdag</button>
-            </div>
-          </div>
+          <div class="settings-row" style="border-top: 1px solid #e2e8f0; margin-top: 10px; padding-top: 10px;">
+      <label for="chkBirthdays" style="font-weight: 700; font-size: 14px; cursor: pointer;">🇩🇰 Vis fødselsdagspåmindelser (kun på denne enhed)</label>
+      <input type="checkbox" id="chkBirthdays" style="width: 20px; height: 20px; cursor: pointer;" onchange="saveBirthdaySetting()">
     </div>
 
     <div style="display: block; width: 100%; border-top: 1px solid #e2e8f0; margin-top: 12px; padding-top: 12px;">
