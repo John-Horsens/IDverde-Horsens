@@ -2085,11 +2085,11 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       html += '  </div>';
 
       html += '  <div style="display:flex; gap:5px; flex-shrink:0;">';
-      if (cleanEmail) {
-        html += '    <a href="mailto:' + encodeURIComponent(cleanEmail) + '" title="Send mail til ' + c.name + '" style="background:#64748b; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">✉️</a>';
-      }
       html += '    <a href="sms:' + cleanPhone + '" title="Send SMS" style="background:#3b82f6; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">💬</a>';
       html += '    <a href="tel:' + cleanPhone + '" title="Ring op" style="background:#16a34a; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">📞</a>';
+      if (cleanEmail) {
+        html += '    <a href="mailto:' + cleanEmail + '" title="Send mail til ' + c.name + '" style="background:#64748b; color:white; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center;">✉️</a>';
+      }
       html += '  </div>';
       html += '</div>';
     }
