@@ -1853,10 +1853,8 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     }
     var fullSmsHref = 'sms:?&body=' + encodeURIComponent(smsBodyText);
      var fullMailText = headerSmsLines.slice(0, 5).concat(allMailLines.join('\n\n')).join('\n');
- var fullMailHref = 'mailto:?subject=' + encodeURIComponent('Status IDverde Horsens (' + teamLabel + ')') + '&body=' + encodeURIComponent(fullMailText);
-
-    var fullMailHref = 'mailto:?subject=' + encodeURIComponent('Status IDverde Horsens (' + teamLabel + ')') + '&body=' + encodeURIComponent(fullSmsText);
-
+ window._lastStatsMailSubject = 'Status IDverde Horsens (' + teamLabel + ')';
+    window._lastStatsMailBody = (typeof fullMailText !== 'undefined' && fullMailText) ? fullMailText : fullSmsText;
 
         var html = '' +
       '<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;">' +
@@ -1870,12 +1868,11 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
         '<div style="font-size:13px; color:#334155; margin-bottom:10px;">✅ Udført i denne uge (uge ' + curWeek + '): <b>' + weekDone + ' besøg</b></div>' +
         '<div style="display:flex; gap:8px;">' +
           '<a href="' + fullSmsHref + '" style="flex:1; text-decoration:none; text-align:center; background:#16a34a; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">💬 Send SMS</a>' +
-          '<a href="' + fullMailHref + '" style="flex:1; text-decoration:none; text-align:center; background:#2563eb; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">✉️ Send Mail</a>' +
+          '<button type="button" onclick="copyAndOpenStatsMail(this)" style="flex:1; border:none; cursor:pointer; background:#2563eb; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">✉️ Send Mail</button>' +
         '</div>' +
       '</div>' +
       '<input type="text" id="statsAddrSearch" placeholder="🔍 Slå adresse op (f.eks. Vestergade)..." style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; margin-bottom:10px; box-sizing:border-box;">' +
       '<div id="statsAddrList"></div>';
-
 
 
     box.innerHTML = html;
