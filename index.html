@@ -3045,6 +3045,26 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       };
     }
   })();
+    function copyAndOpenStatsMail(btn) {
+    var subj = window._lastStatsMailSubject || 'Status IDverde Horsens';
+    var body = window._lastStatsMailBody || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(body);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = body;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    if (btn) {
+      var orig = btn.textContent;
+      btn.textContent = '✅ Kopieret! Tryk Sæt ind';
+      setTimeout(function() { btn.textContent = orig; }, 3500);
+    }
+    window.location.href = 'mailto:?subject=' + encodeURIComponent(subj);
+  }
 </script>
 </body>
 </html>
