@@ -2075,43 +2075,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
                            roleLower.indexOf('chef') !== -1 ||
                            roleLower.indexOf('kontor') !== -1 ||
                            roleLower.indexOf('driftschef') !== -1;
-      if (!isOfficeOrBoss) {
-        var num = contacts[f].phone.replace(/\s+/g, '');
-        if (num && fieldNumbers.indexOf(num) === -1) {
-          fieldNumbers.push(num);
-        }
-      }
-    }
-
-    if (fieldNumbers.length > 0 && query === '') {
-      // Samler numrene med komma (virker på både iPhone og Android)
-      var smsLink = 'sms:' + fieldNumbers.join(',');
-      html += '<a href="' + smsLink + '" style="display:block; text-align:center; background:#eff6ff; border:1px solid #93c5fd; color:#1d4ed8; text-decoration:none; padding:10px; border-radius:10px; font-weight:700; font-size:14px; margin-bottom:10px;">💬 Fælles-SMS til marken (' + fieldNumbers.length + ' pers.)</a>';
-    }
-    // -------------------------------------------------------
-    for (var i = 0; i < filtered.length; i++) {
-      var c = filtered[i];
-      // Renser nummeret for mellemrum, så mobilen altid kan ringe/sende SMS
-      var cleanPhone = c.phone.replace(/\s+/g, '');
-
-      html += '<div style="display:flex; justify-content:space-between; align-items:center; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; margin-bottom:8px; gap:8px;">';
       
-      // Venstre side: Navn, evt. rolle og telefonnummer
-      html += '  <div style="min-width:0; flex:1;">';
-      html += '    <div style="font-weight:700; font-size:15px; color:#0f172a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + c.name + '</div>';
-         
-
-      if (c.role) {
-        html += '    <div style="font-size:12px; color:#475569; font-weight:600;">' + c.role + '</div>';
-      }
-      html += '    <div style="font-size:13px; color:#64748b; margin-top:2px;">' + c.phone + '</div>';
-      html += '  </div>';
-
-      // Højre side: SMS-knap og Ring op-knap
-      html += '  <div style="display:flex; gap:6px; flex-shrink:0;">';
-      html += '    <a href="sms:' + cleanPhone + '" style="background:#3b82f6; color:white; text-decoration:none; padding:9px 12px; border-radius:8px; font-weight:700; font-size:13px; display:flex; align-items:center; gap:4px; box-shadow:0 2px 4px rgba(59,130,246,0.25);">💬 SMS</a>';
-      html += '    <a href="tel:' + cleanPhone + '" style="background:#16a34a; color:white; text-decoration:none; padding:9px 12px; border-radius:8px; font-weight:700; font-size:13px; display:flex; align-items:center; gap:4px; box-shadow:0 2px 4px rgba(22,163,74,0.25);">📞 Ring</a>';
-      html += '  </div>';
 
       html += '</div>';
     }
