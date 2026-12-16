@@ -3092,7 +3092,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     }
 
     var bodyTxt = window._lastStatsMailBody || '';
-    var isTooLong = encodeURIComponent(bodyTxt).length > 1800;
+    var isTooLong = bodyTxt.length > 3500;
     var warnHtml = isTooLong
       ? '<div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:12px; font-weight:600; padding:8px 10px; border-radius:8px; margin-bottom:10px;">⚠️ Rapporten er for lang til automatisk udfyldning i mailen (' + bodyTxt.length + ' tegn). Vælg f.eks. <b>Favoritter</b> eller et enkelt hold – eller kopier teksten manuelt.</div>'
       : '';
