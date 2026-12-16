@@ -2201,7 +2201,18 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       } else {
         if (errEl) errEl.textContent = (res && res.message) ? res.message : 'Kunne ikke aktivere enheden.';
       }
-    }).activateDevice(phoneVal, pinVal);
+    }).activateDevice(phoneVal, pinVal, (function() {
+      var ua = navigator.userAgent || '';
+      if (/SM-|Samsung/i.test(ua)) return 'Samsung';
+      if (/iPhone/i.test(ua)) return 'iPhone';
+      if (/iPad/i.test(ua)) return 'iPad';
+      if (/Pixel/i.test(ua)) return 'Google Pixel';
+      if (/OnePlus|CPH|KB20|LE21|NE22/i.test(ua)) return 'OnePlus';
+      if (/Android/i.test(ua)) return 'Android';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Mac OS X|Macintosh/i.test(ua)) return 'Mac';
+      return 'Mobil/PC';
+    })());
   }
   // === ADMIN KODE-OVERSIGT (KUN SYNLIG FOR ADMIN/TR) ===
       function toggleAdminPanel() {
