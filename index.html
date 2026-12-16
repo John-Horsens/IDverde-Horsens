@@ -2982,6 +2982,60 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       }
     }).saveContactEmail(devKey, rowNum, emailVal);
   }
+    function renderAdminBirthdayList() {
+    var box = document.getElementById('adminBirthdayList');
+    if (!box) return;
+    if (!allBirthdays || allBirthdays.length === 0) {
+      box.innerHTML = '<div style="color:#64748b; font-size:12px;">Ingen fødselsdage i arket endnu.</div>';
+      return;
+    }
+    var html = '';
+    allBirthdays.forEach(function(b) {
+      html += '<div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:5px 8px;">';
+      html += '  <span><strong>' + b.name + '</strong> (' + b.bday + ')</span>';
+      html += '  <button type="button" onclick="adminDeleteBdayFromSheet(' + b.row + ')" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:4px; padding:2px 7px; font-weight:700; cursor:pointer;">✕</button>';
+      html += '</div>';
+    });
+    box.innerHTML = html;
+  }
+
+  function adminDeleteBdayFromSheet(rowNum) {
+    if (!confirm('Slet denne fødselsdag?')) return;
+    google.script.run.withSuccessHandler(function(list) {
+      allBirthdays = list || [];
+      renderAdminBirthdayList();
+    }).deleteBirthday(rowNum);
+  }
+
+  (function wireAdminBdayBtn() {
+    var btn = document.getElementById('btnAdminAddBday');
+    if (!btn) return;
+    btn.onclick = function() {
+      var nEl = document.getElementById('inpAdminBdayName');
+      var dEl = document.getElementById('inpAdminBdayDate');
+      var name = nEl ? nEl.value.trim() : '';
+      var rawDate = dEl ? dEl.value : ''; // yyyy-mm-dd
+      if (!name || !rawDate) { alert('Udfyld både navn og dato.'); return; }
+      var parts = rawDate.split('-');
+      var formatted = parts[2] + '-' + parts[1] + '-' + parts[0]; // dd-mm-yyyy
+      btn.disabled = true;
+      google.script.run.withSuccessHandler(function(list) {
+        btn.disabled = false;
+        allBirthdays = list || [];
+        if (nEl) nEl.value = '';
+        if (dEl) dEl.value = '';
+        renderAdminBirthdayList();
+      }).addBirthday(name, formatted, '');
+    };
+    var testBtn = document.getElementById('btnTestBirthdayPopup');
+    if (testBtn) {
+      testBtn.onclick = function() {
+        sessionStorage.removeItem('idverde_bday_dismissed');
+        localStorage.setItem('idverde_show_birthdays', '1');
+        checkTodayBirthdays();
+      };
+    }
+  })();
 </script>
 </body>
 </html>
