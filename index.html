@@ -3085,9 +3085,9 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     } else {
       bosses.forEach(function(b, idx) {
         listHtml += '<label style="display:flex; align-items:center; gap:10px; padding:9px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px; cursor:pointer; font-size:14px; font-weight:600; color:#0f172a;">' +
-          '<input type="checkbox" class="bossMailChk" value="' + b.email.trim() + '" ' + (idx === 0 ? 'checked' : '') + ' style="width:18px; height:18px;">' +
-          '<div><div>' + b.name + '</div><div style="font-size:11px; color:#64748b; font-weight:500;">' + (b.role || '') + '</div></div>' +
-        '</label>';
+       '<input type="checkbox" class="bossMailChk" value="' + b.email.trim() + '" style="width:18px; height:18px;">' +
+       '<div><div>' + b.name + '</div><div style="font-size:11px; color:#64748b; font-weight:500;">' + (b.role || '') + '</div></div>' +
+     '</label>';
       });
     }
 
