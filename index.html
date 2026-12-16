@@ -1853,7 +1853,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     }
     var fullSmsHref = 'sms:?&body=' + encodeURIComponent(smsBodyText);
      var fullMailText = headerSmsLines.slice(0, 5).concat(allMailLines.join('\n\n')).join('\n');
- window._lastStatsMailSubject = 'Status IDverde Horsens (' + teamLabel + ')';
+  window._lastStatsMailSubject = 'Status IDverde Horsens (' + teamLabel + ')';
     window._lastStatsMailBody = fullSmsText;
 
         var html = '' +
@@ -1867,13 +1867,12 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
         '</div>' +
         '<div style="font-size:13px; color:#334155; margin-bottom:10px;">✅ Udført i denne uge (uge ' + curWeek + '): <b>' + weekDone + ' besøg</b></div>' +
         '<div style="display:flex; gap:8px;">' +
-          '<a href="' + fullSmsHref + '" style="flex:1; text-decoration:none; text-align:center; background:#16a34a; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">💬 Send SMS</a>' +
-          '<button type="button" onclick="openStatsBossPicker()" style="flex:1; border:none; cursor:pointer; background:#2563eb; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">✉️ Send Mail</button>' +
+          '<button type="button" onclick="openStatsRecipientPicker(\'sms\', window._lastStatsMailSubject, window._lastStatsMailBody)" style="flex:1; border:none; cursor:pointer; background:#16a34a; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">💬 Send SMS</button>' +
+          '<button type="button" onclick="openStatsRecipientPicker(\'mail\', window._lastStatsMailSubject, window._lastStatsMailBody)" style="flex:1; border:none; cursor:pointer; background:#2563eb; color:#ffffff; padding:10px 8px; border-radius:8px; font-weight:700; font-size:13px;">✉️ Send Mail</button>' +
         '</div>' +
       '</div>' +
       '<input type="text" id="statsAddrSearch" placeholder="🔍 Slå adresse op (f.eks. Vestergade)..." style="width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font-size:16px; margin-bottom:10px; box-sizing:border-box;">' +
       '<div id="statsAddrList"></div>';
-
     box.innerHTML = html;
 
     function drawAddrList(filterText) {
@@ -1902,13 +1901,29 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
         title.style.cssText = 'font-weight:700; font-size:14px; color:#0f172a;';
         title.textContent = b.shortName;
 
-        var smsLink = document.createElement('a');
-        smsLink.href = 'sms:?&body=' + encodeURIComponent(b.smsText);
-        smsLink.textContent = '💬 SMS';
-        smsLink.style.cssText = 'text-decoration:none; background:#dcfce7; border:1px solid #86efac; color:#166534; font-size:12px; font-weight:700; padding:4px 9px; border-radius:6px; white-space:nowrap;';
+        var btnWrap = document.createElement('div');
+        btnWrap.style.cssText = 'display:flex; gap:5px; flex-shrink:0;';
 
+        var smsBtn = document.createElement('button');
+        smsBtn.type = 'button';
+        smsBtn.textContent = '💬 SMS';
+        smsBtn.style.cssText = 'cursor:pointer; background:#dcfce7; border:1px solid #86efac; color:#166534; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; white-space:nowrap;';
+        smsBtn.onclick = function() {
+          openStatsRecipientPicker('sms', 'Status: ' + b.shortName, b.smsText);
+        };
+
+        var mailBtn = document.createElement('button');
+        mailBtn.type = 'button';
+        mailBtn.textContent = '✉️ Mail';
+        mailBtn.style.cssText = 'cursor:pointer; background:#dbeafe; border:1px solid #93c5fd; color:#1e40af; font-size:12px; font-weight:700; padding:4px 8px; border-radius:6px; white-space:nowrap;';
+        mailBtn.onclick = function() {
+          openStatsRecipientPicker('mail', 'Status: ' + b.shortName, b.smsText);
+        };
+
+        btnWrap.appendChild(smsBtn);
+        btnWrap.appendChild(mailBtn);
         top.appendChild(title);
-        top.appendChild(smsLink);
+        top.appendChild(btnWrap);
         card.appendChild(top);
 
                 b.tasks.forEach(function(tk) {
@@ -3064,71 +3079,119 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     }
     window.location.href = 'mailto:?subject=' + encodeURIComponent(subj);
   }
-    function openStatsBossPicker() {
+    function openStatsRecipientPicker(mode, subject, bodyText) {
     var contacts = (typeof appState !== 'undefined' && appState.contacts) ? appState.contacts : [];
-    var bosses = contacts.filter(function(c) {
-      var r = (c.role || '').toLowerCase();
-      var hasRole = r.indexOf('chef') !== -1 || r.indexOf('leder') !== -1 || r.indexOf('driftschef') !== -1;
-      return hasRole && (c.email || '').trim() !== '';
+    var isMail = (mode === 'mail');
+
+    var valid = contacts.filter(function(c) {
+      if (isMail) return (c.email || '').trim() !== '';
+      return (c.phone || '').replace(/\s+/g, '') !== '';
     });
 
-    var old = document.getElementById('bossMailModal');
+    var bosses = [];
+    var others = [];
+    valid.forEach(function(c) {
+      var r = (c.role || '').toLowerCase();
+      if (r.indexOf('chef') !== -1 || r.indexOf('leder') !== -1 || r.indexOf('driftschef') !== -1) {
+        bosses.push(c);
+      } else {
+        others.push(c);
+      }
+    });
+
+    others.sort(function(a, b) {
+      return (a.name || '').localeCompare(b.name || '', 'da');
+    });
+
+    var old = document.getElementById('recipientPickerModal');
     if (old) old.remove();
 
+    window._pickerMode = mode;
+    window._pickerSubject = subject || 'Status IDverde Horsens';
+    window._pickerBody = bodyText || '';
+
     var modal = document.createElement('div');
-    modal.id = 'bossMailModal';
+    modal.id = 'recipientPickerModal';
     modal.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.55); z-index:99999; display:flex; align-items:center; justify-content:center; padding:16px;';
 
-    var listHtml = '';
-    if (bosses.length === 0) {
-      listHtml = '<div style="font-size:13px; color:#64748b; padding:8px 0;">Ingen ledere/chefer har en mailadresse i arket endnu.<br>Mailen åbner i stedet uden forvalgt modtager.</div>';
-    } else {
-      bosses.forEach(function(b, idx) {
-        listHtml += '<label style="display:flex; align-items:center; gap:10px; padding:9px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:6px; cursor:pointer; font-size:14px; font-weight:600; color:#0f172a;">' +
-       '<input type="checkbox" class="bossMailChk" value="' + b.email.trim() + '" style="width:18px; height:18px;">' +
-       '<div><div>' + b.name + '</div><div style="font-size:11px; color:#64748b; font-weight:500;">' + (b.role || '') + '</div></div>' +
-     '</label>';
-      });
+    function renderPersonRow(c) {
+      var val = isMail ? c.email.trim() : c.phone.replace(/\s+/g, '');
+      var sub = (c.role || '') + (isMail ? '' : (' • ' + c.phone));
+      return '<label style="display:flex; align-items:center; gap:10px; padding:8px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:5px; cursor:pointer; font-size:14px; font-weight:600; color:#0f172a;">' +
+        '<input type="checkbox" class="recipChk" value="' + val + '" style="width:18px; height:18px; flex-shrink:0;">' +
+        '<div style="min-width:0; flex:1;"><div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">' + c.name + '</div><div style="font-size:11px; color:#64748b; font-weight:500;">' + sub + '</div></div>' +
+      '</label>';
     }
 
-    var bodyTxt = window._lastStatsMailBody || '';
-    var isTooLong = bodyTxt.length > 3500;
+    var listHtml = '';
+    if (bosses.length > 0) {
+      listHtml += '<div style="font-size:11px; font-weight:800; color:#475569; text-transform:uppercase; margin:4px 0 6px 0;">Ledere & Chefer</div>';
+      bosses.forEach(function(b) { listHtml += renderPersonRow(b); });
+    }
+    if (others.length > 0) {
+      listHtml += '<div style="font-size:11px; font-weight:800; color:#475569; text-transform:uppercase; margin:10px 0 6px 0;">Kolleger</div>';
+      others.forEach(function(o) { listHtml += renderPersonRow(o); });
+    }
+    if (listHtml === '') {
+      listHtml = '<div style="font-size:13px; color:#64748b; padding:8px 0;">Ingen modtagere med ' + (isMail ? 'mailadresse' : 'mobilnummer') + ' fundet i arket.</div>';
+    }
+
+    var isTooLong = isMail && (encodeURIComponent(window._pickerBody).length > 1800);
     var warnHtml = isTooLong
-      ? '<div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; font-size:12px; font-weight:600; padding:8px 10px; border-radius:8px; margin-bottom:10px;">⚠️ Rapporten er for lang til automatisk udfyldning i mailen (' + bodyTxt.length + ' tegn). Vælg f.eks. <b>Favoritter</b> eller et enkelt hold – eller kopier teksten manuelt.</div>'
+      ? '<div style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; font-size:12px; font-weight:600; padding:8px 10px; border-radius:8px; margin-bottom:10px;">⚠️ Beskeden er for lang til automatisk udfyldning (' + window._pickerBody.length + ' tegn). Den kopieres i stedet automatisk – tryk blot <b>Sæt ind (Ctrl+V)</b> i mailen.</div>'
       : '';
 
+    var titleTxt = isMail ? '✉️ Vælg mail-modtager(e)' : '💬 Vælg SMS-modtager(e)';
+    var btnLabel = isMail ? (isTooLong ? 'Kopiér & åbn mail' : 'Åbn mailprogram') : 'Åbn SMS';
+    var btnColor = isMail ? '#2563eb' : '#16a34a';
+
     modal.innerHTML =
-      '<div style="background:#ffffff; border-radius:14px; max-width:360px; width:100%; padding:16px; box-shadow:0 10px 25px rgba(0,0,0,0.2);">' +
+      '<div style="background:#ffffff; border-radius:14px; max-width:360px; width:100%; max-height:82vh; display:flex; flex-direction:column; padding:16px; box-shadow:0 10px 25px rgba(0,0,0,0.2);">' +
         '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
-          '<strong style="font-size:15px; color:#0f172a;">✉️ Vælg modtager(e)</strong>' +
-          '<button type="button" onclick="document.getElementById(\'bossMailModal\').remove()" style="background:none; border:none; font-size:16px; font-weight:700; color:#64748b; cursor:pointer;">✕</button>' +
+          '<strong style="font-size:15px; color:#0f172a;">' + titleTxt + '</strong>' +
+          '<button type="button" onclick="document.getElementById(\'recipientPickerModal\').remove()" style="background:none; border:none; font-size:16px; font-weight:700; color:#64748b; cursor:pointer;">✕</button>' +
         '</div>' +
         warnHtml +
-        '<div style="margin-bottom:12px;">' + listHtml + '</div>' +
+        '<div style="overflow-y:auto; flex:1; margin-bottom:12px; padding-right:2px;">' + listHtml + '</div>' +
         '<div style="display:flex; gap:8px;">' +
-          '<button type="button" onclick="document.getElementById(\'bossMailModal\').remove()" style="flex:1; padding:9px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:13px; color:#334155; cursor:pointer;">Annuller</button>' +
-          (isTooLong
-            ? '<button type="button" disabled style="flex:2; padding:9px; background:#94a3b8; border:none; border-radius:8px; font-weight:700; font-size:13px; color:#ffffff; cursor:not-allowed;">For lang til mail</button>'
-            : '<button type="button" onclick="confirmSendBossMail()" style="flex:2; padding:9px; background:#2563eb; border:none; border-radius:8px; font-weight:700; font-size:13px; color:#ffffff; cursor:pointer;">Åbn mailprogram</button>') +
+          '<button type="button" onclick="document.getElementById(\'recipientPickerModal\').remove()" style="flex:1; padding:9px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:13px; color:#334155; cursor:pointer;">Annuller</button>' +
+          '<button type="button" onclick="confirmSendPickedRecipient(' + isTooLong + ')" style="flex:2; padding:9px; background:' + btnColor + '; border:none; border-radius:8px; font-weight:700; font-size:13px; color:#ffffff; cursor:pointer;">' + btnLabel + '</button>' +
         '</div>' +
       '</div>';
 
     document.body.appendChild(modal);
   }
 
-  function confirmSendBossMail() {
-    var chks = document.querySelectorAll('.bossMailChk:checked');
-    var emails = [];
+  function confirmSendPickedRecipient(useCopyFallback) {
+    var chks = document.querySelectorAll('.recipChk:checked');
+    var targets = [];
     for (var i = 0; i < chks.length; i++) {
-      if (chks[i].value) emails.push(chks[i].value);
+      if (chks[i].value) targets.push(chks[i].value);
     }
-    var subj = window._lastStatsMailSubject || 'Status IDverde Horsens';
-    var body = window._lastStatsMailBody || '';
-    var modal = document.getElementById('bossMailModal');
+    var mode = window._pickerMode || 'mail';
+    var subj = window._pickerSubject || 'Status IDverde Horsens';
+    var body = window._pickerBody || '';
+    var modal = document.getElementById('recipientPickerModal');
     if (modal) modal.remove();
 
-    var toPart = emails.join(',');
-    window.location.href = 'mailto:' + toPart + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    var joined = targets.join(',');
+    if (mode === 'sms') {
+      window.location.href = 'sms:' + joined + '?&body=' + encodeURIComponent(body);
+    } else if (useCopyFallback) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(body);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = body;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      window.location.href = 'mailto:' + joined + '?subject=' + encodeURIComponent(subj);
+    } else {
+      window.location.href = 'mailto:' + joined + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    }
   }
 </script>
 </body>
