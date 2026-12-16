@@ -2082,7 +2082,54 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
     container.innerHTML = html;
   }
-    else {
+    function updateTrMessageBox() {
+    var box = document.getElementById('trMessageBox');
+    if (!box) return;
+
+    if (!document.getElementById('postItSwingStyle')) {
+      var stTag = document.createElement('style');
+      stTag.id = 'postItSwingStyle';
+      stTag.textContent =
+        '@keyframes postItSwingL { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(1.1deg); } }' +
+        '@keyframes postItSwingR { 0%, 100% { transform: rotate(2.2deg); } 50% { transform: rotate(-1.2deg); } }';
+      document.head.appendChild(stTag);
+    }
+
+    var msgs = (typeof appState !== 'undefined' && Array.isArray(appState.trMessages))
+      ? appState.trMessages
+      : [(typeof appState !== 'undefined' && appState.trMessage) ? appState.trMessage : '', '', ''];
+
+    var styles = [
+      { bg: 'linear-gradient(165deg, #fef08a 0%, #fde047 75%, #facc15 100%)', top: 'rgba(234,179,8,0.32)', textCol: '#422006', anim: 'postItSwingL 4.2s ease-in-out infinite' },
+      { bg: 'linear-gradient(165deg, #bbf7d0 0%, #86efac 75%, #4ade80 100%)', top: 'rgba(22,163,74,0.28)', textCol: '#052e16', anim: 'postItSwingR 4.8s ease-in-out infinite' },
+      { bg: 'linear-gradient(165deg, #fbcfe8 0%, #f9a8d4 75%, #f472b6 100%)', top: 'rgba(219,39,119,0.25)', textCol: '#500724', anim: 'postItSwingL 5.3s ease-in-out infinite' }
+    ];
+
+    var activeCount = 0;
+    for (var c = 0; c < 3; c++) {
+      if ((msgs[c] || '').trim() !== '') activeCount++;
+    }
+
+    var cardWidthStyle = (activeCount === 1)
+      ? 'flex:0 1 145px; max-width:145px; min-height:145px;'
+      : 'flex:1 1 30%; min-width:120px; max-width:135px; min-height:135px;';
+
+    var cardsHtml = '';
+    for (var i = 0; i < 3; i++) {
+      var txt = (msgs[i] || '').trim();
+      if (!txt) continue;
+      var st = styles[i];
+      var safeTxt = txt.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      cardsHtml += '<div style="position:relative; ' + cardWidthStyle + ' background:' + st.bg + '; color:' + st.textCol + '; padding:18px 11px 13px 11px; border-radius:2px 2px 18px 2px; border-top:12px solid ' + st.top + '; box-shadow:0 8px 14px -4px rgba(0,0,0,0.22), 2px 3px 5px rgba(0,0,0,0.12); transform-origin:50% 8px; animation:' + st.anim + '; font-size:13px; font-weight:600; line-height:1.38; white-space:pre-line; word-break:break-word; box-sizing:border-box;">' +
+        '<div style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); font-size:15px; filter:drop-shadow(0 2px 2px rgba(0,0,0,0.3));">📌</div>' +
+        '<div>' + safeTxt + '</div>' +
+      '</div>';
+    }
+
+    if (cardsHtml !== '') {
+      box.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:14px 8px 8px 8px;';
+      box.innerHTML = cardsHtml;
+    } else {
       box.style.display = 'none';
       box.innerHTML = '';
     }
