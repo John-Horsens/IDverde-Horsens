@@ -518,7 +518,7 @@
 
   <div id="appContent"><div class="loader">Henter adresser fra Google Sheets...</div></div>
   
-  <div class="footer">Udviklet af John Horsens 2026 &bull; Henter dato...</div>
+  <div class="footer">Lavet af John Horsens 2026 &bull; Henter dato...</div>
   <script>
     (function() {
       var c = document.createElement('canvas');
@@ -1450,7 +1450,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       appState = data || { tasks: [], addresses: [] };
       var footerEl = document.querySelector('.footer');
       if (footerEl && appState.version) {
-        footerEl.textContent = 'Udviklet af John Horsens 2026 • ' + appState.version;
+        footerEl.textContent = 'Lavet af John Horsens 2026 • ' + appState.version;
       }
       render();
       renderCalendar();
@@ -2673,7 +2673,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       if (res && res.version) {
         appState.version = res.version;
         var footerEl = document.querySelector('.footer');
-        if (footerEl) footerEl.textContent = 'Udviklet af John Horsens 2026 • ' + res.version;
+        if (footerEl) footerEl.textContent = 'Lavet af John Horsens 2026 • ' + res.version;
         if (btn) {
           btn.style.background = '#16a34a';
           btn.textContent = '✅ Opdateret til nu!';
@@ -3523,7 +3523,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     var d = new Date(document.lastModified);
     var pad = function(n) { return String(n).padStart(2, '0'); };
     var ver = isNaN(d.getTime()) ? '1.0' : (pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getHours()) + pad(d.getMinutes()));
-    var autoVerText = 'Udviklet af John Horsens 2026 &bull; Version ' + ver;
+    var autoVerText = 'Lavet af John Horsens 2026 &bull; Version ' + ver;
 
     setInterval(function() {
       var footerEl = document.querySelector('.footer');
