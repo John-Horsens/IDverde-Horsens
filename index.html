@@ -3244,7 +3244,37 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 </script>
 <!-- SLUT: Automatisk installations-popup -->
   <style>
-  
+  <style>
+  /* Sætter admin-funktionerne op 2 og 2 ved siden af hinanden */
+  #adminPinSection {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+    align-items: start !important;
+  }
+
+  /* Gør hver boks pæn som en knap, når den er lukket */
+  #adminPinSection > details,
+  #adminPinSection > div:not(#adminPinList) {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 10px !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    background: #f8fafc !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Når en fold-ud boks åbnes, fylder den hele bredden, så felterne er nemme at udfylde */
+  #adminPinSection > details[open] {
+    grid-column: 1 / -1 !important;
+    background: #ffffff !important;
+  }
+
+  /* Holder kollega-kodelisten i fuld bredde (hvis den vises) */
+  #adminPinList {
+    grid-column: 1 / -1 !important;
+  }
+</style>
 </style>
 </body>
 </html>
