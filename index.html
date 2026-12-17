@@ -3370,32 +3370,23 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       })
       .catch(function() {});
 
-    // 2. Hent automatisk versionsnummer fra GitHub og skriv det i bunden
-    var ghApi = 'https://' + 'https://github.com' + '/repos/john-horsens/IDverde-Horsens/commits?per_page=1';
-    fetch(ghApi)
-      .then(function(res) {
-        var linkHeader = res.headers.get('Link');
-        if (linkHeader) {
-          var match = linkHeader.match(/page=(\d+)>; rel="last"/);
-          if (match && match[1]) {
-            var commitCount = match[1];
-            var footerEl = document.querySelector('.footer');
-            if (footerEl) {
-              footerEl.innerHTML = 'Udviklet af John Horsens 2026 &bull; Version 1.' + commitCount;
-              setInterval(function() {
-                if (footerEl.innerHTML.indexOf('Version 1.') === -1) {
-                  footerEl.innerHTML = 'Udviklet af John Horsens 2026 &bull; Version 1.' + commitCount;
-                }
-              }, 1000);
-            }
+    // 2. Lav automatisk versionsnummer ud fra hvornår filen sidst er gemt på GitHub
+    var d = new Date(document.lastModified);
+    if (!isNaN(d.getTime())) {
+      var pad = function(n) { return String(n).padStart(2, '0'); };
+      var ver = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getHours()) + pad(d.getMinutes());
+      var footerEl = document.querySelector('.footer');
+      if (footerEl) {
+        var verText = 'Udviklet af John Horsens 2026 &bull; Version ' + ver;
+        footerEl.innerHTML = verText;
+        setInterval(function() {
+          if (footerEl.innerHTML !== verText) {
+            footerEl.innerHTML = verText;
           }
-        }
-      })
-      .catch(function() {});
+        }, 1000);
+      }
+    }
   })();
 </script>
-<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer -->
-</script>
-<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer -->
-</body>
+<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer --></body>
 </html>
