@@ -516,6 +516,15 @@
   </div>
 
   <div id="appContent"><div class="loader">Henter adresser fra Google Sheets...</div></div>
+  <div id="publicBirthdayBox" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+    <button type="button" onclick="var el=document.getElementById('publicBdayListWrap'); var ar=document.getElementById('publicBdayArrow'); var open=el.style.display==='none'; el.style.display=open?'block':'none'; ar.innerText=open?'▲':'▼';" style="width:100%; background:none; border:none; padding:2px 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:14px; font-weight:800; color:#0f172a;">
+      <span id="publicBdayHeader">🎂 Kommende fødselsdage</span>
+      <span id="publicBdayArrow" style="font-size:12px; color:#64748b;">▼</span>
+    </button>
+    <div id="publicBdayListWrap" style="display:none; margin-top:10px; display:none; flex-direction:column; gap:6px;">
+      <div id="publicBirthdayList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
   <div class="footer">Udviklet af John Horsens 2026 &bull; Henter dato...</div>
   <script>
     (function() {
@@ -3137,21 +3146,104 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       }
     }).saveContactEmail(devKey, rowNum, emailVal);
   }
-    function renderAdminBirthdayList() {
+      var _editingBdayRow = null;
+
+  function parseBdayInfo(bdayStr) {
+    if (!bdayStr) return { daysLeft: 999, nextAge: null, displayDate: '', isoDate: '' };
+    var parts = String(bdayStr).trim().split('-');
+    if (parts.length !== 3) return { daysLeft: 999, nextAge: null, displayDate: bdayStr, isoDate: '' };
+    var day = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10) - 1;
+    var birthYear = parseInt(parts[2], 10);
+    var isoDate = parts[2] + '-' + parts[1].padStart(2, '0') + '-' + parts[0].padStart(2, '0');
+
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var nextBday = new Date(today.getFullYear(), month, day);
+    if (nextBday < today) nextBday.setFullYear(today.getFullYear() + 1);
+
+    var daysLeft = Math.round((nextBday.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    var nextAge = birthYear > 1900 ? (nextBday.getFullYear() - birthYear) : null;
+    var months = ['jan.', 'feb.', 'mar.', 'apr.', 'maj', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
+    var displayDate = day + '. ' + months[month];
+
+    return { daysLeft: daysLeft, nextAge: nextAge, displayDate: displayDate, isoDate: isoDate };
+  }
+
+  function startEditBday(rowNum, name, bdayStr) {
+    var info = parseBdayInfo(bdayStr);
+    var nEl = document.getElementById('inpAdminBdayName');
+    var dEl = document.getElementById('inpAdminBdayDate');
+    var btn = document.getElementById('btnAdminAddBday');
+    _editingBdayRow = rowNum;
+    if (nEl) { nEl.value = name; nEl.focus(); }
+    if (dEl && info.isoDate) dEl.value = info.isoDate;
+    if (btn) btn.textContent = 'Gem rettelse';
+  }
+
+  function renderAdminBirthdayList() {
     var box = document.getElementById('adminBirthdayList');
-    if (!box) return;
+    var pubBox = document.getElementById('publicBirthdayList');
+    var pubHeader = document.getElementById('publicBdayHeader');
+
     if (!allBirthdays || allBirthdays.length === 0) {
-      box.innerHTML = '<div style="color:#64748b; font-size:12px;">Ingen fødselsdage i arket endnu.</div>';
+      if (box) box.innerHTML = '<div style="color:#64748b; font-size:12px;">Ingen fødselsdage i arket endnu.</div>';
+      if (pubBox) pubBox.innerHTML = '<div style="color:#64748b; font-size:12px;">Ingen fødselsdage registreret endnu.</div>';
       return;
     }
-    var html = '';
-    allBirthdays.forEach(function(b) {
-      html += '<div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:6px; padding:5px 8px;">';
-      html += '  <span><strong>' + b.name + '</strong> (' + b.bday + ')</span>';
-      html += '  <button type="button" onclick="adminDeleteBdayFromSheet(' + b.row + ')" style="background:#fee2e2; color:#b91c1c; border:none; border-radius:4px; padding:2px 7px; font-weight:700; cursor:pointer;">✕</button>';
-      html += '</div>';
+
+    var sorted = allBirthdays.map(function(b) {
+      return { row: b.row, name: b.name, bday: b.bday, info: parseBdayInfo(b.bday) };
+    }).sort(function(a, b) {
+      return a.info.daysLeft - b.info.daysLeft;
     });
-    box.innerHTML = html;
+
+    // Opdater overskrift på den offentlige boks med næste fødselar
+    if (pubHeader && sorted.length > 0) {
+      var next = sorted[0];
+      var nextTag = next.info.daysLeft === 0 ? '🎉 I DAG: ' + next.name : '🎂 Næste: ' + next.name + ' (om ' + next.info.daysLeft + ' d.)';
+      pubHeader.textContent = nextTag;
+    }
+
+    var adminHtml = '';
+    var pubHtml = '';
+
+    sorted.forEach(function(item) {
+      var info = item.info;
+      var isToday = info.daysLeft === 0;
+      var isSoon = info.daysLeft > 0 && info.daysLeft <= 14;
+      var badgeText = isToday ? '🎉 I DAG!' : (info.daysLeft === 1 ? '⏳ I morgen' : 'Om ' + info.daysLeft + ' dage');
+      var badgeBg = isToday ? '#dcfce7' : (isSoon ? '#fef9c3' : '#e2e8f0');
+      var badgeColor = isToday ? '#15803d' : (isSoon ? '#854d0e' : '#334155');
+      var borderCol = isToday ? '#86efac' : '#e2e8f0';
+      var ageText = info.nextAge ? ' (fylder ' + info.nextAge + ' år)' : '';
+      var safeName = item.name.replace(/'/g, "\\'");
+
+      // Kort til Admin (med Ret og Slet)
+      adminHtml += '<div style="display:flex; justify-content:space-between; align-items:center; background:#ffffff; border:1px solid ' + borderCol + '; border-radius:8px; padding:7px 9px; gap:6px;">';
+      adminHtml += '  <div style="min-width:0;">';
+      adminHtml += '    <div style="font-weight:700; font-size:13px; color:#0f172a;">' + item.name + '</div>';
+      adminHtml += '    <div style="font-size:11px; color:#64748b;">📅 ' + info.displayDate + ageText + '</div>';
+      adminHtml += '  </div>';
+      adminHtml += '  <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">';
+      adminHtml += '    <span style="padding:3px 7px; border-radius:999px; font-size:11px; font-weight:700; background:' + badgeBg + '; color:' + badgeColor + ';">' + badgeText + '</span>';
+      adminHtml += '    <button type="button" onclick="startEditBday(' + item.row + ', \'' + safeName + '\', \'' + item.bday + '\')" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:5px; padding:3px 6px; font-size:11px; cursor:pointer;" title="Ret">✏️</button>';
+      adminHtml += '    <button type="button" onclick="adminDeleteBdayFromSheet(' + item.row + ')" style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; border-radius:5px; padding:3px 6px; font-size:11px; font-weight:700; cursor:pointer;" title="Slet">✕</button>';
+      adminHtml += '  </div>';
+      adminHtml += '</div>';
+
+      // Kort til alle kolleger (kun visning)
+      pubHtml += '<div style="display:flex; justify-content:space-between; align-items:center; background:#f8fafc; border:1px solid ' + borderCol + '; border-radius:8px; padding:7px 10px; gap:6px;">';
+      pubHtml += '  <div style="min-width:0;">';
+      pubHtml += '    <div style="font-weight:700; font-size:13px; color:#0f172a;">' + item.name + '</div>';
+      pubHtml += '    <div style="font-size:11px; color:#64748b;">📅 ' + info.displayDate + ageText + '</div>';
+      pubHtml += '  </div>';
+      pubHtml += '  <span style="padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; background:' + badgeBg + '; color:' + badgeColor + '; white-space:nowrap;">' + badgeText + '</span>';
+      pubHtml += '</div>';
+    });
+
+    if (box) box.innerHTML = adminHtml;
+    if (pubBox) pubBox.innerHTML = pubHtml;
   }
 
   function adminDeleteBdayFromSheet(rowNum) {
@@ -3164,24 +3256,59 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
   (function wireAdminBdayBtn() {
     var btn = document.getElementById('btnAdminAddBday');
-    if (!btn) return;
-    btn.onclick = function() {
-      var nEl = document.getElementById('inpAdminBdayName');
-      var dEl = document.getElementById('inpAdminBdayDate');
-      var name = nEl ? nEl.value.trim() : '';
-      var rawDate = dEl ? dEl.value : ''; // yyyy-mm-dd
-      if (!name || !rawDate) { alert('Udfyld både navn og dato.'); return; }
-      var parts = rawDate.split('-');
-      var formatted = parts[2] + '-' + parts[1] + '-' + parts[0]; // dd-mm-yyyy
-      btn.disabled = true;
-      google.script.run.withSuccessHandler(function(list) {
-        btn.disabled = false;
-        allBirthdays = list || [];
-        if (nEl) nEl.value = '';
-        if (dEl) dEl.value = '';
-        renderAdminBirthdayList();
-      }).addBirthday(name, formatted, '');
-    };
+    if (btn) {
+      btn.onclick = function() {
+        var nEl = document.getElementById('inpAdminBdayName');
+        var dEl = document.getElementById('inpAdminBdayDate');
+        var name = nEl ? nEl.value.trim() : '';
+        var rawDate = dEl ? dEl.value : '';
+        if (!name || !rawDate) { alert('Udfyld både navn og dato.'); return; }
+        var parts = rawDate.split('-');
+        var formatted = parts[2] + '-' + parts[1] + '-' + parts[0];
+        btn.disabled = true;
+
+        var saveNew = function() {
+          google.script.run.withSuccessHandler(function(list) {
+            btn.disabled = false;
+            btn.textContent = 'Tilføj';
+            _editingBdayRow = null;
+            allBirthdays = list || [];
+            if (nEl) nEl.value = '';
+            if (dEl) dEl.value = '';
+            renderAdminBirthdayList();
+          }).addBirthday(name, formatted, '');
+        };
+
+        if (_editingBdayRow) {
+          var rowToDelete = _editingBdayRow;
+          google.script.run.withSuccessHandler(function() {
+            saveNew();
+          }).deleteBirthday(rowToDelete);
+        } else {
+          saveNew();
+        }
+      };
+    }
+
+    // Kobl automatisk på "Ny medarbejder" så fødselsdag gemmes i Google Sheets ved oprettelse
+    var newEmpBox = document.getElementById('newEmployeeAdminBox');
+    if (newEmpBox && newEmpBox.querySelector('button')) {
+      newEmpBox.querySelector('button').addEventListener('click', function() {
+        var cName = document.getElementById('newColName');
+        var cBday = document.getElementById('newColBday');
+        if (cName && cBday && cName.value.trim() && cBday.value) {
+          var p = cBday.value.split('-');
+          var fmt = p[2] + '-' + p[1] + '-' + p[0];
+          var savedName = cName.value.trim();
+          cBday.value = '';
+          google.script.run.withSuccessHandler(function(list) {
+            allBirthdays = list || [];
+            renderAdminBirthdayList();
+          }).addBirthday(savedName, fmt, '');
+        }
+      });
+    }
+
     var testBtn = document.getElementById('btnTestBirthdayPopup');
     if (testBtn) {
       testBtn.onclick = function() {
