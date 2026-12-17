@@ -428,45 +428,50 @@
         });
 
         pinList.insertBefore(grid, pinList.firstChild);
+      }
 
-        // Pak KUN selve Kollega-koderne sammen (fra overskriften "Kollega-koder" og ned)
-        if (!document.getElementById('colleagueCodesDetails')) {
-          var kids = Array.prototype.slice.call(pinList.children);
-          var headerIdx = -1;
-          for (var j = 0; j < kids.length; j++) {
-            if (kids[j].textContent && kids[j].textContent.indexOf('Kollega-koder') !== -1 && kids[j].id !== 'newAddrAdminBox' && kids[j].id !== 'postItAdminBox') {
-              headerIdx = j;
-              break;
-            }
+      // Find selve Kollega-koder overskriften og fold den sammen
+      if (!document.getElementById('colleagueCodesDetails')) {
+        var allDivs = pinList.querySelectorAll('div');
+        var headerEl = null;
+        for (var j = 0; j < allDivs.length; j++) {
+          if (allDivs[j].children.length === 0 && allDivs[j].textContent && allDivs[j].textContent.indexOf('Kollega-koder') !== -1) {
+            headerEl = allDivs[j];
+            break;
+          }
+        }
+
+        if (headerEl && headerEl.parentNode) {
+          var parentBox = headerEl.parentNode;
+          var details = document.createElement('details');
+          details.id = 'colleagueCodesDetails';
+          details.style.cssText = 'border-top:1px solid #e2e8f0; margin-top:8px; padding-top:10px;';
+
+          var summary = document.createElement('summary');
+          summary.style.cssText = 'font-weight:800; font-size:14px; color:#0f172a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; padding:4px 0;';
+          summary.innerHTML = '<span>🔑 Kollega-koder</span><span style="font-size:12px; color:#64748b;">▼</span>';
+          details.appendChild(summary);
+
+          var listWrap = document.createElement('div');
+          listWrap.style.marginTop = '8px';
+
+          var next = headerEl.nextSibling;
+          while (next) {
+            var toMove = next;
+            next = next.nextSibling;
+            listWrap.appendChild(toMove);
           }
 
-          if (headerIdx !== -1) {
-            var details = document.createElement('details');
-            details.id = 'colleagueCodesDetails';
-            details.style.cssText = 'border-top:1px solid #e2e8f0; margin-top:8px; padding-top:10px;';
-
-            var summary = document.createElement('summary');
-            summary.style.cssText = 'font-weight:800; font-size:14px; color:#0f172a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; padding:4px 0;';
-            summary.innerHTML = '<span>🔑 Kollega-koder</span><span style="font-size:12px; color:#64748b;">▼</span>';
-            details.appendChild(summary);
-
-            var listWrap = document.createElement('div');
-            listWrap.style.marginTop = '8px';
-
-            kids[headerIdx].style.display = 'none';
-            for (var k = headerIdx + 1; k < kids.length; k++) {
-              listWrap.appendChild(kids[k]);
-            }
-
-            details.appendChild(listWrap);
-            pinList.appendChild(details);
-          }
+          details.appendChild(listWrap);
+          parentBox.insertBefore(details, headerEl);
+          headerEl.style.display = 'none';
         }
       }
     });
-    observer.observe(pinList, { childList: true });
+    observer.observe(pinList, { childList: true, subtree: true });
   })();
-</script>  <!-- Fødselsdags-popup -->
+</script>
+  <!-- Fødselsdags-popup -->
   <div id="birthdayPopupBox" class="popup-box" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;">
     <div style="max-width:400px;width:100%;border-radius:16px;padding:22px;background:#1e293b;color:#f8fafc;border:1px solid rgba(255,255,255,0.14);text-align:center;">
       <div style="font-size:36px;line-height:1;margin-bottom:10px;">🎂🎉</div>
