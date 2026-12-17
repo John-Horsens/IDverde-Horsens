@@ -3339,5 +3339,60 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     gap: 8px !important;
     align-items: start !important;
   }
+    <!-- START: Automatisk opdaterings-bjælke + automatisk versionsnummer i bunden -->
+<div id="updateBanner" onclick="location.reload(true)" style="display:none; position:fixed; top:0; left:0; right:0; background:#16a34a; color:#ffffff; text-align:center; padding:12px 16px; font-family:sans-serif; font-size:14px; font-weight:700; z-index:99998; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.25);">
+  ✨ Ny opdatering af appen er klar – <u>Tryk her for at indlæse</u>
+</div>
+
+<script>
+  (function() {
+    var pageUrl = window.location.origin + window.location.pathname;
+    var savedHash = localStorage.getItem('idverde_app_hash');
+
+    // 1. Tjek om koden er ændret og vis opdaterings-bjælke
+    fetch(pageUrl + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function(res) { return res.text(); })
+      .then(function(htmlText) {
+        var hash = 0;
+        for (var i = 0; i < htmlText.length; i++) {
+          hash = ((hash << 5) - hash) + htmlText.charCodeAt(i);
+          hash |= 0;
+        }
+        var currentHash = String(hash);
+
+        if (!savedHash) {
+          localStorage.setItem('idverde_app_hash', currentHash);
+        } else if (savedHash !== currentHash) {
+          localStorage.setItem('idverde_app_hash', currentHash);
+          var banner = document.getElementById('updateBanner');
+          if (banner) banner.style.display = 'block';
+        }
+      })
+      .catch(function() {});
+
+    // 2. Hent automatisk versionsnummer fra GitHub og skriv det i bunden
+    fetch('https://github.com')
+      .then(function(res) {
+        var linkHeader = res.headers.get('Link');
+        if (linkHeader) {
+          var match = linkHeader.match(/page=(\d+)>; rel="last"/);
+          if (match) {
+            var commitCount = match[1];
+            var footerEl = document.querySelector('.footer');
+            if (footerEl) {
+              // Overskriv løbende så appens gamle dato-script ikke skriver over den
+              setInterval(function() {
+                if (footerEl.innerHTML.indexOf('Version 1.') === -1) {
+                  footerEl.innerHTML = 'Udviklet af John Horsens 2026 &bull; Version 1.' + commitCount;
+                }
+              }, 1000);
+            }
+          }
+        }
+      })
+      .catch(function() {});
+  })();
+</script>
+<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer -->
 </body>
 </html>
