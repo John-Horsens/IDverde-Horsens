@@ -428,44 +428,12 @@
         });
 
         pinList.insertBefore(grid, pinList.firstChild);
-
-        // Find kun selve "Kollega-koder" overskriften og pak koderne sammen (uden at røre de andre bokse)
-        var children = Array.prototype.slice.call(pinList.children);
-        var startIdx = -1;
-        for (var j = 0; j < children.length; j++) {
-          if (children[j].textContent && children[j].textContent.indexOf('Kollega-koder') !== -1) {
-            startIdx = j;
-            break;
-          }
-        }
-
-        if (startIdx !== -1) {
-          var details = document.createElement('details');
-          details.style.cssText = 'border-top:1px solid #e2e8f0; margin-top:8px; padding-top:10px;';
-
-          var summary = document.createElement('summary');
-          summary.style.cssText = 'font-weight:800; font-size:14px; color:#0f172a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; padding:4px 0;';
-          summary.innerHTML = '<span>🔑 Kollega-koder</span><span style="font-size:12px; color:#64748b;">▼</span>';
-          details.appendChild(summary);
-
-          var listWrap = document.createElement('div');
-          listWrap.style.marginTop = '8px';
-
-          // Skjul den gamle overskrift og flyt kun selve kode-kortene ind i fold-ud-boksen
-          children[startIdx].style.display = 'none';
-          for (var k = startIdx + 1; k < children.length; k++) {
-            listWrap.appendChild(children[k]);
-          }
-
-          details.appendChild(listWrap);
-          pinList.appendChild(details);
-        }
       }
     });
     observer.observe(pinList, { childList: true });
   })();
 </script>
-<script id="birthdayFeatureScript">
+  <script id="birthdayFeatureScript">
 (function () {
   var STORAGE_KEY = "app_birthdays_v1";
   var SHOWN_KEY = "app_birthday_shown_date_v1";
