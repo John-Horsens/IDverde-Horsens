@@ -23,13 +23,31 @@
                   get: function(__, fnName) {
                     return function() {
                       var args = Array.prototype.slice.call(arguments);
+                      var cacheKey = 'idverde_fast_cache_' + fnName + '_' + JSON.stringify(args);
+
+                      // 1. Hvis der er data fra sidst, vis dem ØJEBLIKKELIGT (0,1 sek.)
+                      if (args.length <= 1) {
+                        try {
+                          var cached = localStorage.getItem(cacheKey);
+                          if (cached && cb) {
+                            setTimeout(function() { cb(JSON.parse(cached)); }, 0);
+                          }
+                        } catch (e) {}
+                      }
+
+                      // 2. Hent friske data fra Google Sheets i baggrunden og opdater skærmen lydløst
                       fetch(GAS_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify({ action: fnName, args: args })
                       })
                       .then(function(r) { return r.json(); })
-                      .then(function(data) { if (cb) cb(data); })
+                      .then(function(data) {
+                        if (args.length <= 1) {
+                          try { localStorage.setItem(cacheKey, JSON.stringify(data)); } catch (e) {}
+                        }
+                        if (cb) cb(data);
+                      })
                       .catch(function(err) { console.error('Fejl ved kald til Google Sheets:', err); });
                     };
                   }
