@@ -3339,29 +3339,14 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     gap: 8px !important;
     align-items: start !important;
   }
-    <!-- START: Automatisk opdaterings-bjælke + automatisk versionsnummer i bunden -->
-<div id="updateBanner" onclick="location.reload(true)" style="display:none; position:fixed; top:0; left:0; right:0; background:#16a34a; color:#ffffff; text-align:center; padding:12px 16px; font-family:sans-serif; font-size:14px; font-weight:700; z-index:99998; cursor:pointer; box-shadow:0 4px 12px rgba(0,0,0,0.25);">
-  ✨ Ny opdatering af appen er klar – <u>Tryk her for at indlæse</u>
-</div>
-
-<script>
+    <script>
   (function() {
     var pageUrl = window.location.origin + window.location.pathname;
     var savedHash = localStorage.getItem('idverde_app_hash');
-    var autoVerText = '';
 
+    // 1. Tjek om koden er ændret og vis opdaterings-bjælke
     fetch(pageUrl + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function(res) {
-        // Hent filens nøjagtige opdateringstidspunkt direkte fra GitHub
-        var lastMod = res.headers.get('Last-Modified');
-        var d = lastMod ? new Date(lastMod) : new Date(document.lastModified);
-        if (!isNaN(d.getTime())) {
-          var pad = function(n) { return String(n).padStart(2, '0'); };
-          var ver = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getHours()) + pad(d.getMinutes());
-          autoVerText = 'Udviklet af John Horsens 2026 &bull; Version ' + ver;
-        }
-        return res.text();
-      })
+      .then(function(res) { return res.text(); })
       .then(function(htmlText) {
         var hash = 0;
         for (var i = 0; i < htmlText.length; i++) {
@@ -3380,13 +3365,16 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       })
       .catch(function() {});
 
-    // Sørg for at versionsnummeret bliver stående i bunden og ikke overskrives af den gamle dato
+    // 2. Lav automatisk versionsnummer ud fra document.lastModified og hold det fast i bunden
+    var d = new Date(document.lastModified);
+    var pad = function(n) { return String(n).padStart(2, '0'); };
+    var ver = isNaN(d.getTime()) ? '1.0' : (pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getHours()) + pad(d.getMinutes()));
+    var autoVerText = 'Udviklet af John Horsens 2026 &bull; Version ' + ver;
+
     setInterval(function() {
-      if (autoVerText) {
-        var footerEl = document.querySelector('.footer');
-        if (footerEl && footerEl.innerHTML !== autoVerText) {
-          footerEl.innerHTML = autoVerText;
-        }
+      var footerEl = document.querySelector('.footer');
+      if (footerEl && footerEl.innerHTML !== autoVerText) {
+        footerEl.innerHTML = autoVerText;
       }
     }, 500);
   })();
