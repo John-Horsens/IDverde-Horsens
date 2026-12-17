@@ -356,12 +356,8 @@
     <!-- Skjult boks: Opret ny medarbejder -->
     <div id="newEmployeeAdminBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;">
       <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">👤 Opret ny medarbejder</div>
-      <div style="display:flex; flex-direction:column; gap:6px;">
-        <input type="text" id="newColName" placeholder="Fulde navn..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
-        <div style="display:flex; gap:6px;">
-          <input type="tel" id="newColPhone" placeholder="Mobilnr..." style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
-          <input type="text" id="newColRole" placeholder="Rolle (f.eks. Græsteam)" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
-        </div>
+      <input type="tel" id="newColPhone" placeholder="Mobilnr..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+        <input type="text" id="newColRole" placeholder="Rolle (f.eks. Græsteam)" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         <input type="email" id="newColEmail" placeholder="Mailadresse (valgfri)..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         <div style="display:flex; align-items:center; gap:8px;">
           <span style="font-size:13px; font-weight:600; color:#475569; white-space:nowrap;">🎂 Fødselsdag:</span>
@@ -504,7 +500,15 @@
   </div>
 
   <div id="trMessageBox" style="display:none;"></div>
-
+<div id="publicBirthdayBox" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin:8px 12px; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+    <button type="button" onclick="var el=document.getElementById('publicBdayListWrap'); var ar=document.getElementById('publicBdayArrow'); var open=el.style.display==='none'; el.style.display=open?'flex':'none'; ar.innerText=open?'▲':'▼';" style="width:100%; background:none; border:none; padding:2px 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:14px; font-weight:800; color:#0f172a;">
+      <span id="publicBdayHeader">🎂 Kommende fødselsdage</span>
+      <span id="publicBdayArrow" style="font-size:12px; color:#64748b;">▼</span>
+    </button>
+    <div id="publicBdayListWrap" style="display:none; margin-top:10px; flex-direction:column; gap:6px;">
+      <div id="publicBirthdayList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
   <div class="team-tabs">
     <button class="team-btn" id="btn_grass" onclick="setTeam('grass')">Gr&aelig;steam</button>
     <button class="team-btn" id="btn_maint" onclick="setTeam('maint')">Grønt team</button>
@@ -516,15 +520,7 @@
   </div>
 
   <div id="appContent"><div class="loader">Henter adresser fra Google Sheets...</div></div>
-  <div id="publicBirthdayBox" style="background:#ffffff; border:1px solid #e2e8f0; border-radius:12px; padding:12px; margin:12px; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
-    <button type="button" onclick="var el=document.getElementById('publicBdayListWrap'); var ar=document.getElementById('publicBdayArrow'); var open=el.style.display==='none'; el.style.display=open?'block':'none'; ar.innerText=open?'▲':'▼';" style="width:100%; background:none; border:none; padding:2px 0; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:14px; font-weight:800; color:#0f172a;">
-      <span id="publicBdayHeader">🎂 Kommende fødselsdage</span>
-      <span id="publicBdayArrow" style="font-size:12px; color:#64748b;">▼</span>
-    </button>
-    <div id="publicBdayListWrap" style="display:none; margin-top:10px; display:none; flex-direction:column; gap:6px;">
-      <div id="publicBirthdayList" style="display:flex; flex-direction:column; gap:6px;"></div>
-    </div>
-  </div>
+  
   <div class="footer">Udviklet af John Horsens 2026 &bull; Henter dato...</div>
   <script>
     (function() {
