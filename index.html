@@ -363,6 +363,10 @@
           <input type="text" id="newColRole" placeholder="Rolle (f.eks. Græsteam)" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
         </div>
         <input type="email" id="newColEmail" placeholder="Mailadresse (valgfri)..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:13px; font-weight:600; color:#475569; white-space:nowrap;">🎂 Fødselsdag:</span>
+          <input type="date" id="newColBday" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+        </div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:2px;">
           <label style="font-size:13px; font-weight:600; color:#334155; display:flex; align-items:center; gap:6px; cursor:pointer;">
             <input type="checkbox" id="newColAccess" checked style="width:18px; height:18px;"> Giv app-adgang (laver kode)
@@ -557,26 +561,46 @@
   }
 
   function saveState(state) {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
   function todayMonthDay() {
     var d = new Date();
-    var m = String(d.getMonth() + 1).padStart(2, "0");
-    var day = String(d.getDate()).padStart(2, "0");
-    return m + "-" + day;
+    return String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
   function todayFull() {
-    var d = new Date();
-    return d.getFullYear() + "-" + todayMonthDay();
+    return new Date().getFullYear() + "-" + todayMonthDay();
   }
 
   function extractMonthDay(isoDate) {
-    if (!isoDate || isoDate.length < 10) return "";
-    return isoDate.slice(5, 10);
+    return (!isoDate || isoDate.length < 10) ? "" : isoDate.slice(5, 10);
+  }
+
+  function getBirthdayCountdown(isoDate) {
+    if (!isoDate || isoDate.length < 10) return { daysLeft: 999, nextAge: null, displayDate: isoDate };
+    var parts = isoDate.split("-");
+    var birthYear = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10) - 1;
+    var day = parseInt(parts[2], 10);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var nextBday = new Date(today.getFullYear(), month, day);
+    if (nextBday < today) nextBday.setFullYear(today.getFullYear() + 1);
+    var daysLeft = Math.round((nextBday.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    var nextAge = birthYear > 1900 ? (nextBday.getFullYear() - birthYear) : null;
+    var months = ["jan.", "feb.", "mar.", "apr.", "maj", "jun.", "jul.", "aug.", "sep.", "okt.", "nov.", "dec."];
+    return { daysLeft: daysLeft, nextAge: nextAge, displayDate: day + ". " + months[month] };
+  }
+
+  function upsertUserBirthday(name, date) {
+    if (!name || !date) return;
+    var st = loadState();
+    var idx = st.users.findIndex(function (u) { return u.name.trim().toLowerCase() === name.trim().toLowerCase(); });
+    if (idx !== -1) st.users[idx] = { name: name.trim(), date: date };
+    else st.users.push({ name: name.trim(), date: date });
+    saveState(st);
+    renderAdminList(st);
   }
 
   function showBirthdayPopup(name, customNote) {
@@ -584,16 +608,8 @@
     var title = document.getElementById("birthdayPopupTitle");
     var text = document.getElementById("birthdayPopupText");
     if (!box) return;
-    if (title) {
-      title.textContent = name
-        ? "Tillykke med fødselsdagen, " + name + "!"
-        : "Tillykke med fødselsdagen!";
-    }
-    if (text) {
-      text.textContent = customNote
-        ? customNote
-        : "Vi ønsker dig en rigtig dejlig og festlig fødselsdag!";
-    }
+    if (title) title.textContent = name ? "Tillykke med fødselsdagen, " + name + "!" : "Tillykke med fødselsdagen!";
+    if (text) text.textContent = customNote || "Vi ønsker dig en rigtig dejlig og festlig fødselsdag!";
     box.style.display = "flex";
   }
 
@@ -601,29 +617,60 @@
     var listEl = document.getElementById("adminBirthdayList");
     if (!listEl) return;
     listEl.innerHTML = "";
+    var addBtn = document.getElementById("btnAdminAddBday");
+    if (addBtn) addBtn.textContent = "Gem";
+
     if (!state.users.length) {
-      var empty = document.createElement("div");
-      empty.style.opacity = "0.65";
-      empty.textContent = "Ingen bruger-fødselsdage tilføjet endnu.";
-      listEl.appendChild(empty);
+      listEl.innerHTML = '<div style="color:#64748b; font-style:italic; padding:6px 0;">Ingen medarbejder-fødselsdage tilføjet endnu.</div>';
       return;
     }
-    state.users.forEach(function (u, idx) {
+
+    var sorted = state.users.map(function (u, i) {
+      return { name: u.name, date: u.date, originalIdx: i, info: getBirthdayCountdown(u.date) };
+    }).sort(function (a, b) { return a.info.daysLeft - b.info.daysLeft; });
+
+    sorted.forEach(function (item) {
+      var info = item.info;
+      var isToday = info.daysLeft === 0;
+      var isSoon = info.daysLeft > 0 && info.daysLeft <= 14;
+      var badgeText = isToday ? "🎉 I DAG!" : (info.daysLeft === 1 ? "⏳ I morgen" : "Om " + info.daysLeft + " dage");
+      var badgeBg = isToday ? "#dcfce7" : (isSoon ? "#fef9c3" : "#e2e8f0");
+      var badgeColor = isToday ? "#15803d" : (isSoon ? "#854d0e" : "#334155");
+
       var row = document.createElement("div");
-      row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.05);";
-      var label = document.createElement("span");
-      label.textContent = u.name + " (" + u.date + ")";
-      var del = document.createElement("button");
-      del.type = "button";
-      del.textContent = "Fjern";
-      del.addEventListener("click", function () {
+      row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 10px; border-radius:8px; background:#ffffff; border:1px solid " + (isToday ? "#86efac" : "#e2e8f0") + ";";
+      row.innerHTML = '<div style="display:flex; flex-direction:column; gap:2px; min-width:0;">' +
+        '<div style="font-weight:700; font-size:13px; color:#0f172a;">' + item.name + '</div>' +
+        '<div style="font-size:12px; color:#64748b;">📅 ' + info.displayDate + (info.nextAge ? ' (fylder ' + info.nextAge + ' år)' : '') + '</div></div>';
+
+      var right = document.createElement("div");
+      right.style.cssText = "display:flex; align-items:center; gap:6px; flex-shrink:0;";
+      right.innerHTML = '<span style="padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; background:' + badgeBg + '; color:' + badgeColor + '; white-space:nowrap;">' + badgeText + '</span>';
+
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.textContent = "✏️";
+      editBtn.style.cssText = "padding:4px 7px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; cursor:pointer; font-size:12px;";
+      editBtn.onclick = function () {
+        var n = document.getElementById("inpAdminBdayName"), d = document.getElementById("inpAdminBdayDate");
+        if (n) { n.value = item.name; n.focus(); }
+        if (d) d.value = item.date;
+      };
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "🗑️";
+      delBtn.style.cssText = "padding:4px 7px; border-radius:6px; border:1px solid #fecaca; background:#fef2f2; cursor:pointer; font-size:12px;";
+      delBtn.onclick = function () {
         var st = loadState();
-        st.users.splice(idx, 1);
+        st.users.splice(item.originalIdx, 1);
         saveState(st);
         renderAdminList(st);
-      });
-      row.appendChild(label);
-      row.appendChild(del);
+      };
+
+      right.appendChild(editBtn);
+      right.appendChild(delBtn);
+      row.appendChild(right);
       listEl.appendChild(row);
     });
   }
@@ -638,55 +685,24 @@
     var btnTest = document.getElementById("btnTestBirthdayPopup");
     var btnAdminAdd = document.getElementById("btnAdminAddBday");
 
-    if (chk) {
-      chk.checked = state.enabled;
-      chk.addEventListener("change", function () {
-        var st = loadState();
-        st.enabled = !!chk.checked;
-        saveState(st);
-      });
-    }
+    if (chk) { chk.checked = state.enabled; chk.onchange = function () { var st = loadState(); st.enabled = !!chk.checked; saveState(st); }; }
     if (inpDate) inpDate.value = state.myDate;
     if (inpNote) inpNote.value = state.note;
-
-    if (btnSave) {
-      btnSave.addEventListener("click", function () {
-        var st = loadState();
-        st.myDate = inpDate ? inpDate.value : "";
-        st.note = inpNote ? inpNote.value.trim() : "";
-        st.enabled = chk ? !!chk.checked : true;
-        saveState(st);
-        checkAndTriggerBirthday(true);
-      });
-    }
-
-    if (btnClose) {
-      btnClose.addEventListener("click", function () {
-        var box = document.getElementById("birthdayPopupBox");
-        if (box) box.style.display = "none";
-      });
-    }
-
-    if (btnTest) {
-      btnTest.addEventListener("click", function () {
-        var st = loadState();
-        showBirthdayPopup("Testbruger", st.note);
-      });
-    }
-
+    if (btnSave) btnSave.onclick = function () { var st = loadState(); st.myDate = inpDate ? inpDate.value : ""; st.note = inpNote ? inpNote.value.trim() : ""; st.enabled = chk ? !!chk.checked : true; saveState(st); checkAndTriggerBirthday(true); };
+    if (btnClose) btnClose.onclick = function () { var box = document.getElementById("birthdayPopupBox"); if (box) box.style.display = "none"; };
+    if (btnTest) btnTest.onclick = function () { showBirthdayPopup("Testbruger", loadState().note); };
     if (btnAdminAdd) {
-      btnAdminAdd.addEventListener("click", function () {
-        var nameEl = document.getElementById("inpAdminBdayName");
-        var dateEl = document.getElementById("inpAdminBdayDate");
-        var name = nameEl ? nameEl.value.trim() : "";
-        var date = dateEl ? dateEl.value : "";
-        if (!name || !date) return;
-        var st = loadState();
-        st.users.push({ name: name, date: date });
-        saveState(st);
-        if (nameEl) nameEl.value = "";
-        if (dateEl) dateEl.value = "";
-        renderAdminList(st);
+      btnAdminAdd.onclick = function () {
+        var n = document.getElementById("inpAdminBdayName"), d = document.getElementById("inpAdminBdayDate");
+        if (n && d && n.value.trim() && d.value) { upsertUserBirthday(n.value.trim(), d.value); n.value = ""; d.value = ""; }
+      };
+    }
+
+    var newEmpBox = document.getElementById("newEmployeeAdminBox");
+    if (newEmpBox && newEmpBox.querySelector("button")) {
+      newEmpBox.querySelector("button").addEventListener("click", function () {
+        var n = document.getElementById("newColName"), b = document.getElementById("newColBday");
+        if (n && b && n.value.trim() && b.value) { upsertUserBirthday(n.value.trim(), b.value); b.value = ""; }
       });
     }
 
