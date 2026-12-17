@@ -3348,10 +3348,20 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
   (function() {
     var pageUrl = window.location.origin + window.location.pathname;
     var savedHash = localStorage.getItem('idverde_app_hash');
+    var autoVerText = '';
 
-    // 1. Tjek om koden er ændret og vis opdaterings-bjælke
     fetch(pageUrl + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function(res) { return res.text(); })
+      .then(function(res) {
+        // Hent filens nøjagtige opdateringstidspunkt direkte fra GitHub
+        var lastMod = res.headers.get('Last-Modified');
+        var d = lastMod ? new Date(lastMod) : new Date(document.lastModified);
+        if (!isNaN(d.getTime())) {
+          var pad = function(n) { return String(n).padStart(2, '0'); };
+          var ver = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getHours()) + pad(d.getMinutes());
+          autoVerText = 'Udviklet af John Horsens 2026 &bull; Version ' + ver;
+        }
+        return res.text();
+      })
       .then(function(htmlText) {
         var hash = 0;
         for (var i = 0; i < htmlText.length; i++) {
@@ -3370,23 +3380,16 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       })
       .catch(function() {});
 
-    // 2. Lav automatisk versionsnummer ud fra hvornår filen sidst er gemt på GitHub
-    var d = new Date(document.lastModified);
-    if (!isNaN(d.getTime())) {
-      var pad = function(n) { return String(n).padStart(2, '0'); };
-      var ver = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getHours()) + pad(d.getMinutes());
-      var footerEl = document.querySelector('.footer');
-      if (footerEl) {
-        var verText = 'Udviklet af John Horsens 2026 &bull; Version ' + ver;
-        footerEl.innerHTML = verText;
-        setInterval(function() {
-          if (footerEl.innerHTML !== verText) {
-            footerEl.innerHTML = verText;
-          }
-        }, 1000);
+    // Sørg for at versionsnummeret bliver stående i bunden og ikke overskrives af den gamle dato
+    setInterval(function() {
+      if (autoVerText) {
+        var footerEl = document.querySelector('.footer');
+        if (footerEl && footerEl.innerHTML !== autoVerText) {
+          footerEl.innerHTML = autoVerText;
+        }
       }
-    }
+    }, 500);
   })();
 </script>
-<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer --></body>
+<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer -->
 </html>
