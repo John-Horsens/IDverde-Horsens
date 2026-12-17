@@ -3371,16 +3371,17 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       .catch(function() {});
 
     // 2. Hent automatisk versionsnummer fra GitHub og skriv det i bunden
-    fetch('https://github.com')
+    var ghApi = 'https://' + 'https://github.com' + '/repos/john-horsens/IDverde-Horsens/commits?per_page=1';
+    fetch(ghApi)
       .then(function(res) {
         var linkHeader = res.headers.get('Link');
         if (linkHeader) {
           var match = linkHeader.match(/page=(\d+)>; rel="last"/);
-          if (match) {
+          if (match && match[1]) {
             var commitCount = match[1];
             var footerEl = document.querySelector('.footer');
             if (footerEl) {
-              // Overskriv løbende så appens gamle dato-script ikke skriver over den
+              footerEl.innerHTML = 'Udviklet af John Horsens 2026 &bull; Version 1.' + commitCount;
               setInterval(function() {
                 if (footerEl.innerHTML.indexOf('Version 1.') === -1) {
                   footerEl.innerHTML = 'Udviklet af John Horsens 2026 &bull; Version 1.' + commitCount;
@@ -3392,6 +3393,8 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       })
       .catch(function() {});
   })();
+</script>
+<!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer -->
 </script>
 <!-- SLUT: Automatisk opdaterings-bjælke + versionsnummer -->
 </body>
