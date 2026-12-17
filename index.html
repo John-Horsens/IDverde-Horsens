@@ -330,9 +330,13 @@
     <div id="adminPinSection" style="display: none;">
       <div id="adminPinList"></div>
 
-      <div style="border-top:1px solid #e2e8f0; margin-top:12px; padding-top:12px;">
-        <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">👤 Opret ny medarbejder</div>
-        <div style="display:flex; flex-direction:column; gap:6px;">
+      <!-- Fold-ud: Opret ny medarbejder -->
+      <details style="border-top:1px solid #e2e8f0; margin-top:10px; padding-top:10px;">
+        <summary style="font-weight:800; font-size:14px; color:#0f172a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+          <span>👤 Opret ny medarbejder</span>
+          <span style="font-size:12px; color:#64748b;">▼</span>
+        </summary>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
           <input type="text" id="newColName" placeholder="Fulde navn..." style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
           <div style="display:flex; gap:6px;">
             <input type="tel" id="newColPhone" placeholder="Mobilnr..." style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
@@ -346,11 +350,15 @@
             <button type="button" onclick="adminCreateNewContact(this)" style="padding:9px 14px; background:#16a34a; color:#ffffff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;">+ Opret</button>
           </div>
         </div>
-      </div>
+      </details>
 
-      <div style="border-top:1px solid #e2e8f0; margin-top:12px; padding-top:12px;">
-        <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">✉️ Tilføj / ret mailadresse</div>
-        <div style="display:flex; flex-direction:column; gap:6px;">
+      <!-- Fold-ud: Tilføj / ret mailadresse -->
+      <details style="border-top:1px solid #e2e8f0; margin-top:10px; padding-top:10px;">
+        <summary style="font-weight:800; font-size:14px; color:#0f172a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+          <span>✉️ Tilføj / ret mailadresse</span>
+          <span style="font-size:12px; color:#64748b;">▼</span>
+        </summary>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
           <select id="adminEmailSelect" onclick="populateAdminEmailDropdown()" onchange="onSelectEmailEmployee()" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#ffffff;">
             <option value="">Vælg medarbejder...</option>
           </select>
@@ -359,25 +367,28 @@
             <button type="button" onclick="adminSaveEmail(this)" style="padding:9px 14px; background:#2563eb; color:#ffffff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;">💾 Gem</button>
           </div>
         </div>
-      </div>
+      </details>
 
-          <!-- Admin fødselsdagssektion -->
-          <div class="admin-section" id="adminBirthdaySection" style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-              <strong style="font-size:14px;">Bruger-fødselsdage (Admin)</strong>
-              <button type="button" id="btnTestBirthdayPopup">Test popup</button>
-            </div>
-            <div style="display:grid;grid-template-columns:1.2fr 1fr auto;gap:6px;margin-bottom:8px;">
-              <input type="text" id="inpAdminBdayName" placeholder="Brugernavn" />
-              <input type="date" id="inpAdminBdayDate" />
-              <button type="button" id="btnAdminAddBday">Tilføj</button>
-            </div>
-            <div id="adminBirthdayList" style="display:flex;flex-direction:column;gap:6px;font-size:13px;"></div>
+      <!-- Fold-ud: Admin fødselsdagssektion -->
+      <details class="admin-section" id="adminBirthdaySection" style="border-top:1px solid #e2e8f0; margin-top:10px; padding-top:10px;">
+        <summary style="font-weight:800; font-size:14px; color:#0f172a; cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+          <span>🎂 Bruger-fødselsdage (Admin)</span>
+          <span style="font-size:12px; color:#64748b;">▼</span>
+        </summary>
+        <div style="margin-top:10px;">
+          <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+            <button type="button" id="btnTestBirthdayPopup" style="padding:5px 10px; border-radius:6px; border:1px solid #cbd5e1; background:#f8fafc; font-size:12px; cursor:pointer;">Test popup</button>
           </div>
+          <div style="display:grid; grid-template-columns:1.2fr 1fr auto; gap:6px; margin-bottom:8px;">
+            <input type="text" id="inpAdminBdayName" placeholder="Brugernavn" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;" />
+            <input type="date" id="inpAdminBdayDate" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;" />
+            <button type="button" id="btnAdminAddBday" style="padding:8px 12px; background:#0f172a; color:#ffffff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">Tilføj</button>
+          </div>
+          <div id="adminBirthdayList" style="display:flex; flex-direction:column; gap:6px; font-size:13px;"></div>
+        </div>
+      </details>
     </div>
-  </div>
-
-  <!-- Fødselsdags-popup -->
+  </div>  <!-- Fødselsdags-popup -->
     <div id="birthdayPopupBox" class="popup-box" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;">
       <div style="max-width:400px;width:100%;border-radius:16px;padding:22px;background:#1e293b;color:#f8fafc;border:1px solid rgba(255,255,255,0.14);text-align:center;">
         <div style="font-size:36px;line-height:1;margin-bottom:10px;">🎂🎉</div>
