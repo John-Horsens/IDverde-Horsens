@@ -433,6 +433,52 @@
     observer.observe(pinList, { childList: true });
   })();
 </script>
+  <!-- Fødselsdags-popup -->
+  <div id="birthdayPopupBox" class="popup-box" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;">
+    <div style="max-width:400px;width:100%;border-radius:16px;padding:22px;background:#1e293b;color:#f8fafc;border:1px solid rgba(255,255,255,0.14);text-align:center;">
+      <div style="font-size:36px;line-height:1;margin-bottom:10px;">🎂🎉</div>
+      <h3 id="birthdayPopupTitle" style="margin:0 0 6px;font-size:20px;font-weight:700;">Tillykke med fødselsdagen!</h3>
+      <p id="birthdayPopupText" style="margin:0 0 16px;font-size:14px;opacity:0.9;line-height:1.45;">Vi ønsker dig en helt fantastisk dag!</p>
+      <button type="button" id="btnCloseBirthdayPopup" style="padding:8px 18px;border-radius:10px;border:none;background:#3b82f6;color:#fff;font-weight:600;cursor:pointer;">Tak!</button>
+    </div>
+  </div>
+
+  <div id="trMessageBox" style="display:none;"></div>
+
+  <div class="team-tabs">
+    <button class="team-btn" id="btn_grass" onclick="setTeam('grass')">Gr&aelig;steam</button>
+    <button class="team-btn" id="btn_maint" onclick="setTeam('maint')">Grønt team</button>
+    <button class="team-btn active" id="btn_all" onclick="setTeam('all')">Alle</button>
+  </div>
+  <div class="search-box" style="display:flex; gap:8px; align-items:center;">
+    <input type="text" id="searchInput" class="search-input" style="flex:1; margin:0;" placeholder="S&oslash;g adresse..." oninput="render()">
+    <button type="button" id="mapOverviewBtn" onclick="toggleMapPanel()" style="padding:10px 12px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,0.05);">🗺️ Kort</button>
+  </div>
+
+  <div id="appContent"><div class="loader">Henter adresser fra Google Sheets...</div></div>
+  <div class="footer">Udviklet af John Horsens 2026 &bull; Henter dato...</div>
+  <script>
+    (function() {
+      var c = document.createElement('canvas');
+      c.width = 192; c.height = 192;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, 192, 192, 42);
+      ctx.fill();
+      ctx.font = '115px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🌿', 96, 104);
+      var pngUrl = c.toDataURL('image/png');
+      ['icon', 'shortcut icon', 'apple-touch-icon'].forEach(function(rel) {
+        var link = document.createElement('link');
+        link.rel = rel;
+        link.href = pngUrl;
+        document.head.appendChild(link);
+      });
+    })();
+  </script>
   <script id="birthdayFeatureScript">
 (function () {
   var STORAGE_KEY = "app_birthdays_v1";
