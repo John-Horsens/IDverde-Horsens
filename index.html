@@ -441,7 +441,7 @@
       }
 
        // Find selve Kollega-koder overskriften og pak listen ind i en skjult boks under de 6 knapper
-      var _codesOpen = false;
+       var _codesOpen = false;
   function toggleColleagueCodes() {
     _codesOpen = !_codesOpen;
     var box = document.getElementById('colleagueCodesWrap');
@@ -451,7 +451,8 @@
   (function() {
     var pinList = document.getElementById('adminPinList');
     if (!pinList) return;
-    var observer = new MutationObserver(function() {
+
+    function updateCodesVisibility() {
       var allDivs = pinList.querySelectorAll('div');
       for (var j = 0; j < allDivs.length; j++) {
         if (allDivs[j].children.length === 0 && allDivs[j].textContent && allDivs[j].textContent.indexOf('Kollega-koder') !== -1) {
@@ -463,7 +464,10 @@
           break;
         }
       }
-    });
+    }
+
+    updateCodesVisibility();
+    var observer = new MutationObserver(updateCodesVisibility);
     observer.observe(pinList, { childList: true, subtree: true });
   })();
 </script>
