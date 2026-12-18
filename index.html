@@ -447,52 +447,26 @@
       }
 
        // Find selve Kollega-koder overskriften og pak listen ind i en skjult boks under de 6 knapper
+      var _codesOpen = false;
+  function toggleColleagueCodes() {
+    _codesOpen = !_codesOpen;
+    var box = document.getElementById('colleagueCodesWrap');
+    if (box) box.style.display = _codesOpen ? 'block' : 'none';
+  }
+
+  (function() {
+    var pinList = document.getElementById('adminPinList');
+    if (!pinList) return;
+    var observer = new MutationObserver(function() {
       var allDivs = pinList.querySelectorAll('div');
-      var headerEl = null;
       for (var j = 0; j < allDivs.length; j++) {
         if (allDivs[j].children.length === 0 && allDivs[j].textContent && allDivs[j].textContent.indexOf('Kollega-koder') !== -1) {
-          headerEl = allDivs[j];
+          var wrap = allDivs[j].parentNode;
+          if (wrap && wrap !== pinList) {
+            wrap.id = 'colleagueCodesWrap';
+            wrap.style.display = _codesOpen ? 'block' : 'none';
+          }
           break;
-        }
-      }
-
-      if (headerEl && headerEl.parentNode) {
-        var oldBox = document.getElementById('colleagueCodesBox');
-        var wasOpen = oldBox ? (oldBox.style.display === 'block') : false;
-        if (oldBox && oldBox.parentNode) {
-          oldBox.parentNode.removeChild(oldBox);
-        }
-
-        var codesBox = document.createElement('div');
-        codesBox.id = 'colleagueCodesBox';
-        codesBox.style.cssText = 'display:' + (wasOpen ? 'block' : 'none') + '; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;';
-
-        var boxTitle = document.createElement('div');
-        boxTitle.style.cssText = 'font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;';
-        boxTitle.textContent = '🔑 Kollega-koder';
-        codesBox.appendChild(boxTitle);
-
-        var listWrap = document.createElement('div');
-        var next = headerEl.nextSibling;
-        while (next) {
-          var toMove = next;
-          next = next.nextSibling;
-          listWrap.appendChild(toMove);
-        }
-
-        codesBox.appendChild(listWrap);
-        headerEl.style.display = 'none';
-        if (headerEl.parentNode && headerEl.parentNode.style) {
-          headerEl.parentNode.style.borderTop = 'none';
-          headerEl.parentNode.style.paddingTop = '0';
-          headerEl.parentNode.style.marginTop = '0';
-        }
-
-        var emailBox = document.getElementById('emailAdminBox');
-        if (emailBox && emailBox.parentNode) {
-          emailBox.parentNode.insertBefore(codesBox, emailBox.nextSibling);
-        } else {
-          pinList.parentNode.insertBefore(codesBox, pinList);
         }
       }
     });
@@ -2409,7 +2383,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       '<button type="button" onclick="togglePostItAdminBox()" style="width:100%; padding:10px 6px; background:#eab308 !important; color:#422006 !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">📌 Post-it opslag</button>' +
       '<button type="button" onclick="toggleAdminSubBox(\'newEmployeeAdminBox\')" style="width:100%; padding:10px 6px; background:#0284c7 !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">👤 Ny medarbejder</button>' +
       '<button type="button" onclick="toggleAdminSubBox(\'emailAdminBox\')" style="width:100%; padding:10px 6px; background:#4f46e5 !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">✉️ Ret Bruger</button>' +
-     '<button type="button" onclick="toggleAdminSubBox(\'colleagueCodesBox\')" style="width:100%; padding:10px 6px; background:#dc2626 !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">🔑 Kollega-koder</button>' +
+      '<button type="button" onclick="toggleColleagueCodes()" style="width:100%; padding:10px 6px; background:#dc2626 !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">🔑 Kollega-koder</button>' +
     '</div>' +
       '<div id="newAddrAdminBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;">' +
         '<div style="font-weight:700; font-size:13px; color:#0f172a; margin-bottom:8px;">Ny adresse til Google Sheets</div>' +
