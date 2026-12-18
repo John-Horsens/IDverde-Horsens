@@ -369,15 +369,17 @@
       </div>
     </div>
 
-    <!-- Skjult boks: Tilføj / ret mailadresse -->
+    <!-- Skjult boks: Ret medarbejder (mail og fødselsdag) -->
     <div id="emailAdminBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;">
-      <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">✉️ Tilføj / ret mailadresse</div>
+      <div style="font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;">✏️ Ret medarbejder (Mail &amp; Fødselsdag)</div>
       <div style="display:flex; flex-direction:column; gap:6px;">
         <select id="adminEmailSelect" onclick="populateAdminEmailDropdown()" onchange="onSelectEmailEmployee()" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; background:#ffffff;">
           <option value="">Vælg medarbejder...</option>
         </select>
-        <div style="display:flex; gap:6px;">
-          <input type="email" id="adminEmailInput" placeholder="Skriv e-mail (lad stå tom for at slette)" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+        <input type="email" id="adminEmailInput" placeholder="E-mail (lad stå tom for at slette)" style="padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <label for="adminEmpBdayInput" style="font-size:13px; color:#475569; white-space:nowrap;">🎂 Fødselsdag:</label>
+          <input type="date" id="adminEmpBdayInput" style="flex:1; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px;">
           <button type="button" onclick="adminSaveEmail(this)" style="padding:9px 14px; background:#2563eb; color:#ffffff; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer; white-space:nowrap;">💾 Gem</button>
         </div>
       </div>
@@ -3108,34 +3110,94 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
   function onSelectEmailEmployee() {
     var sel = document.getElementById('adminEmailSelect');
     var inp = document.getElementById('adminEmailInput');
+    var bdayInp = document.getElementById('adminEmpBdayInput');
     if (!sel || !inp) return;
     var rowNum = parseInt(sel.value, 10);
     var contacts = (appState && appState.contacts) ? appState.contacts : [];
     var found = contacts.find(function(c) { return c.row === rowNum; });
     inp.value = (found && found.email) ? found.email : '';
+
+    if (bdayInp) {
+      bdayInp.value = '';
+      if (found && found.name && typeof allBirthdays !== 'undefined' && Array.isArray(allBirthdays)) {
+        var empName = found.name.trim().toLowerCase();
+        var existingBday = allBirthdays.find(function(b) {
+          return b && b.name && b.name.trim().toLowerCase() === empName;
+        });
+        if (existingBday && existingBday.date) {
+          var parts = existingBday.date.split('-');
+          if (parts.length === 3) {
+            bdayInp.value = parts[2] + '-' + parts[1] + '-' + parts[0];
+          }
+        }
+      }
+    }
   }
 
   function adminSaveEmail(btn) {
     var sel = document.getElementById('adminEmailSelect');
     var inp = document.getElementById('adminEmailInput');
+    var bdayInp = document.getElementById('adminEmpBdayInput');
     var rowNum = sel ? parseInt(sel.value, 10) : 0;
     var emailVal = inp ? inp.value.trim() : '';
+    var rawBday = bdayInp ? bdayInp.value : '';
+
     if (!rowNum) {
       alert('Vælg først en medarbejder på listen.');
       return;
     }
+
+    var contacts = (appState && appState.contacts) ? appState.contacts : [];
+    var found = contacts.find(function(c) { return c.row === rowNum; });
+    var empName = (found && found.name) ? found.name.trim() : '';
+
     var origText = btn ? btn.textContent : '💾 Gem';
     if (btn) { btn.disabled = true; btn.textContent = '...'; }
     var devKey = localStorage.getItem('idv_device_key') || '';
 
-    google.script.run.withSuccessHandler(function(res) {
+    var finishSave = function() {
       if (btn) { btn.disabled = false; btn.textContent = origText; }
-      if (res && res.success) {
-        if (sel) sel.value = '';
-        if (inp) inp.value = '';
-        loadData();
+      if (sel) sel.value = '';
+      if (inp) inp.value = '';
+      if (bdayInp) bdayInp.value = '';
+      loadData();
+    };
+
+    var saveBdayIfNeeded = function() {
+      if (!rawBday || !empName) {
+        finishSave();
+        return;
+      }
+      var parts = rawBday.split('-');
+      var formatted = parts[2] + '-' + parts[1] + '-' + parts[0];
+
+      var existingBday = (typeof allBirthdays !== 'undefined' && Array.isArray(allBirthdays))
+        ? allBirthdays.find(function(b) { return b && b.name && b.name.trim().toLowerCase() === empName.toLowerCase(); })
+        : null;
+
+      var addNewBday = function() {
+        google.script.run.withSuccessHandler(function(list) {
+          allBirthdays = list || [];
+          if (typeof renderAdminBirthdayList === 'function') renderAdminBirthdayList();
+          finishSave();
+        }).addBirthday(empName, formatted, '');
+      };
+
+      if (existingBday && existingBday.row) {
+        google.script.run.withSuccessHandler(function() {
+          addNewBday();
+        }).deleteBirthday(existingBday.row);
       } else {
-        alert((res && res.error) ? res.error : 'Kunne ikke gemme e-mail.');
+        addNewBday();
+      }
+    };
+
+    google.script.run.withSuccessHandler(function(res) {
+      if (res && res.success) {
+        saveBdayIfNeeded();
+      } else {
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
+        alert((res && res.error) ? res.error : 'Kunne ikke gemme oplysninger.');
       }
     }).saveContactEmail(devKey, rowNum, emailVal);
   }
