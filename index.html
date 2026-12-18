@@ -404,52 +404,6 @@
     }
   }
 
-  (function() {
-    var pinList = document.getElementById('adminPinList');
-    var extraBtns = document.getElementById('extraAdminBtns');
-    if (!pinList || !extraBtns) return;
-
-    var savedExtra = Array.prototype.slice.call(extraBtns.children);
-    extraBtns.style.display = 'none';
-
-    var observer = new MutationObserver(function() {
-      var topBtns = pinList.querySelectorAll(':scope > button');
-      if (topBtns.length >= 3 && !document.getElementById('adminGrid6')) {
-        var grid = document.createElement('div');
-        grid.id = 'adminGrid6';
-        grid.style.cssText = 'display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;';
-
-        topBtns[0].innerText = '🔄 Opdater nu';
-        topBtns[1].innerText = '➕ Ny adresse';
-        topBtns[2].innerText = '📌 Post-it opslag';
-
-        for (var i = 0; i < 3; i++) {
-          topBtns[i].style.margin = '0';
-          topBtns[i].style.padding = '10px 4px';
-          topBtns[i].style.fontSize = '12px';
-          topBtns[i].style.whiteSpace = 'nowrap';
-          grid.appendChild(topBtns[i]);
-        }
-
-        savedExtra.forEach(function(btn) {
-          btn.style.padding = '10px 4px';
-          btn.style.whiteSpace = 'nowrap';
-          grid.appendChild(btn);
-        });
-
-        pinList.insertBefore(grid, pinList.firstChild);
-      }
-
-       // Find selve Kollega-koder overskriften og pak listen ind i en skjult boks under de 6 knapper
-       var _codesOpen = false;
-  <script>
-   function toggleAdminSubBox(boxId) {
-    var el = document.getElementById(boxId);
-    if (el) {
-      el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
-    }
-  }
-
   window._codesOpen = false;
   function toggleColleagueCodes() {
     window._codesOpen = !window._codesOpen;
