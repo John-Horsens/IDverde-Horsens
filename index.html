@@ -446,45 +446,53 @@
         pinList.insertBefore(grid, pinList.firstChild);
       }
 
-       // Find selve Kollega-koder overskriften og pak listen ind i en skjult boks (styret af den røde knap)
-      if (!document.getElementById('colleagueCodesBox')) {
-        var allDivs = pinList.querySelectorAll('div');
-        var headerEl = null;
-        for (var j = 0; j < allDivs.length; j++) {
-          if (allDivs[j].children.length === 0 && allDivs[j].textContent && allDivs[j].textContent.indexOf('Kollega-koder') !== -1) {
-            headerEl = allDivs[j];
-            break;
-          }
+       // Find selve Kollega-koder overskriften og pak listen ind i en skjult boks under de 6 knapper
+      var allDivs = pinList.querySelectorAll('div');
+      var headerEl = null;
+      for (var j = 0; j < allDivs.length; j++) {
+        if (allDivs[j].children.length === 0 && allDivs[j].textContent && allDivs[j].textContent.indexOf('Kollega-koder') !== -1) {
+          headerEl = allDivs[j];
+          break;
+        }
+      }
+
+      if (headerEl && headerEl.parentNode) {
+        var oldBox = document.getElementById('colleagueCodesBox');
+        var wasOpen = oldBox ? (oldBox.style.display === 'block') : false;
+        if (oldBox && oldBox.parentNode) {
+          oldBox.parentNode.removeChild(oldBox);
         }
 
-        if (headerEl && headerEl.parentNode) {
-          var parentBox = headerEl.parentNode;
-          var codesBox = document.createElement('div');
-          codesBox.id = 'colleagueCodesBox';
-          codesBox.style.cssText = 'display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;';
+        var codesBox = document.createElement('div');
+        codesBox.id = 'colleagueCodesBox';
+        codesBox.style.cssText = 'display:' + (wasOpen ? 'block' : 'none') + '; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;';
 
-          var boxTitle = document.createElement('div');
-          boxTitle.style.cssText = 'font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;';
-          boxTitle.textContent = '🔑 Kollega-koder';
-          codesBox.appendChild(boxTitle);
+        var boxTitle = document.createElement('div');
+        boxTitle.style.cssText = 'font-weight:800; font-size:14px; color:#0f172a; margin-bottom:8px;';
+        boxTitle.textContent = '🔑 Kollega-koder';
+        codesBox.appendChild(boxTitle);
 
-          var listWrap = document.createElement('div');
-          var next = headerEl.nextSibling;
-          while (next) {
-            var toMove = next;
-            next = next.nextSibling;
-            listWrap.appendChild(toMove);
-          }
+        var listWrap = document.createElement('div');
+        var next = headerEl.nextSibling;
+        while (next) {
+          var toMove = next;
+          next = next.nextSibling;
+          listWrap.appendChild(toMove);
+        }
 
-          codesBox.appendChild(listWrap);
-          headerEl.style.display = 'none';
+        codesBox.appendChild(listWrap);
+        headerEl.style.display = 'none';
+        if (headerEl.parentNode && headerEl.parentNode.style) {
+          headerEl.parentNode.style.borderTop = 'none';
+          headerEl.parentNode.style.paddingTop = '0';
+          headerEl.parentNode.style.marginTop = '0';
+        }
 
-          var emailBox = document.getElementById('emailAdminBox');
-          if (emailBox && emailBox.parentNode) {
-            emailBox.parentNode.insertBefore(codesBox, emailBox.nextSibling);
-          } else {
-            parentBox.insertBefore(codesBox, headerEl);
-          }
+        var emailBox = document.getElementById('emailAdminBox');
+        if (emailBox && emailBox.parentNode) {
+          emailBox.parentNode.insertBefore(codesBox, emailBox.nextSibling);
+        } else {
+          pinList.parentNode.insertBefore(codesBox, pinList);
         }
       }
     });
