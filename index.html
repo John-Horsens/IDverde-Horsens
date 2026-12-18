@@ -442,34 +442,20 @@
 
        // Find selve Kollega-koder overskriften og pak listen ind i en skjult boks under de 6 knapper
        var _codesOpen = false;
-  function toggleColleagueCodes() {
-    _codesOpen = !_codesOpen;
-    var box = document.getElementById('colleagueCodesWrap');
-    if (box) box.style.display = _codesOpen ? 'block' : 'none';
+  <script>
+  function toggleAdminSubBox(boxId) {
+    var el = document.getElementById(boxId);
+    if (el) {
+      el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+    }
   }
 
-  (function() {
-    var pinList = document.getElementById('adminPinList');
-    if (!pinList) return;
-
-    function updateCodesVisibility() {
-      var allDivs = pinList.querySelectorAll('div');
-      for (var j = 0; j < allDivs.length; j++) {
-        if (allDivs[j].children.length === 0 && allDivs[j].textContent && allDivs[j].textContent.indexOf('Kollega-koder') !== -1) {
-          var wrap = allDivs[j].parentNode;
-          if (wrap && wrap !== pinList) {
-            wrap.id = 'colleagueCodesWrap';
-            wrap.style.display = _codesOpen ? 'block' : 'none';
-          }
-          break;
-        }
-      }
-    }
-
-    updateCodesVisibility();
-    var observer = new MutationObserver(updateCodesVisibility);
-    observer.observe(pinList, { childList: true, subtree: true });
-  })();
+  window._codesOpen = false;
+  function toggleColleagueCodes() {
+    window._codesOpen = !window._codesOpen;
+    var box = document.getElementById('colleagueCodesWrap');
+    if (box) box.style.display = window._codesOpen ? 'block' : 'none';
+  }
 </script>
   <!-- Fødselsdags-popup -->
   <div id="birthdayPopupBox" class="popup-box" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.65);align-items:center;justify-content:center;padding:16px;">
