@@ -1478,8 +1478,9 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
        if (isExpanded) {
         var btnWrap = document.createElement('div');
-        btnWrap.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap; width:100%; margin-top:8px;';
-header.style.flexWrap = 'wrap';
+        var isMobile = window.innerWidth <= 600;
+btnWrap.style.cssText = isMobile ? 'display:flex; gap:6px; flex-wrap:wrap; width:100%; margin-top:8px;' : 'display:flex; gap:6px;';
+if (isMobile) header.style.flexWrap = 'wrap';
         var mapBtn = document.createElement('a');
         mapBtn.className = 'edit-btn';
         mapBtn.style.cssText = 'text-decoration:none; background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8;';
