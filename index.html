@@ -1468,6 +1468,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
          var addrParts = addr.name.split(',');
    var streetPart = addrParts[0].trim();
    var cityPart = addrParts.slice(1).join(',').trim();
+      var isMobileCard = window.innerWidth <= 600;
    var projHtml = addr.projectNo ? '<div style="font-size:11px; font-weight:700; color:#64748b; line-height:1.2; margin-bottom:2px;">Projektnr: ' + addr.projectNo + '</div>' : '';
    var cityHtml = cityPart ? '<div style="font-size:12px; font-weight:500; color:#475569; line-height:1.2; margin-top:2px;">' + cityPart + '</div>' : '';
    var streetStyle = isMobileCard ? 'font-size:15px; line-height:1.2;' : '';
@@ -2771,7 +2772,8 @@ regText.style.fontSize = '13px';
   };
 
   var sortSelect = document.createElement('select');
-  sortSelect.style.cssText = 'flex:1; padding:10px 8px; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:13px; outline:none;';
+   var isMobTop = window.innerWidth <= 600;
+  sortSelect.style.cssText = 'flex:1; min-width:0; padding:' + (isMobTop ? '8px 4px' : '10px 8px') + '; border-radius:10px; border:1px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:700; font-size:' + (isMobTop ? '12px' : '13px') + '; outline:none;';
   sortSelect.innerHTML = '<option value="alpha">A → Å</option><option value="project">Projektnr.</option><option value="urgent">Mest bagud</option>';
   sortSelect.value = sortMode;
   sortSelect.onchange = function() {
