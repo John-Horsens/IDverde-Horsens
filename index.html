@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>IDverde Horsens - Overblik</title>
+  <title>IDverde Horsens - Opgavestyring</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1e293b">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3544,5 +3544,22 @@ header.style.flexWrap = 'wrap';
     }
   })();
 </script>
+        <style>
+  @media (max-width: 600px) {
+    /* Gør teksten i den mørke "+ Registrer..."-knap lidt mindre på mobil, så den står på 1 linje */
+    .reg-btn-text {
+      font-size: 13px !important;
+      padding: 10px 8px !important;
+      white-space: nowrap !important;
+    }
+
+    /* Holder "📅 Kalender"-knappen og "📍 Kør"-knappen på 1 linje og gør dem lidt mere kompakte */
+    .edit-btn {
+      font-size: 12px !important;
+      padding: 5px 8px !important;
+      white-space: nowrap !important;
+    }
+  }
+</style>
 </body>
 </html>
