@@ -1586,6 +1586,9 @@ header.style.flexWrap = 'wrap';
         var hasPlan = !!myTurnus[tKey];
         var turnusBtn = document.createElement('button');
         turnusBtn.className = 'turnus-btn' + (hasPlan ? ' has-plan' : '');
+         turnusBtn.style.cssText = 'white-space: nowrap; flex-shrink: 0;';
+         regText.style.whiteSpace = 'nowrap';
+regText.style.fontSize = '13px';
         turnusBtn.textContent = hasPlan ? '📅 Hver ' + myTurnus[tKey].weeks + '. uge' : '📅 Kalender';
         turnusBtn.onclick = function() { openTurnusEdit[tKey] = !openTurnusEdit[tKey]; render(); };
         topDiv.appendChild(turnusBtn);
@@ -3544,22 +3547,5 @@ header.style.flexWrap = 'wrap';
     }
   })();
 </script>
-        <style>
-  @media (max-width: 600px) {
-    /* Gør teksten i den mørke "+ Registrer..."-knap lidt mindre på mobil, så den står på 1 linje */
-    .reg-btn-text {
-      font-size: 13px !important;
-      padding: 10px 8px !important;
-      white-space: nowrap !important;
-    }
-
-    /* Holder "📅 Kalender"-knappen og "📍 Kør"-knappen på 1 linje og gør dem lidt mere kompakte */
-    .edit-btn {
-      font-size: 12px !important;
-      padding: 5px 8px !important;
-      white-space: nowrap !important;
-    }
-  }
-</style>
 </body>
 </html>
