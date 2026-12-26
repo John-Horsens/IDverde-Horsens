@@ -1587,8 +1587,6 @@ header.style.flexWrap = 'wrap';
         var turnusBtn = document.createElement('button');
         turnusBtn.className = 'turnus-btn' + (hasPlan ? ' has-plan' : '');
          turnusBtn.style.cssText = 'white-space: nowrap; flex-shrink: 0;';
-         regText.style.whiteSpace = 'nowrap';
-regText.style.fontSize = '13px';
         turnusBtn.textContent = hasPlan ? '📅 Hver ' + myTurnus[tKey].weeks + '. uge' : '📅 Kalender';
         turnusBtn.onclick = function() { openTurnusEdit[tKey] = !openTurnusEdit[tKey]; render(); };
         topDiv.appendChild(turnusBtn);
@@ -1663,8 +1661,10 @@ regText.style.fontSize = '13px';
         regFill.style.backgroundColor = getBarColor(done, total);
 
         var regText = document.createElement('span');
-        regText.className = 'reg-btn-text';
-        regText.textContent = '+ Registrer ' + t + ' (' + pct + '% færdig)';
+regText.className = 'reg-btn-text';
+regText.textContent = '+ Registrer ' + t + ' (' + pct + '% færdig)';
+regText.style.whiteSpace = 'nowrap';
+regText.style.fontSize = '13px';
 
         regWrap.appendChild(regFill);
         regWrap.appendChild(regText);
