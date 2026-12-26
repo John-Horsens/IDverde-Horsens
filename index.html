@@ -1411,6 +1411,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
   }
 
     function render() {
+      var savedScrollY = window.scrollY; setTimeout(function() { window.scrollTo(0, savedScrollY); }, 0);
    updateTrMessageBox();
     checkDeviceAccess();
     renderAdminPins();
