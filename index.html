@@ -1439,11 +1439,12 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       if (visibleTasks.length === 0 && !openEdit[addr.row]) return;
       countShown++;
 
+      var isMobileCard = window.innerWidth <= 600;
       var isExpanded = !!openCard[addr.row];
       var card = document.createElement('div');
       card.className = 'card';
-      card.style.padding = isExpanded ? '14px' : '12px 14px';
-      card.style.marginBottom = '8px';
+      card.style.padding = isExpanded ? (isMobileCard ? '10px' : '14px') : (isMobileCard ? '8px 10px' : '12px 14px');
+      card.style.marginBottom = isMobileCard ? '5px' : '8px';
 
       var header = document.createElement('div');
       header.className = 'card-header';
@@ -1469,7 +1470,8 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
    var cityPart = addrParts.slice(1).join(',').trim();
    var projHtml = addr.projectNo ? '<div style="font-size:11px; font-weight:700; color:#64748b; line-height:1.2; margin-bottom:2px;">Projektnr: ' + addr.projectNo + '</div>' : '';
    var cityHtml = cityPart ? '<div style="font-size:12px; font-weight:500; color:#475569; line-height:1.2; margin-top:2px;">' + cityPart + '</div>' : '';
-   titleSpan.innerHTML = projHtml + '<div>' + streetPart + '</div>' + cityHtml;
+   var streetStyle = isMobileCard ? 'font-size:15px; line-height:1.2;' : '';
+   titleSpan.innerHTML = projHtml + '<div style="' + streetStyle + '">' + streetPart + '</div>' + cityHtml;
 
       leftWrap.appendChild(arrow);
       leftWrap.appendChild(titleSpan);
@@ -3550,23 +3552,11 @@ regText.style.fontSize = '13px';
 </script>
         <style>
   @media (max-width: 600px) {
-    /* 1. Får filterlinjen (Favoritter, A->Å, Kalender, Statistik) ind på skærmen uden at klippe ikonet til højre */
-    #favFilterBtn, #sortSelect, select, button {
+    /* Trækker Favoritter, A->Å, Kalender og Statistik ind på skærmen så intet klippes i højre side */
+    select, .filter-btn, .top-controls button, .controls-row button, .controls-row select {
+      padding-left: 6px !important;
+      padding-right: 6px !important;
       font-size: 13px !important;
-      padding: 6px 8px !important;
-      min-width: 0 !important;
-    }
-
-    /* 2. Gør de lukkede adressekort (Bankagervej osv.) ca. 35% lavere og mere kompakte */
-    .addr-card, [class*="card"], [class*="addr"] {
-      padding: 10px 12px !important;
-      margin-bottom: 8px !important;
-    }
-
-    /* 3. Gør adresseteksten (Bankagervej 105-107) en smule mindre på mobil, så den ikke knækker over på 2 linjer */
-    .addr-title, [class*="title"], strong, b {
-      font-size: 16px !important;
-      line-height: 1.2 !important;
     }
   }
 </style>
