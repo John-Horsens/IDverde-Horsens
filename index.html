@@ -1478,7 +1478,8 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
        if (isExpanded) {
         var btnWrap = document.createElement('div');
-        btnWrap.style.cssText = 'display:flex; gap:6px;';
+        btnWrap.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap; width:100%; margin-top:8px;';
+header.style.flexWrap = 'wrap';
         var mapBtn = document.createElement('a');
         mapBtn.className = 'edit-btn';
         mapBtn.style.cssText = 'text-decoration:none; background:#eff6ff; border-color:#bfdbfe; color:#1d4ed8;';
@@ -3543,26 +3544,5 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
     }
   })();
 </script>
-        <style>
-  /* Mobil-tilpasning: Fixer overlap på adresser og gør knapper pænere på små skærme */
-  @media (max-width: 600px) {
-    /* Sørger for at Kør- og Ret-knapper ikke lægger sig oven i adressen */
-    button, a {
-      max-width: 100%;
-    }
-    
-    /* Gør skriften og knapperne lidt mere kompakte på mobil */
-    body {
-      font-size: 14px !important;
-    }
-
-    /* Holder Kalender-knapper og små handlingsknapper på én linje */
-    button {
-      white-space: nowrap;
-      font-size: 12px !important;
-      padding: 6px 10px !important;
-    }
-  }
-</style>
 </body>
 </html>
