@@ -3548,5 +3548,27 @@ regText.style.fontSize = '13px';
     }
   })();
 </script>
+        <style>
+  @media (max-width: 600px) {
+    /* 1. Får filterlinjen (Favoritter, A->Å, Kalender, Statistik) ind på skærmen uden at klippe ikonet til højre */
+    #favFilterBtn, #sortSelect, select, button {
+      font-size: 13px !important;
+      padding: 6px 8px !important;
+      min-width: 0 !important;
+    }
+
+    /* 2. Gør de lukkede adressekort (Bankagervej osv.) ca. 35% lavere og mere kompakte */
+    .addr-card, [class*="card"], [class*="addr"] {
+      padding: 10px 12px !important;
+      margin-bottom: 8px !important;
+    }
+
+    /* 3. Gør adresseteksten (Bankagervej 105-107) en smule mindre på mobil, så den ikke knækker over på 2 linjer */
+    .addr-title, [class*="title"], strong, b {
+      font-size: 16px !important;
+      line-height: 1.2 !important;
+    }
+  }
+</style>
 </body>
 </html>
