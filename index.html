@@ -1558,6 +1558,7 @@ if (isMobile) header.style.flexWrap = 'wrap';
         var pct = total > 0 ? Math.min(100, Math.round((done / total) * 100)) : (done > 0 ? 100 : 0);
 
         var tRow = document.createElement('div');
+         if (window.innerWidth <= 600) { tRow.style.padding = '8px 10px'; tRow.style.marginBottom = '6px'; }
         tRow.className = 'task-row';
 
         var topDiv = document.createElement('div');
@@ -1657,6 +1658,7 @@ if (isMobile) header.style.flexWrap = 'wrap';
         btnLine.style.cssText = 'display:flex; gap:6px; align-items:stretch;';
 
         var regWrap = document.createElement('div');
+         if (window.innerWidth <= 600) regWrap.style.height = '34px';
         regWrap.className = 'reg-btn-wrap';
         regWrap.style.flex = '1';
         regWrap.onclick = function() { handleLog(addr.name, t); };
@@ -3553,27 +3555,6 @@ regText.style.fontSize = '13px';
       document.getElementById('installPopup').style.display = 'flex';
     }
   })();
-</script><style>
-  @media (max-width: 600px) {
-    /* Gør de farvede "+ Registrer..."-knapper lavere og mere kompakte på mobil */
-    .reg-btn-wrap, [class*="reg-btn"] {
-      min-height: 34px !important;
-      height: 34px !important;
-    }
-    .reg-btn-text {
-      font-size: 12.5px !important;
-      padding: 6px 8px !important;
-      line-height: 1.2 !important;
-    }
-
-    /* Gør selve opgave-rækkerne (Prydplæne, Brugsplæne osv.) strammere på mobil */
-    .task-row, [class*="task-"] {
-      padding-top: 6px !important;
-      padding-bottom: 6px !important;
-      margin-bottom: 6px !important;
-      font-size: 13px !important;
-    }
-  }
-</style>
+</script>
 </body>
 </html>
