@@ -1449,7 +1449,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
       var header = document.createElement('div');
       header.className = 'card-header';
-      header.style.cssText = 'cursor:pointer; margin-bottom:' + (isExpanded ? '10px' : '0') + '; border-bottom:' + (isExpanded ? '1px solid #f1f5f9' : 'none') + '; padding-bottom:' + (isExpanded ? '8px' : '0') + ';';
+      header.style.cssText = 'cursor:pointer; align-items:flex-start; margin-bottom:' + (isExpanded ? '8px' : '0') + '; border-bottom:' + (isExpanded ? '1px solid #f1f5f9' : 'none') + '; padding-bottom:' + (isExpanded ? '6px' : '0') + ';';
 
       var starBtn = document.createElement('span');
       var isFav = !!favs[addr.name];
@@ -3553,13 +3553,24 @@ regText.style.fontSize = '13px';
       document.getElementById('installPopup').style.display = 'flex';
     }
   })();
-</script>
-        <style>
+</script><style>
   @media (max-width: 600px) {
-    /* Trækker Favoritter, A->Å, Kalender og Statistik ind på skærmen så intet klippes i højre side */
-    select, .filter-btn, .top-controls button, .controls-row button, .controls-row select {
-      padding-left: 6px !important;
-      padding-right: 6px !important;
+    /* Gør de farvede "+ Registrer..."-knapper lavere og mere kompakte på mobil */
+    .reg-btn-wrap, [class*="reg-btn"] {
+      min-height: 34px !important;
+      height: 34px !important;
+    }
+    .reg-btn-text {
+      font-size: 12.5px !important;
+      padding: 6px 8px !important;
+      line-height: 1.2 !important;
+    }
+
+    /* Gør selve opgave-rækkerne (Prydplæne, Brugsplæne osv.) strammere på mobil */
+    .task-row, [class*="task-"] {
+      padding-top: 6px !important;
+      padding-bottom: 6px !important;
+      margin-bottom: 6px !important;
       font-size: 13px !important;
     }
   }
