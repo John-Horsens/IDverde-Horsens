@@ -3588,21 +3588,28 @@ regText.style.fontSize = '13px';
   </style>      
   <script>
   function stampVersionNow(btn) {
-    var msg = prompt('Skriv kort hvad der er nyt i appen (eller lad stå tom for kun at opdatere tidspunkt):', '');
-    if (msg === null) return;
-    if (btn) btn.textContent = '⏳ Gemmer...';
-    google.script.run.withSuccessHandler(function(res) {
-      if (res && res.version) {
-        appState.version = res.version;
-        var f = document.querySelector('.footer');
-        if (f) f.textContent = 'Lavet af John Horsens 2026 • ' + res.version;
-        if (btn) {
-          btn.style.background = '#16a34a';
-          btn.textContent = '✅ Opdateret!';
-          setTimeout(function() { btn.style.background = '#0f172a'; btn.textContent = '🔄 Opdater tidspunkt'; }, 2500);
+    var m = document.createElement('div');
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:16px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>🆕 Nyhed & opdatering</b><span id="uCls" style="cursor:pointer;font-size:18px">✕</span></div><textarea id="uTxt" rows="4" placeholder="Skriv kort hvad der er nyt (eller lad stå tom for kun at opdatere tidspunkt)..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;margin-top:10px"><button id="uCan" style="flex:1;padding:10px;background:#f1f5f9;color:#334155;border:1px solid #cbd5e1;border-radius:8px;font-weight:700">Annuller</button><button id="uSav" style="flex:2;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700">💾 Gem & opdater</button></div></div>';
+    document.body.appendChild(m);
+    m.querySelector('#uCls').onclick = m.querySelector('#uCan').onclick = function() { m.remove(); };
+    m.querySelector('#uSav').onclick = function() {
+      var msg = m.querySelector('#uTxt').value.trim();
+      m.remove();
+      if (btn) btn.textContent = '⏳ Gemmer...';
+      google.script.run.withSuccessHandler(function(res) {
+        if (res && res.version) {
+          appState.version = res.version;
+          var f = document.querySelector('.footer');
+          if (f) f.textContent = 'Lavet af John Horsens 2026 • ' + res.version;
+          if (btn) {
+            btn.style.background = '#16a34a';
+            btn.textContent = '✅ Opdateret!';
+            setTimeout(function() { btn.style.background = '#0f172a'; btn.textContent = '🔄 Opdater tidspunkt'; }, 2500);
+          }
         }
-      }
-    }).saveAppNews(msg);
+      }).saveAppNews(msg);
+    };
   }
 
   google.script.run.withSuccessHandler(function(news) {
