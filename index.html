@@ -1742,20 +1742,29 @@ regText.style.fontSize = '13px';
   }
 
   function handleLog(addrName, taskName) {
-    document.getElementById('appContent').style.opacity = '0.5';
+    var addr = appState.addresses.find(function(a) { return a.name === addrName; });
+    if (addr) {
+      var d = new Date();
+      var label = 'Uge ' + getISOWeek(d) + ' • ' + String(d.getDate()).padStart(2, '0') + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + d.getFullYear();
+      addr.logs.unshift({ task: taskName, dateLabel: label });
+      render();
+    }
     google.script.run.withSuccessHandler(function(data) {
       appState = data;
-      document.getElementById('appContent').style.opacity = '1';
       if (data && data.warning) showToast(data.warning);
       render();
     }).logVisit(addrName, taskName);
   }
 
   function handleUndo(addrName, taskName) {
-    document.getElementById('appContent').style.opacity = '0.5';
+    var addr = appState.addresses.find(function(a) { return a.name === addrName; });
+    if (addr) {
+      var idx = addr.logs.findIndex(function(l) { return l.task.toLowerCase() === taskName.toLowerCase(); });
+      if (idx !== -1) addr.logs.splice(idx, 1);
+      render();
+    }
     google.script.run.withSuccessHandler(function(data) {
       appState = data;
-      document.getElementById('appContent').style.opacity = '1';
       render();
       renderCalendar();
     }).undoLastVisit(addrName, taskName);
