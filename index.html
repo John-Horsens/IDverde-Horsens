@@ -3625,30 +3625,33 @@ regText.style.fontSize = '13px';
   <script>
   var addrNotes = {};
   google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).getAddressNotes();
-  var origRender = render;
-  render = function() {
-    origRender();
-    document.querySelectorAll('.card').forEach(function(card) {
-      var mapLink = card.querySelector('a[href*="maps"]');
-      if (!mapLink) return;
-      var addrName = decodeURIComponent(mapLink.href.split('query=')[1] || '').replace(', 8700 Horsens', '');
-      var hasNote = !!addrNotes[addrName];
-      var btn = document.createElement('button');
-      btn.className = 'edit-btn';
-      btn.textContent = hasNote ? '📝 Note ✓' : '📝 Note';
-      if (hasNote) btn.style.cssText = 'background:#fef08a;border-color:#eab308;color:#854d0e;';
-      btn.onclick = function(e) {
-        e.stopPropagation();
-        var txt = prompt('Note for ' + addrName + ' (f.eks. nøgleboks, kode, indkørsel):', addrNotes[addrName] || '');
-        if (txt !== null) {
-          addrNotes[addrName] = txt.trim();
-          render();
-          google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).saveAddressNote(addrName, txt.trim());
-        }
-      };
-      mapLink.parentNode.insertBefore(btn, mapLink.nextSibling);
-    });
-  };
+  setTimeout(function() {
+    var origRender = render;
+    render = function() {
+      origRender();
+      document.querySelectorAll('.card').forEach(function(card) {
+        var mapLink = card.querySelector('a[href*="maps"]');
+        if (!mapLink || card.querySelector('.note-btn')) return;
+        var addrName = decodeURIComponent(mapLink.href.split('query=')[1] || '').replace(', 8700 Horsens', '');
+        var hasNote = !!addrNotes[addrName];
+        var btn = document.createElement('button');
+        btn.className = 'edit-btn note-btn';
+        btn.textContent = hasNote ? '📝 Note ✓' : '📝 Note';
+        if (hasNote) btn.style.cssText = 'background:#fef08a;border-color:#eab308;color:#854d0e;';
+        btn.onclick = function(e) {
+          e.stopPropagation();
+          var txt = prompt('Note for ' + addrName + ' (f.eks. nøgleboks, kode, indkørsel):', addrNotes[addrName] || '');
+          if (txt !== null) {
+            addrNotes[addrName] = txt.trim();
+            render();
+            google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).saveAddressNote(addrName, txt.trim());
+          }
+        };
+        mapLink.parentNode.insertBefore(btn, mapLink.nextSibling);
+      });
+    };
+    render();
+  }, 500);
 </script>
 </body>
 </html>
