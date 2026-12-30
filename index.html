@@ -3587,42 +3587,36 @@ regText.style.fontSize = '13px';
 </script>
   </style>      
   <script>
-  var APP_NYHEDER = [
-    { dato: "30-12-2026", tekst: "Lynhurtig indlæsning af adresser og klar til nye afdelinger." },
-    { dato: "28-12-2026", tekst: "Tilføjet områdekort, fødselsdage og Post-it beskeder." }
-  ];
+  function stampVersionNow(btn) {
+    var msg = prompt('Skriv kort hvad der er nyt i appen (eller lad stå tom for kun at opdatere tidspunkt):', '');
+    if (msg === null) return;
+    if (btn) btn.textContent = '⏳ Gemmer...';
+    google.script.run.withSuccessHandler(function(res) {
+      if (res && res.version) {
+        appState.version = res.version;
+        var f = document.querySelector('.footer');
+        if (f) f.textContent = 'Lavet af John Horsens 2026 • ' + res.version;
+        if (btn) {
+          btn.style.background = '#16a34a';
+          btn.textContent = '✅ Opdateret!';
+          setTimeout(function() { btn.style.background = '#0f172a'; btn.textContent = '🔄 Opdater tidspunkt'; }, 2500);
+        }
+      }
+    }).saveAppNews(msg);
+  }
 
-  (function() {
-    var nyeste = APP_NYHEDER[0];
-    if (nyeste && localStorage.getItem('idv_seen_news') !== nyeste.dato) {
-      var box = document.createElement('div');
-      box.style.cssText = 'margin:10px 12px 0 12px; padding:10px 12px; background:#dcfce7; border:1px solid #86efac; border-radius:10px; color:#14532d; font-size:13px; box-shadow:0 2px 6px rgba(0,0,0,0.06);';
-      box.innerHTML =
-        '<div style="display:flex; justify-content:space-between; align-items:center; font-weight:700;">' +
-          '<span>🆕 Nyt i appen (' + nyeste.dato + ')</span>' +
-          '<span id="clsNewsBtn" style="cursor:pointer; font-size:16px; padding:0 4px;">✕</span>' +
-        '</div>' +
-        '<div style="margin-top:4px; line-height:1.4;">' + nyeste.tekst + '</div>';
-      var hdr = document.querySelector('.header');
-      if (hdr) hdr.insertAdjacentElement('afterend', box);
-      document.getElementById('clsNewsBtn').onclick = function() {
-        localStorage.setItem('idv_seen_news', nyeste.dato);
-        box.remove();
-      };
-    }
-
-    var footer = document.querySelector('.footer');
-    if (footer) {
-      footer.style.cursor = 'pointer';
-      footer.title = 'Tryk for at se ændringslog';
-      footer.onclick = function() {
-        var liste = APP_NYHEDER.map(function(n) { return '• ' + n.dato + ':\n  ' + n.tekst; }).join('\n\n');
-        alert('📋 ÆNDRINGSLOG – IDverde App:\n\n' + liste);
-      };
-    }
-  })();
+  google.script.run.withSuccessHandler(function(news) {
+    if (!news || !news.text || !news.date) return;
+    if (localStorage.getItem('idv_seen_news_date') === news.date) return;
+    var box = document.createElement('div');
+    box.style.cssText = 'margin:10px 12px 0 12px; padding:10px 12px; background:#dcfce7; border:1px solid #86efac; border-radius:10px; color:#14532d; font-size:13px;';
+    box.innerHTML = '<div style="display:flex; justify-content:space-between; font-weight:700;"><span>🆕 Nyt (' + news.date + ')</span><span id="clsSrvNews" style="cursor:pointer; font-size:16px;">✕</span></div><div style="margin-top:4px;">' + news.text + '</div>';
+    var hdr = document.querySelector('.header');
+    if (hdr) hdr.insertAdjacentElement('afterend', box);
+    document.getElementById('clsSrvNews').onclick = function() { localStorage.setItem('idv_seen_news_date', news.date); box.remove(); };
+  }).getAppNews();
 </script>
-  <script>
+<script>
   var addrNotes = {};
   google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).getAddressNotes();
   function openNoteModal(addr) {
