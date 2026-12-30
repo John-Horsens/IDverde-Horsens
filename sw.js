@@ -1,4 +1,4 @@
-// Version 2 - tving opdatering
+// Version 3 - tving opdatering
 self.addEventListener('install', function(e) {
   self.skipWaiting();
 });
