@@ -3615,7 +3615,9 @@ regText.style.fontSize = '13px';
   google.script.run.withSuccessHandler(function(news) {
     if (!news || !news.text || !news.date) return;
     if (localStorage.getItem('idv_seen_news_date') === news.date) return;
+    if (document.getElementById('srvNewsBox')) return;
     var box = document.createElement('div');
+    box.id = 'srvNewsBox';
     box.style.cssText = 'margin:10px 12px 0 12px; padding:10px 12px; background:#dcfce7; border:1px solid #86efac; border-radius:10px; color:#14532d; font-size:13px;';
     box.innerHTML = '<div style="display:flex; justify-content:space-between; font-weight:700;"><span>🆕 Nyt (' + news.date + ')</span><span id="clsSrvNews" style="cursor:pointer; font-size:16px;">✕</span></div><div style="margin-top:4px;">' + news.text + '</div>';
     var hdr = document.querySelector('.header');
