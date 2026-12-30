@@ -11,32 +11,7 @@
   <meta name="apple-mobile-web-app-title" content="IDverde">
 
   <script>
-    var HORSENS_GAS_URL = "https://script.google.com/macros/s/AKfycbx-pRObIx3C6s9Un5Feg3pYERjElXHccuSwR2MnIeK8B2PTU8WX7ekKtAOrK8a3o7uv1Q/exec";
-var AFDELINGER = {
-      horsens: {
-        navn: "Horsens",
-        postnr: "8700 Horsens",
-        url: HORSENS_GAS_URL
-      }
-      // Ny afdeling tilføjes sådan her:
-      // , vejle: { navn: "Vejle", postnr: "7100 Vejle", url: "INDSÆT_DERES_LINK_HER" }
-    };
-
-    var urlParams = new URLSearchParams(window.location.search);
-    var afdKode = (urlParams.get('afd') || localStorage.getItem('idv_valgt_afd') || 'horsens').toLowerCase();
-    if (!AFDELINGER[afdKode]) afdKode = 'horsens';
-    localStorage.setItem('idv_valgt_afd', afdKode);
-
-    var AKTIV_AFD = AFDELINGER[afdKode];
-    var GAS_URL = AKTIV_AFD.url;
-
-    window.addEventListener('DOMContentLoaded', function() {
-      var titleEl = document.querySelector('.title');
-      if (titleEl) titleEl.textContent = AKTIV_AFD.navn;
-      document.title = 'IDverde ' + AKTIV_AFD.navn + ' - Opgavestyring';
-      var lockTitle = document.querySelector('#deviceLockScreen strong');
-      if (lockTitle) lockTitle.textContent = 'idverde ' + AKTIV_AFD.navn;
-    });
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbx-pRObIx3C6s9Un5Feg3pYERjElXHccuSwR2MnIeK8B2PTU8WX7ekKtAOrK8a3o7uv1Q/exec";
     window.google = {
       script: {
         run: new Proxy({}, {
