@@ -3585,5 +3585,17 @@ regText.style.fontSize = '13px';
     }
   })();
 </script>
+        <script>
+  var APP_LOG = [{ d: "30-12-2026", t: "Hurtigere adresser og klar til nye afdelinger." }];
+  (function() {
+    var top = APP_LOG[0];
+    if (!top || localStorage.getItem('seen_log') === top.d) return;
+    var box = document.createElement('div');
+    box.style.cssText = 'margin:10px 12px 0;padding:10px 12px;background:#dcfce7;border:1px solid #86efac;border-radius:10px;color:#14532d;font-size:13px;';
+    box.innerHTML = '<div style="display:flex;justify-content:space-between;font-weight:700;"><span>🆕 Nyt (' + top.d + ')</span><span id="clsLog" style="cursor:pointer;">✕</span></div><div style="margin-top:4px;">' + top.t + '</div>';
+    document.querySelector('.header').insertAdjacentElement('afterend', box);
+    document.getElementById('clsLog').onclick = function() { localStorage.setItem('seen_log', top.d); box.remove(); };
+  })();
+</script>
 </body>
 </html>
