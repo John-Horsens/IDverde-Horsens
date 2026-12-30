@@ -3612,25 +3612,29 @@ regText.style.fontSize = '13px';
     };
   }
 
-  google.script.run.withSuccessHandler(function(news) {
-    if (!news || !news.text || !news.date) return;
+  google.script.run.withSuccessHandler(function(list) {
+    if (!Array.isArray(list) || list.length === 0) return;
+    var latest = list[0];
     function showNewsBox() {
       if (document.getElementById('srvNewsBox')) return;
       var box = document.createElement('div');
       box.id = 'srvNewsBox';
       box.style.cssText = 'margin:10px 12px 0 12px; padding:10px 12px; background:#dcfce7; border:1px solid #86efac; border-radius:10px; color:#14532d; font-size:13px;';
-      box.innerHTML = '<div style="display:flex; justify-content:space-between; font-weight:700;"><span>🆕 Nyt (' + news.date + ')</span><span id="clsSrvNews" style="cursor:pointer; font-size:16px;">✕</span></div><div style="margin-top:4px;">' + news.text + '</div>';
+      box.innerHTML = '<div style="display:flex; justify-content:space-between; font-weight:700;"><span>🆕 Nyt (' + latest.date + ')</span><span id="clsSrvNews" style="cursor:pointer; font-size:16px;">✕</span></div><div style="margin-top:4px;">' + latest.text + '</div>';
       var hdr = document.querySelector('.header');
       if (hdr) hdr.insertAdjacentElement('afterend', box);
-      document.getElementById('clsSrvNews').onclick = function() { localStorage.setItem('idv_seen_news_date', news.date); box.remove(); };
+      document.getElementById('clsSrvNews').onclick = function() { localStorage.setItem('idv_seen_news_date', latest.date); box.remove(); };
     }
-    if (localStorage.getItem('idv_seen_news_date') !== news.date) showNewsBox();
+    if (localStorage.getItem('idv_seen_news_date') !== latest.date) showNewsBox();
 
     var sp = document.getElementById('settingsPanel');
     if (sp && !document.getElementById('settingsNewsBtn')) {
+      var itemsHtml = list.map(function(item) {
+        return '<div style="padding:6px 0; border-bottom:1px solid #e2e8f0;"><div style="font-weight:700; font-size:12px; color:#15803d;">📅 ' + item.date + '</div><div style="margin-top:2px;">' + item.text + '</div></div>';
+      }).join('');
       var wrap = document.createElement('div');
       wrap.style.cssText = 'margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;';
-      wrap.innerHTML = '<button type="button" id="settingsNewsBtn" style="width:100%; padding:10px 12px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; color:#166534; font-weight:700; font-size:14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"><span>🆕 Seneste opdatering (' + news.date.split(' ')[0] + ')</span><span>▼</span></button><div id="settingsNewsText" style="display:none; margin-top:8px; padding:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:13px; color:#334155; line-height:1.5;">' + news.text + '</div>';
+      wrap.innerHTML = '<button type="button" id="settingsNewsBtn" style="width:100%; padding:10px 12px; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; color:#166534; font-weight:700; font-size:14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"><span>🆕 Ændringslog (' + list.length + ')</span><span>▼</span></button><div id="settingsNewsText" style="display:none; margin-top:8px; padding:6px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:13px; color:#334155; line-height:1.45; max-height:220px; overflow-y:auto;">' + itemsHtml + '</div>';
       sp.appendChild(wrap);
       document.getElementById('settingsNewsBtn').onclick = function() {
         var t = document.getElementById('settingsNewsText');
