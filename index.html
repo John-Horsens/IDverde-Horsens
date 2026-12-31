@@ -3718,24 +3718,25 @@ regText.style.fontSize = '13px';
     var origPins = renderAdminPins;
     renderAdminPins = function() {
       origPins();
-      var list = document.getElementById('adminPinsList');
-      if (!list) return;
-      var items = list.children;
-      var sorted = (appState.contacts || []).slice();
-      for (var i = 0; i < items.length; i++) {
-        if (items[i].querySelector('.del-emp-btn') || !sorted[i]) continue;
-        (function(c, el) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'del-emp-btn';
-          btn.textContent = '🗑️';
-          btn.title = 'Slet medarbejder';
-          btn.style.cssText = 'margin-left:6px; padding:4px 8px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;';
-          btn.onclick = function() { deleteContactRow(c.row, c.name); };
-          var target = el.querySelector('div:last-child') || el;
-          target.appendChild(btn);
-        })(sorted[i], items[i]);
-      }
+      var ap = document.getElementById('adminPanel');
+      if (!ap) return;
+      var contacts = appState.contacts || [];
+      ap.querySelectorAll('button').forEach(function(b) {
+        if (b.textContent.indexOf('Ny kode') === -1 && b.textContent.indexOf('Nulstil') === -1) return;
+        var rowEl = b.parentElement;
+        if (!rowEl || rowEl.querySelector('.del-emp-btn')) return;
+        var blockText = (rowEl.parentElement ? rowEl.parentElement.textContent : rowEl.textContent) || '';
+        var match = contacts.find(function(c) { return blockText.indexOf(c.name) !== -1; });
+        if (!match) return;
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'del-emp-btn';
+        delBtn.textContent = '🗑️';
+        delBtn.title = 'Slet ' + match.name;
+        delBtn.style.cssText = 'margin-left:6px; padding:4px 8px; background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer;';
+        delBtn.onclick = function() { deleteContactRow(match.row, match.name); };
+        rowEl.appendChild(delBtn);
+      });
     };
   }, 500);
 </script>
