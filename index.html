@@ -3743,27 +3743,43 @@ regText.style.fontSize = '13px';
   <script>
   function renderBdaySettingsBtn() {
     var sp = document.getElementById('settingsPanel');
-    var dk = localStorage.getItem('idv_device_key');
-    if (!sp || !dk || document.getElementById('bdayRevokeWrap')) return;
-    var removed = localStorage.getItem('idv_bday_removed') === '1';
+    var dk = getMyDeviceKey();
+    if (!sp || !dk) return;
+    var old = document.getElementById('bdayRevokeWrap');
+    if (old) old.remove();
+
+    var shortTag = '#' + dk.slice(-4);
+    var me = (appState.contacts || []).find(function(c) {
+      return JSON.stringify(c).indexOf(shortTag) !== -1;
+    });
+    var bList = appState.birthdays || [];
+    var isOnList = !me || bList.length === 0 || bList.some(function(b) {
+      return JSON.stringify(b).toLowerCase().indexOf(me.name.trim().toLowerCase()) !== -1;
+    });
+
     var wrap = document.createElement('div');
     wrap.id = 'bdayRevokeWrap';
     wrap.style.cssText = 'margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;';
-    if (removed) {
+
+    if (!isOnList) {
       wrap.innerHTML = '<div style="font-size:12px; color:#64748b; text-align:center; padding:6px;">🎂 Din fødselsdag er fjernet fra listen (kontakt admin for at tilføje igen).</div>';
     } else {
       wrap.innerHTML = '<button type="button" id="bdayRevokeBtn" style="width:100%; padding:10px 12px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#b91c1c; font-weight:700; font-size:13px; cursor:pointer;">🎂 Fjern min fødselsdag fra listen</button>';
       wrap.querySelector('#bdayRevokeBtn').onclick = function() {
-        if (!confirm('Vil du fjerne din fødselsdag fra holdets liste i appen?')) return;
-        localStorage.setItem('idv_bday_removed', '1');
-        google.script.run.withSuccessHandler(function() {
-          if (typeof loadBirthdays === 'function') loadBirthdays();
-        }).setBirthdayConsent(dk, false);
-        wrap.innerHTML = '<div style="font-size:12px; color:#15803d; font-weight:700; text-align:center; padding:6px;">✅ Din fødselsdag er nu fjernet fra listen.</div>';
+        showBdayConfirmModal(function() {
+          google.script.run.withSuccessHandler(function() {
+            if (typeof loadBirthdays === 'function') loadBirthdays();
+            setTimeout(renderBdaySettingsBtn, 1000);
+          }).setBirthdayConsent(dk, false);
+          wrap.innerHTML = '<div style="font-size:12px; color:#15803d; font-weight:700; text-align:center; padding:6px;">✅ Din fødselsdag er nu fjernet fra listen.</div>';
+        });
       };
     }
     sp.appendChild(wrap);
   }
+  document.addEventListener('click', function(e) {
+    if (e.target && (e.target.textContent || '').indexOf('⚙') !== -1) setTimeout(renderBdaySettingsBtn, 200);
+  });
 
   setTimeout(function() {
     renderBdaySettingsBtn();
