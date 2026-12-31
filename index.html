@@ -3907,6 +3907,66 @@ regText.style.fontSize = '13px';
       };
     }
   }).getAppNews();
+    function getMyDeviceKey() {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i), v = localStorage.getItem(k) || '';
+      if ((v.indexOf('#') !== -1 || k.toLowerCase().indexOf('key') !== -1 || k.toLowerCase().indexOf('device') !== -1) && v.length >= 4 && v.length <= 60) return v;
+    }
+    return localStorage.getItem('idv_device_key') || '';
+  }
+
+  function renderBdaySettingsBtn() {
+    var sp = document.getElementById('settingsPanel');
+    if (!sp) return;
+    var dk = getMyDeviceKey();
+    var old = document.getElementById('bdayRevokeWrap');
+    if (old) old.remove();
+    var shortTag = dk ? '#' + dk.slice(-4) : '';
+    var me = shortTag ? (appState.contacts || []).find(function(c) { return JSON.stringify(c).indexOf(shortTag) !== -1; }) : null;
+    var bList = appState.birthdays || [];
+    var isOnList = !me || bList.length === 0 || bList.some(function(b) { return JSON.stringify(b).toLowerCase().indexOf(me.name.trim().toLowerCase()) !== -1; });
+    var wrap = document.createElement('div');
+    wrap.id = 'bdayRevokeWrap';
+    wrap.style.cssText = 'margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;';
+    if (!isOnList) {
+      wrap.innerHTML = '<div style="font-size:12px; color:#64748b; text-align:center; padding:6px;">🎂 Din fødselsdag er fjernet fra listen (kontakt admin for at tilføje igen).</div>';
+    } else {
+      wrap.innerHTML = '<button type="button" id="bdayRevokeBtn" style="width:100%; padding:10px 12px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#b91c1c; font-weight:700; font-size:13px; cursor:pointer;">🎂 Fjern min fødselsdag fra listen</button>';
+      wrap.querySelector('#bdayRevokeBtn').onclick = function() {
+        if (!confirm('Vil du fjerne din fødselsdag fra holdets liste i appen?')) return;
+        google.script.run.withSuccessHandler(function() {
+          if (typeof loadBirthdays === 'function') loadBirthdays();
+          setTimeout(renderBdaySettingsBtn, 1000);
+        }).setBirthdayConsent(dk, false);
+        wrap.innerHTML = '<div style="font-size:12px; color:#15803d; font-weight:700; text-align:center; padding:6px;">✅ Din fødselsdag er nu fjernet fra listen.</div>';
+      };
+    }
+    sp.appendChild(wrap);
+  }
+
+  document.addEventListener('click', function(e) {
+    if (e.target && (e.target.textContent || '').indexOf('⚙') !== -1) setTimeout(renderBdaySettingsBtn, 200);
+  });
+
+  setTimeout(function() {
+    renderBdaySettingsBtn();
+    var dk = getMyDeviceKey();
+    if (!dk || localStorage.getItem('idv_bday_consent_asked') === '1') return;
+    var m = document.createElement('div');
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.2)"><div style="font-size:17px;font-weight:800;color:#0f172a;margin-bottom:8px">🎂 Visning af fødselsdag</div><div style="font-size:14px;color:#334155;line-height:1.5;margin-bottom:14px">Må din fødselsdag (dag og måned) vises på holdets fødselsdagsliste i appen, så kollegaerne kan ønske tillykke?<br><br><span style="font-size:12px;color:#64748b">Vælger du nej, fjernes den helt fra listen for alle.</span></div><div style="display:flex;gap:8px"><button id="bNo" style="flex:1;padding:10px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;font-weight:700;cursor:pointer">Nej tak (fjern)</button><button id="bYes" style="flex:1;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Ja, det er fint</button></div></div>';
+    document.body.appendChild(m);
+    function answer(allow) {
+      localStorage.setItem('idv_bday_consent_asked', '1');
+      m.remove();
+      google.script.run.withSuccessHandler(function() {
+        if (!allow && typeof loadBirthdays === 'function') loadBirthdays();
+        setTimeout(renderBdaySettingsBtn, 1000);
+      }).setBirthdayConsent(dk, allow);
+    }
+    m.querySelector('#bYes').onclick = function() { answer(true); };
+    m.querySelector('#bNo').onclick = function() { answer(false); };
+  }, 1200);
 </script>
 </body>
 </html>
