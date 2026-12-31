@@ -720,6 +720,22 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
   }
   initSettingsUI();
 
+  function updateHeaderActiveBtns() {
+    var admOpen = document.getElementById('adminPanel') && document.getElementById('adminPanel').style.display === 'block';
+    var setOpen = document.getElementById('settingsPanel') && document.getElementById('settingsPanel').classList.contains('open');
+    var phnOpen = document.getElementById('phonePanel') && document.getElementById('phonePanel').classList.contains('open');
+    document.querySelectorAll('.header button').forEach(function(b) {
+      var oc = b.getAttribute('onclick') || '';
+      var active = (oc.indexOf('toggleAdminPanel') !== -1 && admOpen) ||
+                   (oc.indexOf('toggleSettingsPanel') !== -1 && setOpen) ||
+                   (oc.indexOf('togglePhonePanel') !== -1 && phnOpen);
+      b.style.background = active ? 'rgba(255,255,255,0.22)' : 'transparent';
+      b.style.borderRadius = '8px';
+      b.style.boxShadow = active ? 'inset 0 0 0 1.5px #22c55e' : 'none';
+      b.style.opacity = active ? '1' : '';
+    });
+  }
+
   function toggleSettingsPanel() {
     var panel = document.getElementById('settingsPanel');
     if (!panel) return;
@@ -730,6 +746,7 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       if (el) el.classList.remove('open');
     });
     panel.classList.toggle('open');
+    updateHeaderActiveBtns();
   }
 
   function saveReminderSettings() {
