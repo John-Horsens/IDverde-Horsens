@@ -722,7 +722,14 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
 
   function toggleSettingsPanel() {
     var panel = document.getElementById('settingsPanel');
-    if (panel) panel.classList.toggle('open');
+    if (!panel) return;
+    var ap = document.getElementById('adminPanel');
+    if (ap) ap.style.display = 'none';
+    ['calPanel', 'statsPanel', 'phonePanel'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
+    panel.classList.toggle('open');
   }
 
   function saveReminderSettings() {
