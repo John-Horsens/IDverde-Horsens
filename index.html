@@ -2165,6 +2165,7 @@ regText.style.fontSize = '13px';
     if (p.classList.contains('open')) {
       renderPhoneList();
     }
+    updateHeaderActiveBtns();
   }
 
   function renderPhoneList() {
@@ -2370,6 +2371,7 @@ regText.style.fontSize = '13px';
     var isOpen = panel.style.display === 'block';
     panel.style.display = isOpen ? 'none' : 'block';
     if (!isOpen) renderAdminPins();
+    updateHeaderActiveBtns();
   }
 
 
