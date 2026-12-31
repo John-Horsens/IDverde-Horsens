@@ -2138,13 +2138,12 @@ regText.style.fontSize = '13px';
   function togglePhonePanel() {
     var p = document.getElementById('phonePanel');
     if (!p) return;
-    
-    // Luk kalender og statistik, hvis de er åbne, så det ikke roder på skærmen
-    var cal = document.getElementById('calPanel');
-    if (cal) cal.classList.remove('open');
-    var st = document.getElementById('statsPanel');
-    if (st) st.classList.remove('open');
-    
+    var ap = document.getElementById('adminPanel');
+    if (ap) ap.style.display = 'none';
+    ['settingsPanel', 'calPanel', 'statsPanel'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.classList.remove('open');
+    });
     p.classList.toggle('open');
     if (p.classList.contains('open')) {
       renderPhoneList();
