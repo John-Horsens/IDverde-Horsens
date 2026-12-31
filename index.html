@@ -1518,7 +1518,14 @@ if (isMobile) header.style.flexWrap = 'wrap';
         editBtn.className = 'edit-btn';
         editBtn.textContent = 'Ret Antal Besøg (Sæson)';
         editBtn.onclick = function(e) { e.stopPropagation(); openEdit[addr.row] = !openEdit[addr.row]; render(); };
+        var noteBtn = document.createElement('button');
+        noteBtn.className = 'edit-btn';
+        noteBtn.textContent = (window.addrNotes && window.addrNotes[addr.name]) ? '📝 Note ✓' : '📝 Note';
+        if (window.addrNotes && window.addrNotes[addr.name]) noteBtn.style.cssText = 'background:#fef08a;border-color:#eab308;color:#854d0e;';
+        noteBtn.onclick = function(e) { e.stopPropagation(); openNoteModal(addr.name); };
+
         btnWrap.appendChild(mapBtn);
+        btnWrap.appendChild(noteBtn);
         btnWrap.appendChild(editBtn);
         header.appendChild(btnWrap);
        } else {
@@ -2364,8 +2371,20 @@ regText.style.fontSize = '13px';
         '<input type="number" min="0" placeholder="0" class="new-addr-quota" data-task="' + t + '" style="width:70px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:6px; font-size:14px; text-align:center;">' +
       '</div>';
     }).join('');
+        var isSuperAdmin = contacts.some(function(c) {
+      return c.phone.replace(/\s+/g, '').indexOf('27754558') !== -1 && c.isAdmin !== false;
+    });
+    var afdOptions = Object.keys(AFDELINGER).map(function(k) {
+      return '<option value="' + k + '"' + (k === afdKode ? ' selected' : '') + '>' + AFDELINGER[k].navn + '</option>';
+    }).join('');
+    var afdBarHtml = isSuperAdmin
+      ? '<div style="margin-bottom:10px; padding:8px 10px; background:#eff6ff; border:1px solid #93c5fd; border-radius:8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+          '<span style="font-size:12px; font-weight:700; color:#1e40af;">🏢 Skift afdeling:</span>' +
+          '<select onchange="localStorage.setItem(\'idv_valgt_afd\', this.value); window.location.href = window.location.pathname + \'?afd=\' + this.value;" style="padding:6px 8px; border-radius:6px; border:1px solid #93c5fd; font-weight:700; font-size:13px;">' + afdOptions + '</select>' +
+        '</div>'
+      : '';
 
-    var html = '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">' +
+    var html = afdBarHtml + '<div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">' +
       '<button type="button" onclick="stampVersionNow(this)" style="width:100%; padding:10px 6px; background:#0f172a !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">🔄 Opdater Ver.</button>' +
       '<button type="button" onclick="toggleNewAddrBox()" style="width:100%; padding:10px 6px; background:#16a34a !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">➕ Opret ny adresse</button>' +
       '<button type="button" onclick="togglePostItAdminBox()" style="width:100%; padding:10px 6px; background:#eab308 !important; color:#422006 !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">📌 Post-it opslag</button>' +
@@ -2775,8 +2794,6 @@ regText.style.fontSize = '13px';
       }
     }).saveAdminPostIt(devKey, slotIdx, textToSave, expToSave);
   }
-
-
 </script>
 <script>
   var favs = JSON.parse(localStorage.getItem('favAddrsV1') || '{}');
@@ -3846,6 +3863,19 @@ regText.style.fontSize = '13px';
   }, 1500);
 </script>
   <script>
+  var addrNotes = {};
+  google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).getAddressNotes();
+
+  function openNoteModal(addr) {
+    var m = document.createElement('div');
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:16px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>📝 Note – ' + addr.split(',')[0] + '</b><span id="nCls" style="cursor:pointer;font-size:18px">✕</span></div><textarea id="nTxt" rows="5" placeholder="Nøgleboks, kode, adgangsvej..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box">' + (addrNotes[addr] || '') + '</textarea><div style="display:flex;gap:8px;margin-top:10px"><button id="nDel" style="flex:1;padding:10px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;font-weight:700">Slet</button><button id="nSav" style="flex:2;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700">💾 Gem note</button></div></div>';
+    document.body.appendChild(m);
+    m.querySelector('#nCls').onclick = function() { m.remove(); };
+    m.querySelector('#nDel').onclick = function() { addrNotes[addr] = ''; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; }).saveAddressNote(addr, ''); };
+    m.querySelector('#nSav').onclick = function() { var v = m.querySelector('#nTxt').value.trim(); addrNotes[addr] = v; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; }).saveAddressNote(addr, v); };
+  }
+
   function stampVersionNow(btn) {
     var m = document.createElement('div');
     m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
@@ -3861,21 +3891,16 @@ regText.style.fontSize = '13px';
           appState.version = res.version;
           var f = document.querySelector('.footer');
           if (f) f.textContent = 'Lavet af John Horsens 2026 • ' + res.version;
-          if (btn) {
-            btn.style.background = '#16a34a';
-            btn.textContent = '✅ Opdateret!';
-            setTimeout(function() { btn.style.background = '#0f172a'; btn.textContent = '🔄 Opdater Ver.'; }, 2500);
-          }
+          if (btn) { btn.style.background = '#16a34a'; btn.textContent = '✅ Opdateret!'; setTimeout(function() { btn.style.background = '#0f172a'; btn.textContent = '🔄 Opdater Ver.'; }, 2500); }
         }
       }).saveAppNews(msg);
     };
   }
 
   google.script.run.withSuccessHandler(function(list) {
-    if (!Array.isArray(list) || list.length === 0) return;
+    if (!Array.isArray(list) || !list.length) return;
     var latest = list[0];
-    function showNewsBox() {
-      if (document.getElementById('srvNewsBox')) return;
+    if (localStorage.getItem('idv_seen_news_date') !== latest.date && !document.getElementById('srvNewsBox')) {
       var box = document.createElement('div');
       box.id = 'srvNewsBox';
       box.style.cssText = 'margin:10px 12px 0 12px; padding:10px 12px; background:#dcfce7; border:1px solid #86efac; border-radius:10px; color:#14532d; font-size:13px;';
@@ -3884,34 +3909,20 @@ regText.style.fontSize = '13px';
       if (hdr) hdr.insertAdjacentElement('afterend', box);
       document.getElementById('clsSrvNews').onclick = function() { localStorage.setItem('idv_seen_news_date', latest.date); box.remove(); };
     }
-    if (localStorage.getItem('idv_seen_news_date') !== latest.date) showNewsBox();
-
     var sp = document.getElementById('settingsPanel');
     if (sp) {
-      document.querySelectorAll('#settingsNewsWrap').forEach(function(el) { el.remove(); });
-      var isUnread = localStorage.getItem('idv_read_changelog_date') !== latest.date;
-      var itemsHtml = list.map(function(item) {
-        return '<div style="padding:6px 0; border-bottom:1px solid #e2e8f0;"><div style="font-weight:700; font-size:12px; color:#15803d;">📅 ' + item.date + '</div><div style="margin-top:2px;">' + item.text + '</div></div>';
-      }).join('');
+      document.querySelectorAll('#settingsNewsWrap').forEach(function(e) { e.remove(); });
+      var unread = localStorage.getItem('idv_read_changelog_date') !== latest.date;
       var wrap = document.createElement('div');
       wrap.id = 'settingsNewsWrap';
       wrap.style.cssText = 'margin-top:10px; padding-top:10px; border-top:1px solid #e2e8f0;';
-      var btnBg = isUnread ? '#dcfce7' : '#f1f5f9';
-      var btnBorder = isUnread ? '#86efac' : '#cbd5e1';
-      var btnColor = isUnread ? '#166534' : '#334155';
-      var btnLabel = isUnread ? '🆕 Ændringslog (' + list.length + ') • NY' : '📋 Ændringslog (' + list.length + ')';
-
-      wrap.innerHTML = '<button type="button" id="settingsNewsBtn" style="width:100%; padding:10px 12px; background:' + btnBg + '; border:1px solid ' + btnBorder + '; border-radius:8px; color:' + btnColor + '; font-weight:700; font-size:14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"><span id="settingsNewsLabel">' + btnLabel + '</span><span>▼</span></button><div id="settingsNewsText" style="display:none; margin-top:8px; padding:6px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:13px; color:#334155; line-height:1.45; max-height:220px; overflow-y:auto;">' + itemsHtml + '</div>';
+      wrap.innerHTML = '<button type="button" id="settingsNewsBtn" style="width:100%; padding:10px 12px; background:' + (unread ? '#dcfce7' : '#f1f5f9') + '; border:1px solid ' + (unread ? '#86efac' : '#cbd5e1') + '; border-radius:8px; color:' + (unread ? '#166534' : '#334155') + '; font-weight:700; font-size:14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center;"><span id="settingsNewsLabel">' + (unread ? '🆕 Ændringslog (' + list.length + ') • NY' : '📋 Ændringslog (' + list.length + ')') + '</span><span>▼</span></button><div id="settingsNewsText" style="display:none; margin-top:8px; padding:6px 10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; font-size:13px; color:#334155; max-height:220px; overflow-y:auto;">' + list.map(function(i) { return '<div style="padding:6px 0; border-bottom:1px solid #e2e8f0;"><b style="font-size:12px; color:#15803d;">📅 ' + i.date + '</b><div>' + i.text + '</div></div>'; }).join('') + '</div>';
       sp.appendChild(wrap);
-
       document.getElementById('settingsNewsBtn').onclick = function() {
         var t = document.getElementById('settingsNewsText');
         t.style.display = (t.style.display === 'none') ? 'block' : 'none';
         localStorage.setItem('idv_read_changelog_date', latest.date);
-        var btn = document.getElementById('settingsNewsBtn');
-        btn.style.background = '#f1f5f9';
-        btn.style.borderColor = '#cbd5e1';
-        btn.style.color = '#334155';
+        this.style.background = '#f1f5f9'; this.style.borderColor = '#cbd5e1'; this.style.color = '#334155';
         document.getElementById('settingsNewsLabel').textContent = '📋 Ændringslog (' + list.length + ')';
       };
     }
