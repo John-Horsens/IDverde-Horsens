@@ -3740,5 +3740,24 @@ regText.style.fontSize = '13px';
     };
   }, 500);
 </script>
+  <script>
+  setTimeout(function() {
+    var dk = localStorage.getItem('idv_device_key');
+    if (!dk || localStorage.getItem('idv_bday_consent_asked') === '1') return;
+    var m = document.createElement('div');
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:18px;box-shadow:0 10px 25px rgba(0,0,0,.2)"><div style="font-size:17px;font-weight:800;color:#0f172a;margin-bottom:8px">🎂 Visning af fødselsdag</div><div style="font-size:14px;color:#334155;line-height:1.5;margin-bottom:14px">Må din fødselsdag (dag og måned) vises på holdets fødselsdagsliste i appen, så kollegaerne kan ønske tillykke?<br><br><span style="font-size:12px;color:#64748b">Vælger du nej, fjernes den helt fra listen for alle.</span></div><div style="display:flex;gap:8px"><button id="bNo" style="flex:1;padding:10px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;font-weight:700;cursor:pointer">Nej tak (fjern)</button><button id="bYes" style="flex:1;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">Ja, det er fint</button></div></div>';
+    document.body.appendChild(m);
+    function answer(allow) {
+      localStorage.setItem('idv_bday_consent_asked', '1');
+      m.remove();
+      google.script.run.withSuccessHandler(function() {
+        if (!allow && typeof loadBirthdays === 'function') loadBirthdays();
+      }).setBirthdayConsent(dk, allow);
+    }
+    m.querySelector('#bYes').onclick = function() { answer(true); };
+    m.querySelector('#bNo').onclick = function() { answer(false); };
+  }, 1200);
+</script>
 </body>
 </html>
