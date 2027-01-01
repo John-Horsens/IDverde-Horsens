@@ -729,12 +729,15 @@ var reminderEnabled = localStorage.getItem('idv_rem_enabled') === 'true';
       var active = (oc.indexOf('toggleAdminPanel') !== -1 && admOpen) ||
                    (oc.indexOf('toggleSettingsPanel') !== -1 && setOpen) ||
                    (oc.indexOf('togglePhonePanel') !== -1 && phnOpen);
+      b.style.border = 'none';
+      b.style.outline = 'none';
       b.style.background = active ? 'rgba(255,255,255,0.22)' : 'transparent';
       b.style.borderRadius = '8px';
       b.style.boxShadow = active ? 'inset 0 0 0 1.5px #22c55e' : 'none';
       b.style.opacity = active ? '1' : '';
     });
   }
+  setTimeout(updateHeaderActiveBtns, 150);
 
   function toggleSettingsPanel() {
     var panel = document.getElementById('settingsPanel');
