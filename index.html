@@ -2581,13 +2581,14 @@ regText.style.fontSize = '13px';
 
     loadLeafletLibrary(function() {
       if (!mapInstance) {
-     if (!mapInstance) {
         mapInstance = L.map('leafletMapBox').setView([55.8607, 9.8503], 11);
         var roadLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
           attribution: '&copy; OpenStreetMap'
         }).addTo(mapInstance);
-        var satLayer = L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
+        var dot = String.fromCharCode(46);
+        var satUrl = 'https://server' + dot + 'arcgisonline' + dot + 'com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+        var satLayer = L.tileLayer(satUrl, {
           maxZoom: 19,
           attribution: '&copy; Esri'
         });
