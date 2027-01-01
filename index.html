@@ -2661,9 +2661,13 @@ regText.style.fontSize = '13px';
 
     var statusEl = document.getElementById('mapStatusText');
     if (statusEl) {
-      statusEl.textContent = count > 0
+      var legendHtml = '<div style="display:flex; justify-content:center; gap:14px; margin-bottom:4px; font-weight:700; font-size:12px; color:#334155;">' +
+        '<span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:11px; height:11px; border-radius:50%; background:#2563eb; display:inline-block;"></span>Kommune</span>' +
+        '<span style="display:inline-flex; align-items:center; gap:5px;"><span style="width:11px; height:11px; border-radius:50%; background:#ea580c; display:inline-block;"></span>B2B</span>' +
+      '</div>';
+      statusEl.innerHTML = legendHtml + (count > 0
         ? 'Tryk på en nål for at se navn, adresse og Kør-knap.'
-        : 'Ingen adresser fundet til visning.';
+        : 'Ingen adresser fundet til visning.');
     }
 
     if (bounds.length > 0) {
