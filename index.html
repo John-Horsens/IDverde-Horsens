@@ -2581,11 +2581,17 @@ regText.style.fontSize = '13px';
 
     loadLeafletLibrary(function() {
       if (!mapInstance) {
+     if (!mapInstance) {
         mapInstance = L.map('leafletMapBox').setView([55.8607, 9.8503], 11);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        var roadLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           maxZoom: 19,
           attribution: '&copy; OpenStreetMap'
         }).addTo(mapInstance);
+        var satLayer = L.tileLayer('https://arcgisonline.com{z}/{y}/{x}', {
+          maxZoom: 19,
+          attribution: '&copy; Esri'
+        });
+        L.control.layers({ '🗺️ Vejkort': roadLayer, '🛰️ Satellit': satLayer }, null, { position: 'topright' }).addTo(mapInstance);
         mapPinsLayer = L.layerGroup().addTo(mapInstance);
       }
       setTimeout(function() { mapInstance.invalidateSize(); }, 100);
