@@ -3875,9 +3875,13 @@ function selectNewAddrType(t) {
 </script>
   <script>
    window.addrNotes = window.addrNotes || {};
-  setTimeout(function() {
-    google.script.run.withSuccessHandler(function(n) { window.addrNotes = n || {}; render(); }).getAddressNotes();
-  }, 900);
+  (function loadNotesWhenReady() {
+    if (typeof google !== 'undefined' && google.script && google.script.run && typeof appState !== 'undefined' && appState.addresses && appState.addresses.length > 0) {
+      google.script.run.withSuccessHandler(function(n) { window.addrNotes = n || {}; render(); }).getAddressNotes();
+    } else {
+      setTimeout(loadNotesWhenReady, 300);
+    }
+  })();
   function openNoteModal(addr) {
     var m = document.createElement('div');
     m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
