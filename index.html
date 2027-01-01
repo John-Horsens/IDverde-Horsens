@@ -3752,20 +3752,6 @@ function selectNewAddrType(t) {
     }
   }).getAppNews();
 </script>
-<script>
-  var addrNotes = {};
-  google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).getAddressNotes();
-  function openNoteModal(addr) {
-    var m = document.createElement('div');
-    m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
-    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:16px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>📝 Note – ' + addr.split(',')[0] + '</b><span id="nCls" style="cursor:pointer;font-size:18px">✕</span></div><textarea id="nTxt" rows="5" placeholder="Nøgleboks, kode, adgangsvej..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box">' + (addrNotes[addr] || '') + '</textarea><div style="display:flex;gap:8px;margin-top:10px"><button id="nDel" style="flex:1;padding:10px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;font-weight:700">Slet</button><button id="nSav" style="flex:2;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700">💾 Gem note</button></div></div>';
-    document.body.appendChild(m);
-    m.querySelector('#nCls').onclick = function() { m.remove(); };
-    m.querySelector('#nDel').onclick = function() { addrNotes[addr] = ''; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).saveAddressNote(addr, ''); };
-    m.querySelector('#nSav').onclick = function() { var v = m.querySelector('#nTxt').value.trim(); addrNotes[addr] = v; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).saveAddressNote(addr, v); };
-  }
-  
-</script>
   <script>
   function deleteContactRow(rowNum, name) {
     if (!confirm('Er du sikker på, at du vil slette ' + name + ' helt fra telefonlisten?')) return;
@@ -3888,17 +3874,16 @@ function selectNewAddrType(t) {
   }, 1500);
 </script>
   <script>
-  var addrNotes = {};
-  google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; render(); }).getAddressNotes();
-
+  window.addrNotes = window.addrNotes || {};
+  google.script.run.withSuccessHandler(function(n) { window.addrNotes = n || {}; render(); }).getAddressNotes();
   function openNoteModal(addr) {
     var m = document.createElement('div');
     m.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.6);z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px';
-    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:16px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>📝 Note – ' + addr.split(',')[0] + '</b><span id="nCls" style="cursor:pointer;font-size:18px">✕</span></div><textarea id="nTxt" rows="5" placeholder="Nøgleboks, kode, adgangsvej..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box">' + (addrNotes[addr] || '') + '</textarea><div style="display:flex;gap:8px;margin-top:10px"><button id="nDel" style="flex:1;padding:10px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;font-weight:700">Slet</button><button id="nSav" style="flex:2;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700">💾 Gem note</button></div></div>';
+    m.innerHTML = '<div style="background:#fff;border-radius:14px;max-width:380px;width:100%;padding:16px"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>📝 Note – ' + addr.split(',')[0] + '</b><span id="nCls" style="cursor:pointer;font-size:18px">✕</span></div><textarea id="nTxt" rows="5" placeholder="Nøgleboks, kode, adgangsvej..." style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box">' + ((window.addrNotes && window.addrNotes[addr]) || '') + '</textarea><div style="display:flex;gap:8px;margin-top:10px"><button id="nDel" style="flex:1;padding:10px;background:#fee2e2;color:#b91c1c;border:1px solid #fca5a5;border-radius:8px;font-weight:700">Slet</button><button id="nSav" style="flex:2;padding:10px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700">💾 Gem note</button></div></div>';
     document.body.appendChild(m);
     m.querySelector('#nCls').onclick = function() { m.remove(); };
-    m.querySelector('#nDel').onclick = function() { addrNotes[addr] = ''; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; }).saveAddressNote(addr, ''); };
-    m.querySelector('#nSav').onclick = function() { var v = m.querySelector('#nTxt').value.trim(); addrNotes[addr] = v; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { addrNotes = n || {}; }).saveAddressNote(addr, v); };
+    m.querySelector('#nDel').onclick = function() { window.addrNotes[addr] = ''; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { window.addrNotes = n || {}; render(); }).saveAddressNote(addr, ''); };
+    m.querySelector('#nSav').onclick = function() { var v = m.querySelector('#nTxt').value.trim(); window.addrNotes[addr] = v; m.remove(); render(); google.script.run.withSuccessHandler(function(n) { window.addrNotes = n || {}; render(); }).saveAddressNote(addr, v); };
   }
 
   function stampVersionNow(btn) {
