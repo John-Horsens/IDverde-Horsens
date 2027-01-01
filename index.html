@@ -2418,9 +2418,14 @@ regText.style.fontSize = '13px';
       '<button type="button" onclick="toggleColleagueCodes()" style="width:100%; padding:10px 6px; background:#dc2626 !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:12px; cursor:pointer;">🔑 Kollega-koder</button>' +
     '</div>' +
       '<div id="newAddrAdminBox" style="display:none; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:10px; margin-bottom:10px;">' +
-        '<div style="font-weight:700; font-size:13px; color:#0f172a; margin-bottom:8px;">Ny adresse til Google Sheets</div>' +
-        '<input type="text" id="newAddrProjInp" placeholder="Projektnummer (valgfrit)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; margin-bottom:6px; box-sizing:border-box;">' +
+         '<div style="font-weight:700; font-size:13px; color:#0f172a; margin-bottom:8px;">Ny adresse til Google Sheets</div>' +
+        '<input type="text" id="newAddrProjInp" oninput="if(this.value.trim().indexOf(\'63\')===0){selectNewAddrType(\'kommune\');}" placeholder="Projektnummer (valgfrit)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; margin-bottom:6px; box-sizing:border-box;">' +
         '<input type="text" id="newAddrNameInp" placeholder="Adresse (f.eks. Vestergade 12, 8700 Horsens)" style="width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:14px; margin-bottom:8px; box-sizing:border-box;">' +
+        '<input type="hidden" id="newAddrTypeInp" value="b2b">' +
+        '<div style="display:flex; gap:6px; margin-bottom:8px;">' +
+          '<button type="button" id="btnTypeKommune" onclick="selectNewAddrType(\'kommune\')" style="flex:1; padding:8px; border-radius:8px; border:1px solid #cbd5e1; background:#f1f5f9; color:#334155; font-weight:700; font-size:13px; cursor:pointer;">🏛️ Kommune</button>' +
+          '<button type="button" id="btnTypeB2b" onclick="selectNewAddrType(\'b2b\')" style="flex:1; padding:8px; border-radius:8px; border:1px solid #ea580c; background:#ffedd5; color:#9a3412; font-weight:700; font-size:13px; cursor:pointer;">🏢 B2B</button>' +
+        '</div>' +
         '<div style="font-size:12px; font-weight:700; color:#475569; margin-bottom:6px;">Planlagte besøg pr. sæson (valgfrit):</div>' +
         taskInputsHtml +
         '<button type="button" onclick="submitNewAddressAdmin(this)" style="width:100%; padding:10px; margin-top:6px; background:#2563eb !important; color:#ffffff !important; border:none; border-radius:8px; font-weight:700; font-size:13px; cursor:pointer;">💾 Gem adresse</button>' +
@@ -2636,7 +2641,17 @@ regText.style.fontSize = '13px';
         '<a href="' + mapsUrl + '" target="_blank" style="display:inline-block; margin-top:8px; padding:6px 12px; background:#2563eb; color:#ffffff; text-decoration:none; border-radius:6px; font-weight:700; font-size:12px;">📍 Kør hertil</a>' +
       '</div>';
 
-      L.marker([c.lat, c.lng]).bindPopup(popupHtml).addTo(mapPinsLayer);
+       var isKom = (a.custType === 'kommune') || (!a.custType && (a.projectNo || '').toString().trim().indexOf('63') === 0);
+      var pinColor = isKom ? '#2563eb' : '#ea580c';
+      var typeTag = '<div style="display:inline-block; font-size:11px; font-weight:800; padding:2px 6px; border-radius:4px; margin-bottom:4px; background:' + (isKom ? '#dbeafe; color:#1e40af;' : '#ffedd5; color:#9a3412;') + '">' + (isKom ? '🏛️ Kommune' : '🏢 B2B') + '</div><br>';
+      var customIcon = L.divIcon({
+        className: '',
+        html: '<div style="width:22px; height:22px; background:' + pinColor + '; border:3px solid #ffffff; border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 2px 5px rgba(0,0,0,0.4);"></div>',
+        iconSize:,
+        iconAnchor:,
+        popupAnchor: [0, -20]
+      });
+      L.marker([c.lat, c.lng], { icon: customIcon }).bindPopup(typeTag + popupHtml).addTo(mapPinsLayer);L.marker([c.lat, c.lng]).bindPopup(popupHtml).addTo(mapPinsLayer);
       bounds.push([c.lat, c.lng]);
       count++;
     }
@@ -2711,7 +2726,22 @@ regText.style.fontSize = '13px';
     if (!box) return;
     box.style.display = box.style.display === 'none' ? 'block' : 'none';
   }
-
+function selectNewAddrType(t) {
+    var inp = document.getElementById('newAddrTypeInp');
+    var bKom = document.getElementById('btnTypeKommune');
+    var bB2b = document.getElementById('btnTypeB2b');
+    if (inp) inp.value = t;
+    if (bKom) {
+      bKom.style.background = (t === 'kommune') ? '#dbeafe' : '#f1f5f9';
+      bKom.style.borderColor = (t === 'kommune') ? '#2563eb' : '#cbd5e1';
+      bKom.style.color = (t === 'kommune') ? '#1e40af' : '#334155';
+    }
+    if (bB2b) {
+      bB2b.style.background = (t === 'b2b') ? '#ffedd5' : '#f1f5f9';
+      bB2b.style.borderColor = (t === 'b2b') ? '#ea580c' : '#cbd5e1';
+      bB2b.style.color = (t === 'b2b') ? '#9a3412' : '#334155';
+    }
+  }
   function submitNewAddressAdmin(btn) {
     var projEl = document.getElementById('newAddrProjInp');
     var nameEl = document.getElementById('newAddrNameInp');
@@ -2748,7 +2778,7 @@ regText.style.fontSize = '13px';
       } else {
         alert((res && res.error) ? res.error : 'Kunne ikke gemme adressen.');
       }
-    }).addNewAddressAdmin(devKey, projNo, addrName, quotas);
+     }).addNewAddressAdmin(devKey, projNo, addrName, quotas, (document.getElementById('newAddrTypeInp') ? document.getElementById('newAddrTypeInp').value : 'b2b'));
   }
     if (!window._postItExpiryTimer) {
     window._postItExpiryTimer = setInterval(updateTrMessageBox, 30000);
