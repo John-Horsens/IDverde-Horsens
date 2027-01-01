@@ -2651,7 +2651,7 @@ regText.style.fontSize = '13px';
         iconAnchor: new L.Point(11, 22),
         popupAnchor: [0, -20]
       });
-      L.marker([c.lat, c.lng], { icon: customIcon }).bindPopup(typeTag + popupHtml).addTo(mapPinsLayer);L.marker([c.lat, c.lng]).bindPopup(popupHtml).addTo(mapPinsLayer);
+      L.marker([c.lat, c.lng], { icon: customIcon }).bindPopup(typeTag + popupHtml).addTo(mapPinsLayer);
       bounds.push([c.lat, c.lng]);
       count++;
     }
